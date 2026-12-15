@@ -213,7 +213,12 @@ section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px;
     background: #fff; border-top: 1px solid var(--line);
   }
-  .mobile-contact a { min-height: 48px; display: grid; place-items: center; text-decoration: none; font-weight: 700; border-radius: 12px; white-space: nowrap; padding: 0 8px; }
+  .mobile-contact a {
+    min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 100%; box-sizing: border-box;
+    text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 12px;
+    white-space: nowrap; padding: 0 10px;
+  }
   .mobile-call { color: var(--ink); border: 1px solid var(--line); }
   .mobile-avito { background: var(--accent); color: #fff; }
   .footer { padding-bottom: 24px; }
