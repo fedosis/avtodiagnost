@@ -1,17 +1,16 @@
 # Architecture
 
-## Goal and scope
-A mobile-first one-page static landing for an independent automotive diagnostics specialist in Murmansk. Approved in SPEC.md. No framework, backend, tracking, forms, live images, or service subpages.
+## Goal
+Temporary comparison of four static landing variants for an independent automotive diagnostics specialist in Murmansk. Facts, contacts and reviews stay shared. No framework, backend, tracking, forms, or live images.
 
 ## Files
-- `index.html`: full page content.
-- `style.css`: layout, photo-slot placeholders, accessibility.
-- `app.js`: mobile menu only.
-- `robots.txt`, `sitemap.xml`: root URL only.
-- `qa/check.mjs`: local Chromium checks.
+- `index.html` + `style.css`: variant chooser (noindex)
+- `current/`, `workshop/`, `trust/`, `dispatch/`: one page each (`index.html`, `style.css`, `app.js`)
+- `robots.txt`, `sitemap.xml`: root URL
+- `qa/check.mjs`: local Chromium checks
 
 ## Decisions
-Telegram is `https://t.me/fedosis`. Photo slots are empty CSS frames. Old service routes are not published. Do not add prices, how-tos, or invented contacts.
+Primary CTA is Avito. Telegram is `https://t.me/fedosis`. Photo slots are empty frames. Do not add prices or how-tos.
 
 ## Verification
-Run `node qa/check.mjs` in the project directory. Publishing is a separate approved action.
+`node qa/check.mjs` in the project directory.

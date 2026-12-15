@@ -1,0 +1,93 @@
+
+:root { --header:76px; --ink:#1b1916; --muted:#5e584f; --bg:#f6f3ee; --paper:#fff; --line:#ddd6cb; --accent:#21543c; --accent-hover:#173d2c; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 "Iowan Old Style", Georgia, "Times New Roman", serif; }
+a { color:inherit; text-underline-offset:4px; }
+button { font:inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.container { width:min(calc(100% - 40px), 1080px); margin-inline:auto; }
+.header { position:sticky; top:0; z-index:20; background:rgba(246,243,238,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+.header-inner { min-height:var(--header); display:flex; align-items:center; gap:16px; }
+.brand { display:flex; flex-direction:column; text-decoration:none; font-weight:700; font-size:16px; line-height:1.1; }
+.brand small { font-size:12px; color:var(--muted); font-family:system-ui,sans-serif; font-weight:500; }
+nav { display:flex; gap:16px; margin-left:auto; font-family:system-ui,sans-serif; font-size:14px; }
+nav a { text-decoration:none; }
+.menu-toggle { display:none; }
+.header-phone { font-family:system-ui,sans-serif; font-weight:700; text-decoration:none; }
+.hero { padding:56px 0 24px; }
+.hero-grid { display:grid; gap:28px; }
+.eyebrow { margin:0 0 10px; font-family:system-ui,sans-serif; font-size:13px; color:var(--accent); }
+h1,h2 { margin:0; font-weight:600; letter-spacing:-.03em; line-height:1.15; }
+h1 { font-size:clamp(34px,6vw,58px); max-width:14ch; }
+h2 { font-size:clamp(26px,4vw,36px); }
+.hero-lead, .lede, .contact-intro, .review-head p { color:var(--muted); max-width:44ch; }
+.button { font-family:system-ui,sans-serif; }
+.button.primary { background:var(--accent); color:#fff; }
+.button.primary:hover { background:var(--accent-hover); }
+.button.ghost, .button.outline, .button.secondary { border-color:var(--ink); color:var(--ink); }
+.photo-slot { border:1px solid var(--line); background:#efe8dc; color:#3f3a34; }
+.service-band { padding:56px 0; background:var(--paper); }
+.service-band.paper { background:var(--bg); }
+.split { display:grid; gap:28px; }
+.service-band ul { list-style:none; margin:18px 0 0; padding:0; font-family:system-ui,sans-serif; font-size:16px; }
+.service-band li { padding:12px 0; border-top:1px solid var(--line); }
+.process, .faq { padding:56px 0; }
+.steps li, .faq-list details { background:var(--paper); border:1px solid var(--line); font-family:system-ui,sans-serif; }
+.review-section { padding:48px 0 24px; }
+.reviews-grid { display:grid; gap:14px; }
+.review-card { background:var(--paper); border:1px solid var(--line); padding:22px; font-family:system-ui,sans-serif; font-size:16px; }
+.review-meta { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:13px; }
+.review-card blockquote, .review-card p { margin:0; }
+.contact-section { padding:56px 0; }
+.contact-grid { display:grid; gap:24px; }
+.contact-card { background:var(--paper); border:1px solid var(--line); padding:24px; font-family:system-ui,sans-serif; }
+.field-label { font-family:system-ui,sans-serif; color:var(--muted); }
+.footer { padding:24px 0; color:var(--muted); font-family:system-ui,sans-serif; font-size:14px; border-top:1px solid var(--line); }
+.footer-inner { display:grid; gap:10px; }
+.footer-brand { color:var(--ink); font-weight:700; text-decoration:none; }
+.mobile-contact { background:#fff; border-top:1px solid var(--line); }
+.mobile-call { color:var(--ink); border:1px solid var(--line); }
+.mobile-avito { background:var(--accent); color:#fff; }
+.js nav { background:var(--bg); }
+@media (min-width:921px) {
+  .hero-grid, .split, .contact-grid { grid-template-columns:1fr 1fr; align-items:center; }
+  .split.flip > :first-child { order:2; }
+  .reviews-grid { grid-template-columns:1fr 1fr; }
+  .review-head { display:flex; justify-content:space-between; gap:20px; align-items:end; }
+  .footer-inner { grid-template-columns:1.4fr repeat(3,auto); align-items:center; }
+}
+
+.skip-link { position:fixed; top:8px; left:8px; z-index:100; background:#fff; color:#111; padding:12px; transform:translateY(-160%); }
+.skip-link:focus { transform:none; }
+.chooser-back { font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.photo-slot { aspect-ratio:16/9; width:100%; display:grid; place-items:center; letter-spacing:.08em; text-transform:uppercase; font-size:12px; font-weight:600; }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; text-decoration:none; font-weight:700; font-size:15px; border:1px solid transparent; touch-action:manipulation; }
+.hero-actions, .contact-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.contact-phone { display:inline-block; margin:8px 0 22px; font-size:clamp(24px,4vw,34px); font-weight:700; text-decoration:none; letter-spacing:-.03em; }
+.field-label { margin:0; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+.location { font-weight:700; }
+.mobile-contact { display:none; }
+.steps { margin:20px 0 0; padding:0; list-style:none; display:grid; gap:16px; }
+.steps li { padding:16px 18px; }
+.faq-list { display:grid; gap:8px; margin-top:20px; }
+.faq-list details { padding:12px 16px; }
+.faq-list summary { cursor:pointer; font-weight:700; }
+.faq-list p { margin:8px 0 0; }
+h1,h2 { text-wrap:balance; }
+section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
+@media (max-width:920px) {
+  .header-inner { flex-wrap:wrap; }
+  .js .menu-toggle { display:inline-flex; align-items:center; gap:8px; margin-left:auto; min-height:44px; padding:0 12px; background:transparent; color:inherit; border:1px solid currentColor; }
+  .js .header-phone { display:none; }
+  .js nav { display:none; width:auto; position:absolute; left:0; right:0; top:100%; flex-direction:column; align-items:stretch; padding:8px 20px 16px; gap:0; }
+  .js nav.is-open { display:flex; }
+  .js nav a { padding:14px 0; }
+  .mobile-contact { display:grid; grid-template-columns:1fr 1.3fr; position:fixed; left:0; right:0; bottom:0; z-index:15; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:8px; }
+  .mobile-contact a { min-height:48px; display:grid; place-items:center; text-decoration:none; font-weight:700; }
+  .contact-section { padding-bottom:112px; }
+  .footer { padding-bottom:96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+}
