@@ -22,5 +22,5 @@ if (button && navigation) {
   document.addEventListener('click', event => {
     if (!event.target.closest('.header')) closeMenu();
   });
-  window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
+  window.matchMedia('(min-width: 921px)').addEventListener('change', closeMenu);
 }
