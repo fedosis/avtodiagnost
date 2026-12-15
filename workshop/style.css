@@ -12,6 +12,7 @@
   --hero-text: #f8fafc;
   --green: #0b6b3a;
   --star: #c47a00;
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -42,16 +43,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .brand small { font-size: 11px; font-weight: 600; color: var(--faint); }
 .chooser-back { font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--muted); }
 nav { display: flex; gap: 14px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
-nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .18s ease; }
-nav a:hover { color: var(--ink); }
+nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .18s var(--ease-out-quart); }
 .menu-toggle { display: none; }
 .header-phone {
   flex-shrink: 0; white-space: nowrap; text-decoration: none;
   min-height: 42px; padding: 0 16px; display: inline-flex; align-items: center;
   background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px;
-  transition: background-color .18s ease;
+  transition: background-color .18s var(--ease-out-quart);
 }
-.header-phone:hover { background: var(--accent-hover); }
 
 .hero {
   background: var(--hero); color: var(--hero-text);
@@ -64,28 +63,51 @@ nav a:hover { color: var(--ink); }
   pointer-events: none;
 }
 .hero-grid { display: grid; gap: 32px; position: relative; }
-.hero-grid > * {
-  animation: rise .9s cubic-bezier(.2,.7,.2,1) both;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 1.05s var(--ease-out-quart) both;
+  }
+  .hero-copy > :nth-child(2) { animation-delay: .1s; }
+  .hero-copy > :nth-child(3) { animation-delay: .18s; }
+  .hero-copy > :nth-child(4) { animation-delay: .26s; }
+  .hero-grid > .photo-slot {
+    animation: rise 1.15s var(--ease-out-quart) .12s both;
+  }
+  .photo-slot--filled img {
+    /* marketing photo settle, longer than 300ms on purpose */
+    animation: ken 8s var(--ease-out-quart) both;
+  }
 }
-.hero-grid > :nth-child(2) { animation-delay: .15s; }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: none; }
 }
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1);
+@keyframes ken {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
 }
-.reveal.is-in {
+html.motion-io .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s var(--ease-out-quart), transform .7s var(--ease-out-quart);
+}
+html.motion-io .reveal.is-in {
   opacity: 1;
   transform: none;
 }
+@supports (animation-timeline: view()) {
+  html.motion-view .service-band,
+  html.motion-view .review-head,
+  html.motion-view .review-card,
+  html.motion-view .contact-card {
+    animation: rise .8s var(--ease-out-quart) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
 .review-card {
   background: #fff; border: 1px solid #ececec; border-radius: 16px; padding: 16px;
-  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.review-card:hover { border-color: #dbe4ee; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 0 0 16px; padding: 6px 14px; border-radius: 999px;
@@ -101,18 +123,16 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 48px; padding: 0 18px; text-decoration: none; font-weight: 700; font-size: 15px;
   border: 1px solid transparent; border-radius: 12px; touch-action: manipulation;
-  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  transition: background-color .18s var(--ease-out-quart), border-color .18s var(--ease-out-quart), transform .16s var(--ease-out-quart);
   white-space: nowrap;
 }
-.button:hover { transform: translateY(-1px); }
-.button:active { transform: none; }
+.button:active { transform: scale(0.97); }
 .button.primary { background: var(--accent); color: #fff; }
-.button.primary:hover { background: var(--accent-hover); }
 .button.ghost { border-color: rgba(255,255,255,.35); color: #fff; }
 .button.outline, .button.secondary { border-color: var(--line); color: var(--ink); background: var(--paper); }
 .hero .photo-slot {
   min-height: 320px; border-radius: 24px; border: 1px solid rgba(255,255,255,.12);
-  background: #1e293b; color: #94a3b8;
+  background: #1e293b; color: #94a3b8; overflow: hidden; margin: 0;
 }
 
 .photo-slot {
@@ -120,6 +140,13 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
   display: grid; place-items: center;
   letter-spacing: .06em; text-transform: uppercase; font-size: 12px; font-weight: 700;
   background: #e2e8f0; color: #334155; border-radius: 16px;
+}
+.photo-slot--filled {
+  padding: 0; letter-spacing: 0; text-transform: none; display: block;
+}
+.photo-slot--filled picture,
+.photo-slot--filled img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 14%;
 }
 
 .why { padding: 64px 0; }
@@ -239,13 +266,26 @@ section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
   .hero .photo-slot { aspect-ratio: 3/4; min-height: 420px; }
 }
 @media (max-width: 1099px) {
-  .hero .photo-slot { min-height: 200px; aspect-ratio: 16/9; }
+  .hero .photo-slot { min-height: 280px; aspect-ratio: 4/5; }
+}
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { color: var(--ink); }
+  .header-phone:hover { background: var(--accent-hover); }
+  .button:hover { transform: translateY(-2px); }
+  .button.primary:hover { background: var(--accent-hover); }
+  .review-card:hover { border-color: #dbe4ee; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-grid > *,
-  .reveal {
-    animation: none;
+  .hero-copy > *,
+  .hero-grid > .photo-slot,
+  .photo-slot--filled img,
+  html.motion-view .service-band,
+  html.motion-view .review-head,
+  html.motion-view .review-card,
+  html.motion-view .contact-card,
+  html.motion-io .reveal {
+    animation: none !important;
     opacity: 1;
     transform: none;
     transition: none;

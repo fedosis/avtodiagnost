@@ -72,21 +72,28 @@ if (form) {
   });
 }
 
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const motionNodes = document.querySelectorAll('.service-band, .review-card, .contact-card, .review-head');
-  if (motionNodes.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
-      });
-    }, {threshold: 0, rootMargin: '0px 0px -40px 0px'});
-    motionNodes.forEach(node => {
-      node.classList.add('reveal');
-      io.observe(node);
-      const box = node.getBoundingClientRect();
-      if (box.top < window.innerHeight && box.bottom > 0) node.classList.add('is-in');
-    });
+(function motion() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  const viewOk = window.CSS && CSS.supports('animation-timeline: view()');
+  if (viewOk) {
+    root.classList.add('motion-view');
+    return;
   }
-}
+  const nodes = document.querySelectorAll('.service-band, .review-card, .contact-card, .review-head');
+  if (!nodes.length || !('IntersectionObserver' in window)) return;
+  root.classList.add('motion-io');
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, {threshold: 0.18, rootMargin: '0px 0px -12% 0px'});
+  nodes.forEach(node => node.classList.add('reveal'));
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      nodes.forEach(node => io.observe(node));
+    });
+  });
+})();

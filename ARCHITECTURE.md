@@ -10,7 +10,7 @@ Temporary comparison of four static landing variants for an independent automoti
 - `qa/check.mjs`: local Chromium checks
 
 ## Decisions
-Primary CTA is Avito. Telegram is `https://t.me/fedosis`. Photo slots are empty frames. Do not add prices or how-tos. Callback form POSTs to `CALLBACK_HOOK` when set (`hooks/callback_hook.py` on NAS); otherwise SMS.
+Primary CTA is Avito. Telegram is `https://t.me/fedosis`. Workshop hero uses `workshop/assets/hero.webp`. Other photo slots stay empty. Do not add prices or how-tos. Callback form POSTs to `CALLBACK_HOOK` when set (`hooks/callback_hook.py` on NAS); otherwise SMS.
 
 ## Verification
 `node qa/check.mjs` in the project directory.
