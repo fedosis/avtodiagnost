@@ -7,7 +7,7 @@
 ```yaml
 description: "Одностраничный лендинг независимого специалиста по автодиагностике в Мурманске. Аудитория — владельцы легковых, коммерческих и спецмашин, а также автосервисы."
 status: "рабочий макет — workshop"
-change: "убрать форму перезвона до повторного подключения"
+change: "SEO: разметка, favicon, 404, robots; noindex пока сравнение"
 ```
 
 Временная публикация для выбора макета. После выбора один вариант станет постоянной главной.
@@ -127,7 +127,7 @@ dispatch: "служебный лист #f3f4f6 / #111827, акцент #1d4ed8, 
 
 Статика. Без аналитики, cookies, CDN. Картинки workshop: герой, скрины, фото услуг. Форма перезвона на workshop временно снята (хук в `workshop/app.js` и `hooks/callback_hook.py` остаются). Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
 
-Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`. У workshop: title/description с городом и услугами, Open Graph, JSON-LD AutomotiveRepair без выдуманного адреса.
+Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`. У workshop: title ~58 знаков, description ~150, Open Graph, Twitter, JSON-LD AutoRepair + оценка Авито 4,8/287, favicon. `robots.txt` закрывает черновики current/trust/dispatch. `404.html` для GitHub Pages.
 
 Title корня: `Варианты лендинга — Автодиагностика в Мурманске`
 
