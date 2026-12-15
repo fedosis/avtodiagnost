@@ -24,3 +24,21 @@ if (button && navigation) {
   });
   window.matchMedia('(min-width: 921px)').addEventListener('change', closeMenu);
 }
+
+const form = document.querySelector('#callback-form');
+if (form) {
+  const status = form.querySelector('.form-status');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const task = String(new FormData(form).get('task') || '').trim();
+    const phone = String(new FormData(form).get('phone') || '').trim();
+    if (!task || !phone) return;
+    const text = `Заявка на перезвон\nТелефон: ${phone}\nЗадача: ${task}`;
+    const url = 'https://t.me/fedosis?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Откройте Telegram и отправьте сообщение.';
+    }
+  });
+}
