@@ -80,7 +80,7 @@ if (form) {
     root.classList.add('motion-view');
     return;
   }
-  const nodes = document.querySelectorAll('.service-band, .review-card, .contact-card, .review-head');
+  const nodes = document.querySelectorAll('.service-band h2, .service-copy, .review-card, .contact-card, .review-head');
   if (!nodes.length || !('IntersectionObserver' in window)) return;
   root.classList.add('motion-io');
   const io = new IntersectionObserver((entries, observer) => {

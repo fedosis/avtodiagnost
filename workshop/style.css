@@ -73,7 +73,7 @@ nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--m
   .hero-grid > .photo-slot {
     animation: rise 1.15s var(--ease-out-quart) .12s both;
   }
-  .photo-slot--filled img {
+  .hero .photo-slot--filled img {
     /* marketing photo settle, longer than 300ms on purpose */
     animation: ken 8s var(--ease-out-quart) both;
   }
@@ -96,7 +96,8 @@ html.motion-io .reveal.is-in {
   transform: none;
 }
 @supports (animation-timeline: view()) {
-  html.motion-view .service-band,
+  html.motion-view .service-band h2,
+  html.motion-view .service-copy,
   html.motion-view .review-head,
   html.motion-view .review-card,
   html.motion-view .contact-card {
@@ -158,20 +159,16 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
   overflow: hidden;
   margin: 0;
 }
-.photo-slot--screen img {
-  object-fit: contain;
+.photo-slot--screen img,
+.photo-slot--shot img {
+  object-fit: cover;
   object-position: center;
-  background: #0f172a;
 }
 .photo-slot--shot {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   margin: 0;
   background: #0f172a;
-}
-.photo-slot--shot img {
-  object-fit: cover;
-  object-position: center;
 }
 
 .why { padding: 64px 0; }
@@ -306,7 +303,8 @@ section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
   .hero-copy > *,
   .hero-grid > .photo-slot,
   .photo-slot--filled img,
-  html.motion-view .service-band,
+  html.motion-view .service-band h2,
+  html.motion-view .service-copy,
   html.motion-view .review-head,
   html.motion-view .review-card,
   html.motion-view .contact-card,
