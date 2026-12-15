@@ -163,6 +163,16 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
   object-position: center;
   background: #0f172a;
 }
+.photo-slot--shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin: 0;
+  background: #0f172a;
+}
+.photo-slot--shot img {
+  object-fit: cover;
+  object-position: center;
+}
 
 .why { padding: 64px 0; }
 .why-grid { display: grid; gap: 14px; margin-top: 24px; }
