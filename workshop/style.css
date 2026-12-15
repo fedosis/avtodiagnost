@@ -65,11 +65,11 @@ nav a:hover { color: var(--ink); }
 }
 .hero-grid { display: grid; gap: 32px; position: relative; }
 .hero-grid > * {
-  animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  animation: rise .9s cubic-bezier(.2,.7,.2,1) both;
 }
-.hero-grid > :nth-child(2) { animation-delay: .12s; }
+.hero-grid > :nth-child(2) { animation-delay: .15s; }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: none; }
 }
 .reveal {
@@ -98,10 +98,11 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
 .hero-lead { color: rgba(248,250,252,.82); max-width: 44ch; font-size: 18px; }
 .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .button {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 48px; padding: 0 18px; text-decoration: none; font-weight: 700; font-size: 15px;
   border: 1px solid transparent; border-radius: 12px; touch-action: manipulation;
   transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  white-space: nowrap;
 }
 .button:hover { transform: translateY(-1px); }
 .button:active { transform: none; }
@@ -115,7 +116,8 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
 }
 
 .photo-slot {
-  aspect-ratio: 16/9; width: 100%; display: grid; place-items: center;
+  aspect-ratio: 16/9; width: 100%; max-width: 100%; min-width: 0;
+  display: grid; place-items: center;
   letter-spacing: .06em; text-transform: uppercase; font-size: 12px; font-weight: 700;
   background: #e2e8f0; color: #334155; border-radius: 16px;
 }
@@ -142,10 +144,12 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
 
 .service-band { padding: 56px 0; }
 .service-band.alt { background: var(--paper); }
-.split { display: grid; gap: 28px; }
+.split { display: grid; gap: 16px 28px; min-width: 0; }
+.split > h2 { grid-column: 1 / -1; max-width: none; }
+.split > .service-copy, .split > .photo-slot, .hero-grid > * { min-width: 0; }
 .lede { color: var(--muted); }
 .service-band ul { list-style: none; margin: 16px 0 0; padding: 0; }
-.service-band li { padding: 12px 0; border-top: 1px solid var(--line); }
+.service-band li { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 
 .process, .faq { padding: 56px 0; }
 .steps { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
@@ -209,18 +213,28 @@ section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px;
     background: #fff; border-top: 1px solid var(--line);
   }
-  .mobile-contact a { min-height: 48px; display: grid; place-items: center; text-decoration: none; font-weight: 700; border-radius: 12px; }
+  .mobile-contact a { min-height: 48px; display: grid; place-items: center; text-decoration: none; font-weight: 700; border-radius: 12px; white-space: nowrap; padding: 0 8px; }
   .mobile-call { color: var(--ink); border: 1px solid var(--line); }
   .mobile-avito { background: var(--accent); color: #fff; }
   .footer { padding-bottom: 24px; }
 }
-@media (min-width: 921px) {
-  .hero-grid, .split, .contact-grid { grid-template-columns: 1.05fr .95fr; align-items: center; }
+@media (min-width: 1100px) {
+  .hero-grid, .contact-grid { grid-template-columns: 1.05fr .95fr; align-items: center; }
+  .split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: start;
+  }
+  .split > h2 { grid-column: 1 / -1; }
+  .split > .service-copy { grid-column: 1; }
+  .split > .photo-slot { grid-column: 2; grid-row: 2; }
   .why-grid { grid-template-columns: 1fr 1fr; }
   .reviews-grid { grid-template-columns: 1fr 1fr; }
   .review-head { grid-template-columns: 1fr auto; align-items: end; }
   .footer-inner { grid-template-columns: 1.4fr repeat(3, auto); align-items: center; }
   .hero .photo-slot { aspect-ratio: 3/4; min-height: 420px; }
+}
+@media (max-width: 1099px) {
+  .hero .photo-slot { min-height: 200px; aspect-ratio: 16/9; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

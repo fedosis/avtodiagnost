@@ -81,10 +81,12 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       });
-    }, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+    }, {threshold: 0, rootMargin: '0px 0px -40px 0px'});
     motionNodes.forEach(node => {
       node.classList.add('reveal');
       io.observe(node);
+      const box = node.getBoundingClientRect();
+      if (box.top < window.innerHeight && box.bottom > 0) node.classList.add('is-in');
     });
   }
 }
