@@ -7,7 +7,7 @@
 ```yaml
 description: "Одностраничный лендинг независимого специалиста по автодиагностике в Мурманске. Аудитория — владельцы легковых, коммерческих и спецмашин, а также автосервисы."
 status: "главная — мастерская"
-change: "мастерская на корне, index,follow; черновики noindex"
+change: "домен autodiag51.ru, HTTPS canonical"
 ```
 
 Публичная главная — макет мастерской.
@@ -16,7 +16,7 @@ change: "мастерская на корне, index,follow; черновики 
 
 ### Корень `/`
 
-Продающая страница мастерской. `index,follow`. Canonical `https://fedosis.github.io/avtodiagnost/`.
+Продающая страница мастерской. `index,follow`. Canonical `https://autodiag51.ru/`.
 
 `workshop/` редиректит на корень, `noindex,follow`.
 
@@ -122,7 +122,7 @@ dispatch: "служебный лист #f3f4f6 / #111827, акцент #1d4ed8, 
 
 Статика. Без аналитики, cookies, CDN. Картинки workshop: герой, скрины, фото услуг. Форма перезвона на workshop временно снята (хук в `workshop/app.js` и `hooks/callback_hook.py` остаются). Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
 
-Canonical главной: `https://fedosis.github.io/avtodiagnost/`. Главная: `index,follow`. Title ~58 знаков, description ~150, Open Graph, Twitter, JSON-LD AutoRepair + оценка Авито 4,8/287, favicon. `robots.txt` закрывает черновики. `sitemap.xml` — только главная. `404.html` для GitHub Pages.
+Canonical главной: `https://autodiag51.ru/`. Главная: `index,follow`. Title ~58 знаков, description ~150, Open Graph, Twitter, JSON-LD AutoRepair + оценка Авито 4,8/287, favicon. `robots.txt` закрывает черновики. `sitemap.xml` — только главная. `404.html` для GitHub Pages.
 
 Title главной: `Автодиагностика в Мурманске — сложные случаи, дилерское ПО`
 

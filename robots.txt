@@ -5,4 +5,4 @@ Disallow: /trust/
 Disallow: /dispatch/
 Disallow: /workshop/
 Disallow: /variants/
-Sitemap: https://fedosis.github.io/avtodiagnost/sitemap.xml
+Sitemap: https://autodiag51.ru/sitemap.xml
