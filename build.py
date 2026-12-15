@@ -10,34 +10,179 @@ pages = json.loads((ROOT / 'content/pages.json').read_text(encoding='utf-8'))
 e = lambda value: escape(str(value), quote=True)
 avito, telegram, phone = e(c['avito']), e(c['telegram']), e('tel:' + c['phone'])
 arrow = '<span aria-hidden="true">↗</span>'
-services = ''.join(f'''<article class="service"><div class="service-top"><span class="mono">{i:02}</span></div><h3>{e(s['title'])}</h3><p>{e(s['lead'])}</p><a class="service-link" href="{e(s['slug'])}/">Подробнее {arrow}</a></article>''' for i, s in enumerate(pages, 1))
-process = ''.join(f'''<li><span class="step-number mono">0{i+1}</span><h3>{e(s['title'])}</h3><p>{e(s['text'])}</p></li>''' for i, s in enumerate(c['process']))
-cases = ''.join(f'''<article class="case" id="{e(s['id'])}"><div class="case-meta"><span class="mono">РАБОТА / {e(s['number'])}</span><span class="system">{e(s['system'])}</span></div><h3>{e(s['car'])}<span class="case-year">{(' / '+e(s['year'])) if s.get('year') else ''}</span></h3><p class="case-title">{e(s['title'])}</p><div class="case-body"><p><span class="field-label">ЗАДАЧА</span>{e(s['problem'])}</p><p class="case-result"><span class="field-label">РЕЗУЛЬТАТ</span>{e(s['result'])}</p></div><details><summary>Что было сделано <span aria-hidden="true">+</span></summary><ul>{''.join('<li>'+e(a)+'</li>' for a in s['actions'])}</ul><p class="case-status">{e(s['status'])}</p></details></article>''' for s in c['cases'])
-reviews = ''.join(f'''<article class="review-card"><div class="review-meta"><span>{e(r['author'])}</span><span class="mono">{e(r['date'])}</span></div><p class="review-rating" aria-label="Оценка 5 из 5">5 из 5</p><blockquote><p>{e(r['text'])}</p></blockquote></article>''' for r in c['reviews']['items'])
+landing_arrow = '<span class="external-icon" aria-hidden="true"></span>'
+services = ''.join(
+    f'''
+    <article class="service">
+      <h3>{e(c['landing_services'][p['slug']]['title'])}</h3>
+      <p>{e(c['landing_services'][p['slug']]['text'])}</p>
+      <a class="text-link" href="{e(p['slug'])}/"
+         aria-label="Подробнее об услуге «{e(c['landing_services'][p['slug']]['title'])}»">Подробнее {landing_arrow}</a>
+    </article>'''
+    for p in pages
+)
+
+process = ''.join(
+    f'''
+    <li>
+      <h3>{e(step['title'])}</h3>
+      <p>{e(step['text'])}</p>
+    </li>'''
+    for step in c['process']
+)
+
+cases = ''.join(
+    f'''
+    <article class="case" id="{e(case['id'])}">
+      <p class="topic">{e(case['system'])}</p>
+      <h3>{e(case['car'])}{f" <small>{e(case['year'])}</small>" if case.get('year') else ''}</h3>
+      <p>{e(case['summary'])}</p>
+      <details>
+        <summary>Ход работы</summary>
+        <ul>{''.join(f'<li>{e(action)}</li>' for action in case['actions'])}</ul>
+      </details>
+    </article>'''
+    for case in c['cases']
+)
+
+reviews = ''.join(
+    f'''
+    <figure class="review-card">
+      <blockquote><p>{e(review.get('excerpt', review['text']))}</p></blockquote>
+      <figcaption class="review-meta">
+        <span><strong>{e(review['author'])}</strong><span class="review-date">{e(review['date'].split(' · ')[0])}</span></span>
+        <span class="rating">{e(review['rating'])} из 5</span>
+      </figcaption>
+    </figure>'''
+    for review in c['reviews']['items']
+)
+
 html = f'''<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#19252b"><title>{e(c['title'])}</title>
-<meta name="description" content="{e(c['description'])}"><link rel="canonical" href="{e(c['url'])}">
-<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Автодиагностика в Мурманске"><meta property="og:description" content="Поиск причин неисправностей. Автоэлектрика, кодирование и настройка электронных блоков."><meta property="og:url" content="{e(c['url'])}">
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141918">
+  <title>{e(c['title'])}</title>
+  <meta name="description" content="{e(c['description'])}">
+  <link rel="canonical" href="{e(c['url'])}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{e(c['title'])}">
+  <meta property="og:description" content="{e(c['description'])}">
+  <meta property="og:url" content="{e(c['url'])}">
+  <link rel="stylesheet" href="landing.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<header class="header"><div class="container header-inner"><a class="brand" href="#top" aria-label="Автодиагностика — начало страницы"><span>Автодиагностика<small>Мурманск · независимый специалист</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Меню <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#cases">Работы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><a class="header-phone" href="{phone}">{e(c['phoneDisplay'])}</a></div></header>
-<main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-copy"><p class="eyebrow"><span class="short-line" aria-hidden="true"></span>Диагностика. Электрика. Электроника.</p><h1 id="hero-title">Автодиагностика<br>и автоэлектроника<br><span>в Мурманске</span></h1><p class="hero-lead">{e(c['hero']['lead'])}</p><div class="hero-actions"><a class="button primary" href="{avito}" target="_blank" rel="noopener noreferrer">Написать на Авито {arrow}</a><a class="button outline" href="#services">Направления работы <span aria-hidden="true">↓</span></a></div><a class="hero-review" href="{avito}" target="_blank" rel="noopener noreferrer">Профиль и отзывы на Авито {arrow}</a></div></div><div class="hero-bottom container"><p>Не просто считать ошибку — разобраться, почему она появилась.</p><span class="mono">МУРМАНСК / АВТОЭЛЕКТРОНИКА</span></div></section>
-<section class="section" id="services" aria-labelledby="services-title"><div class="container"><div class="section-heading"><p class="eyebrow dark">01 / Направления работы</p><div class="heading-row"><h2 id="services-title">От кода ошибки —<br>к причине неисправности.</h2><p>Проверка цепей и электронных систем, настройка блоков и поддерживаемых штатных функций.</p></div></div><div class="services-grid">{services}</div><p class="section-note">Возможность выполнения работы зависит от модели автомобиля и установленных блоков. Конкретную задачу обсудим до начала работ.</p></div></section>
-<section class="process-section section" id="approach" aria-labelledby="approach-title"><div class="container"><div class="section-heading"><p class="eyebrow dark">02 / Подход к диагностике</p><div class="heading-row"><h2 id="approach-title">Сначала проверка.<br>Потом вывод.</h2><p>Диагностическая гипотеза не становится причиной неисправности, пока не подтверждена измерениями и тестами.</p></div></div><ol class="process-grid">{process}</ol><p class="section-note">Не каждую неисправность можно устранить за один визит. Объём дальнейших действий определяется результатами проверки.</p></div></section>
-<section class="section cases-section" id="cases" aria-labelledby="cases-title"><div class="container"><div class="section-heading"><p class="eyebrow dark">03 / Примеры выполненных работ</p><div class="heading-row"><h2 id="cases-title">Разные системы.<br>Конкретный результат.</h2><p>Завершённые работы: исходная проблема, проверенные действия и зафиксированный результат.</p></div></div><div class="cases-grid">{cases}</div></div></section>
-<section class="review-section" id="reviews" aria-labelledby="reviews-title"><div class="container"><div class="review-head"><div><p class="eyebrow">04 / Отзывы клиентов</p><h2 id="reviews-title">Оценки клиентов<br>с Авито.</h2><p>Четыре отзыва с оценкой 5 из 5 с публичной страницы профиля. На площадке: {e(c['reviews']['profile_summary'])}.</p></div><a class="button outline" href="{avito}" target="_blank" rel="noopener noreferrer">Все отзывы на Авито {arrow}</a></div><div class="reviews-grid">{reviews}</div></div></section>
-<section class="section about-section" id="about" aria-labelledby="about-title"><div class="container about-grid"><div><p class="eyebrow dark">05 / О специалисте</p><h2 id="about-title">Разобраться.<br>Не гадать.</h2></div><div><p class="about-lead">{e(c['about'])}</p><div class="about-points"><span>Диагностическое оборудование</span><span>Техническая документация</span><span>Измерения и функциональные тесты</span></div></div></div></section>
-<section class="contact-section section" id="contacts" aria-labelledby="contacts-title"><div class="container contact-grid"><div><p class="eyebrow dark">06 / Связаться</p><h2 id="contacts-title">Расскажите,<br>что с автомобилем.</h2><p class="contact-intro">Марка, модель, год выпуска, симптомы и уже выполненные работы помогут предметно обсудить задачу.</p><p class="location"><span aria-hidden="true">↳</span> Мурманск</p></div><div class="contact-card"><p class="field-label">ТЕЛЕФОН ДЛЯ ОБРАЩЕНИЙ</p><a class="contact-phone" href="{phone}">{e(c['phoneDisplay'])}</a><div class="contact-actions"><a class="button primary" href="{avito}" target="_blank" rel="noopener noreferrer">Написать на Авито {arrow}</a><a class="button secondary" href="{telegram}" target="_blank" rel="noopener noreferrer">Написать в Telegram {arrow}</a><a class="button ghost" href="{phone}">Позвонить <span aria-hidden="true">↗</span></a></div><p class="contact-help">Telegram: @fedosis. Вы также можете позвонить или написать на Авито.</p></div></div></section>
-</main>
-<footer class="footer"><div class="container footer-inner"><div><a href="#top" class="footer-brand">Автодиагностика / Мурманск</a><p>Независимый специалист по диагностике и автоэлектронике.</p></div><a href="{avito}" target="_blank" rel="noopener noreferrer">Профиль на Авито {arrow}</a><a href="{phone}">{e(c['phoneDisplay'])}</a></div></footer>
-<div class="mobile-contact" aria-label="Быстрая связь"><a href="{phone}" class="mobile-call">Позвонить</a><a href="{avito}" class="mobile-avito" target="_blank" rel="noopener noreferrer">Написать на Авито {arrow}</a></div>
-</body></html>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">{e(c['brand'])}</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Меню</button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#approach">Как работаю</a>
+        <a href="#cases">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="{phone}">{e(c['phoneDisplay'])}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="screen hero dark" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 id="hero-title">{e(c['hero']['title'])} <span>в Мурманске</span></h1>
+        <p class="lead">{e(c['hero']['lead'])}</p>
+        <div class="actions">
+          <a class="button primary" href="{avito}" target="_blank" rel="noopener noreferrer">Написать на Авито {landing_arrow}</a>
+          <a class="button" href="#services">Смотреть услуги <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen services-screen" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Услуги</h2>
+        <div class="services-grid">{services}
+        </div>
+        <p class="section-note">Возможность выполнения работы зависит от модели автомобиля и установленных блоков.</p>
+      </div>
+    </section>
+
+    <section class="screen approach-screen" id="approach" aria-labelledby="approach-title">
+      <div class="container split">
+        <div>
+          <h2 id="approach-title">Как проходит диагностика</h2>
+          <p class="section-note">Иногда для поиска причины нужен дополнительный визит.</p>
+        </div>
+        <ol class="process-grid" role="list">{process}
+        </ol>
+      </div>
+    </section>
+
+    <section class="screen cases-screen" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 id="cases-title">Выполненные работы</h2>
+        <div class="cases-grid">{cases}
+        </div>
+      </div>
+    </section>
+
+    <section class="screen reviews-screen dark" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="review-head">
+          <div>
+            <h2 id="reviews-title">Отзывы на Авито</h2>
+            <p class="profile-summary">{e(c['reviews']['profile_summary'])}</p>
+          </div>
+          <a class="button" href="{avito}" target="_blank" rel="noopener noreferrer">Все отзывы {landing_arrow}</a>
+        </div>
+        <div class="reviews-grid">{reviews}
+        </div>
+      </div>
+    </section>
+
+    <section class="screen about-screen" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <h2 id="about-title">Обо мне</h2>
+        <p class="about-lead">{e(c['about'])}</p>
+      </div>
+    </section>
+
+    <section class="screen contact-screen dark" id="contacts" aria-labelledby="contacts-title">
+      <div class="container split">
+        <div>
+          <h2 id="contacts-title">Контакты</h2>
+          <p class="lead">Укажите марку, модель, год выпуска, симптомы и что уже успели проверить или заменить.</p>
+        </div>
+        <div class="contact-card">
+          <p>{e(c['city'])}</p>
+          <a class="contact-phone" href="{phone}">{e(c['phoneDisplay'])}</a>
+          <div class="actions">
+            <a class="button primary" href="{avito}" target="_blank" rel="noopener noreferrer">Написать на Авито {landing_arrow}</a>
+            <a class="button" href="{telegram}" target="_blank" rel="noopener noreferrer">Telegram {landing_arrow}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer dark">
+    <div class="container footer-inner">
+      <span>{e(c['brand'])} · {e(c['city'])}</span>
+      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <div class="mobile-contact" aria-label="Быстрая связь">
+    <a class="button" href="{phone}">Позвонить</a>
+    <a class="button primary" href="{avito}" target="_blank" rel="noopener noreferrer">Написать на Авито {landing_arrow}</a>
+  </div>
+</body>
+</html>
 '''
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 
