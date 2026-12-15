@@ -9,7 +9,7 @@
   <meta name="description" content="Диагностика сложных случаев, дилерское ПО, работа с сервисами в Мурманске.">
   <link rel="canonical" href="https://fedosis.github.io/avtodiagnost/workshop/">
   <link rel="stylesheet" href="style.css?v=sms1">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=hook1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -151,10 +151,11 @@
             <input name="phone" type="tel" required maxlength="32" autocomplete="tel" inputmode="tel" placeholder="+7">
           </label>
           <div class="form-actions">
-            <button class="button primary" type="submit" data-channel="sms">Отправить SMS</button>
+            <button class="button primary" type="submit" data-channel="hook">Отправить заявку</button>
+            <button class="button secondary" type="submit" data-channel="sms">Отправить SMS</button>
             <button class="button secondary" type="submit" data-channel="telegram">Открыть Telegram</button>
           </div>
-          <p class="form-note">SMS уходит на этот же номер, VPN не нужен. Telegram — если он у вас открывается. Иначе позвоните или напишите на Авито.</p>
+          <p class="form-note">Заявка уходит на сервер, Telegram посетителю не нужен. Запасные кнопки — SMS и Telegram. Или позвоните / напишите на Авито.</p>
           <p class="form-status" hidden></p>
         </form>
         </div>

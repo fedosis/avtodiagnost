@@ -25,12 +25,18 @@ if (button && navigation) {
   window.matchMedia('(min-width: 921px)').addEventListener('change', closeMenu);
 }
 
+const CALLBACK_HOOK = 'https://ntfy.sh/avtodiagnost-df0f7b4007bac96626e5c1c8fee86e10';
 const form = document.querySelector('#callback-form');
 if (form) {
   const status = form.querySelector('.form-status');
   const specialist = '+79633588255';
   const telegram = 'https://t.me/fedosis';
-  form.addEventListener('submit', event => {
+  const setStatus = message => {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = message;
+  };
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     const task = String(new FormData(form).get('task') || '').trim();
     const phone = String(new FormData(form).get('phone') || '').trim();
@@ -39,19 +45,29 @@ if (form) {
     const channel = event.submitter && event.submitter.getAttribute('data-channel');
     if (channel === 'telegram') {
       window.open(telegram + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
-      if (status) {
-        status.hidden = false;
-        status.textContent = 'Если Telegram не открылся — отправьте SMS или позвоните.';
-      }
+      setStatus('Если Telegram не открылся — отправьте SMS или позвоните.');
       return;
+    }
+    if (channel !== 'sms' && CALLBACK_HOOK) {
+      try {
+        const res = await fetch(CALLBACK_HOOK, {
+          method: 'POST',
+          headers: {'Title': 'Заявка на перезвон', 'Content-Type': 'text/plain; charset=utf-8'},
+          body: text
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        setStatus('Заявка отправлена. Перезвоним на указанный номер.');
+        form.reset();
+        return;
+      } catch (err) {
+        setStatus('Не удалось отправить на сервер. Можно SMS, звонок или Авито.');
+        return;
+      }
     }
     const encoded = encodeURIComponent(text);
     const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     const sms = ios ? `sms:${specialist}&body=${encoded}` : `sms:${specialist}?body=${encoded}`;
     window.location.href = sms;
-    if (status) {
-      status.hidden = false;
-      status.textContent = 'Откройте SMS и нажмите отправить. С компьютера SMS может не открыться — тогда позвоните или напишите на Авито.';
-    }
+    setStatus('Откройте SMS и нажмите отправить. С компьютера SMS может не открыться — тогда позвоните или напишите на Авито.');
   });
 }

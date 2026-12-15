@@ -109,7 +109,7 @@ dispatch: "служебный лист #f3f4f6 / #111827, акцент #1d4ed8, 
 
 ## 6. Technique
 
-Статика. Без аналитики, cookies, CDN, картинок. Форма перезвона только на workshop: поля «задача» и «телефон»; основная отправка — SMS на рабочий номер, Telegram по желанию. Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
+Статика. Без аналитики, cookies, CDN, картинок. Форма перезвона на workshop: поля «задача» и «телефон». Если задан `CALLBACK_HOOK` в `workshop/app.js`, браузер шлёт JSON на NAS/туннель; иначе SMS на рабочий номер, Telegram по желанию. Скрипт хука: `hooks/callback_hook.py`. Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
 
 Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`.
 
