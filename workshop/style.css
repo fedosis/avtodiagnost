@@ -84,7 +84,7 @@ section[id], h2[id], h1[id] { scroll-margin-top: calc(var(--header) + 12px); }
 @media (max-width:920px) {
   .header-inner { flex-wrap:wrap; }
   .js .menu-toggle { display:inline-flex; align-items:center; gap:8px; margin-left:auto; min-height:44px; padding:0 12px; background:transparent; color:inherit; border:1px solid currentColor; }
-  .js .header-phone { display:none; }
+  .header-phone { display:none; }
   .js nav { display:none; width:auto; position:absolute; left:0; right:0; top:100%; flex-direction:column; align-items:stretch; padding:8px 20px 16px; gap:0; }
   .header-inner { position:relative; }
   .js nav.is-open { display:flex; }

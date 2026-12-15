@@ -97,10 +97,8 @@ try {
       }
       assert.equal(await page.locator('img,svg,picture,meta[property="og:image"],link[rel="icon"]').count(),0);
       if(width<921){
-        await page.getByRole('button',{name:'Меню'}).click();
-        assert.equal(await page.getByRole('button',{name:'Меню'}).getAttribute('aria-expanded'),'true');
-        await page.locator('nav').getByRole('link',{name:'Отзывы',exact:true}).click();
-        assert.equal(await page.getByRole('button',{name:'Меню'}).getAttribute('aria-expanded'),'false');
+        assert.equal(await page.getByRole('button',{name:'Меню'}).count(),0);
+        await page.locator('nav').getByRole('link',{name:'Контакты',exact:true}).click();
         assert.ok(await page.locator('.mobile-contact').isVisible());
       }
       const violations=await axeClean(page,`${folder} ${width}`);

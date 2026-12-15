@@ -157,7 +157,7 @@ h2 { font-size: clamp(26px, 4vw, 36px); }
     margin-left: auto; min-height: 44px; padding: 0 12px;
     background: transparent; color: inherit; border: 1px solid #3a3f46;
   }
-  .js .header-phone { display: none; }
+  .header-phone { display: none; }
   .js nav {
     display: none; width: auto; position: absolute; left: 0; right: 0; top: 100%;
     background: var(--hero); border-bottom: 1px solid #2a2e33;
