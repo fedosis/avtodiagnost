@@ -71,3 +71,20 @@ if (form) {
     setStatus('Откройте SMS и нажмите отправить. С компьютера SMS может не открыться — тогда позвоните или напишите на Авито.');
   });
 }
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const motionNodes = document.querySelectorAll('.service-band, .review-card, .contact-card, .review-head');
+  if (motionNodes.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+    motionNodes.forEach(node => {
+      node.classList.add('reveal');
+      io.observe(node);
+    });
+  }
+}
