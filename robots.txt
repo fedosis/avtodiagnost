@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fedosis.github.io/avtodiagnost/sitemap.xml
