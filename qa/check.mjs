@@ -10,11 +10,14 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'qa/artifacts');
 await fs.mkdir(out,{recursive:true});
 const site=JSON.parse(await fs.readFile(path.join(root,'content/site.json'),'utf8'));
+const pages=JSON.parse(await fs.readFile(path.join(root,'content/pages.json'),'utf8'));
+const routes=['/',...pages.map(p=>`/${p.slug}/`)];
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.xml':'application/xml','.txt':'text/plain'};
 const server=http.createServer(async(req,res)=>{
  try {
   const name=decodeURIComponent(new URL(req.url,'http://local').pathname);
-  const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
+  const pathname=name==='/'?'/index.html':name.endsWith('/')?name+'index.html':name;
+  const file=path.resolve(root,'.'+pathname);
   if(!file.startsWith(root+path.sep))throw Error('Invalid path');
   const data=await fs.readFile(file);
   res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(data);
@@ -45,8 +48,13 @@ try {
   assert.ok(links.includes(site.telegram));
   for(const href of links){
    if(href.startsWith('#'))assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
-   else assert.ok(['tel:'+site.phone,site.telegram,site.avito].includes(href),`unapproved link ${href}`);
+   else if(!['tel:'+site.phone,site.telegram,site.avito].includes(href)){
+    const target=new URL(href,page.url());
+    assert.ok(routes.includes(target.pathname),`unapproved link ${href}`);
+    if(target.hash && target.pathname==='/')assert.equal(await page.locator(target.hash).count(),1,`missing anchor ${href}`);
+   }
   }
+  assert.equal(await page.locator('img,svg,picture,meta[property="og:image"],link[rel="icon"]').count(),0);
   if(width<760){
    await page.getByRole('button',{name:'Меню'}).click();
    assert.equal(await page.getByRole('button',{name:'Меню'}).getAttribute('aria-expanded'),'true');
@@ -72,6 +80,23 @@ try {
   report.viewports.push({width,overflow,jsErrors:errors,networkFailures:failures,axeViolations:violations});
   console.log(JSON.stringify(report.viewports.at(-1)));
   assert.equal(violations.length,0,`axe violations at ${width}`);
+  for(const item of pages){
+   await page.goto(new URL(item.slug+'/',base).href,{waitUntil:'networkidle'});
+   assert.equal(await page.locator('h1').count(),1);
+   assert.equal(await page.locator('h1').innerText(),item.title);
+   assert.equal(await page.locator('.detail-section').count(),item.sections.length);
+   assert.equal(await page.locator('.detail-aside a').count(),3);
+   assert.equal(await page.locator('img,svg,picture,meta[property="og:image"],link[rel="icon"]').count(),0);
+   assert.ok(await page.title());
+   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),site.url+item.slug+'/');
+   assert.equal(await page.locator('a[href="'+site.telegram+'"]').count(),1);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${item.slug} ${width}`);
+   const serviceAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   assert.equal(serviceAxe.violations.length,0,`axe ${item.slug} ${width}: ${JSON.stringify(serviceAxe.violations.map(v=>v.id))}`);
+   if(width===390||width===1440)await page.screenshot({path:path.join(out,`${item.slug}-${width}.png`),fullPage:true});
+  }
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(failures,[]);
   await context.close();
  }
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
@@ -81,7 +106,12 @@ try {
  assert.ok(await page.locator('nav').isVisible());
  await page.locator('details summary').first().click();
  assert.equal(await page.locator('details').first().getAttribute('open'),'');
- report.noJavaScript='content, navigation and case disclosures passed';
+ for(const item of pages){
+  await page.goto(new URL(item.slug+'/',base).href);
+  assert.ok(await page.locator('nav').isVisible());
+  assert.equal(await page.locator('.detail-section').count(),item.sections.length);
+ }
+ report.noJavaScript='all five pages and navigation visible; case disclosure passed';
  await nojs.close();
  console.log('QA PASSED');
 } finally {
