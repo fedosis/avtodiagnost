@@ -7,7 +7,7 @@
 ```yaml
 description: "Одностраничный лендинг независимого специалиста по автодиагностике в Мурманске. Аудитория — владельцы легковых, коммерческих и спецмашин, а также автосервисы."
 status: "рабочий макет — workshop"
-change: "услуги: крупнее заголовки, чередующийся фон, карточка текста, появление пунктов"
+change: "убрать форму перезвона до повторного подключения"
 ```
 
 Временная публикация для выбора макета. После выбора один вариант станет постоянной главной.
@@ -33,7 +33,7 @@ change: "услуги: крупнее заголовки, чередующийс
 2. `hero` — H1, предложение, один основной CTA (Авито), фото специалиста в сервисе (`workshop/assets/hero.webp`, jpeg-запас)
 3. `diagnostika` / `funktsii` / `proshivka` / `probeg` — четыре услуги. Workshop: диагностика — CARMAN легковые и Techstream; кодирование — XENTRY и CARMAN коммерция; ГУ в прошивке; в пробеге две приборки. Фото объявлений без анимации, object-fit:cover на весь слот.
 4. `reviews` — четыре согласованных отзыва Авито
-5. `contacts` — город, телефон, Telegram, Авито, форма «Перезвоните мне» (задача + телефон). Основной путь заявки — SMS на опубликованный номер (без VPN). Telegram — запасной. Без своего сервера.
+5. `contacts` — город, телефон, Telegram, Авито. Форма «Перезвоните мне» временно снята, подключим позже.
 6. `footer` + мобильная нижняя панель связи
 
 У `workshop` нет секций process и faq.
@@ -125,9 +125,9 @@ dispatch: "служебный лист #f3f4f6 / #111827, акцент #1d4ed8, 
 
 ## 6. Technique
 
-Статика. Без аналитики, cookies, CDN. Картинки workshop: герой + скрины в диагностике и кодировании. Форма перезвона на workshop: поля «задача» и «телефон». Если задан `CALLBACK_HOOK` в `workshop/app.js`, браузер шлёт JSON на NAS/туннель; иначе SMS на рабочий номер, Telegram по желанию. Скрипт хука: `hooks/callback_hook.py`. Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
+Статика. Без аналитики, cookies, CDN. Картинки workshop: герой, скрины, фото услуг. Форма перезвона на workshop временно снята (хук в `workshop/app.js` и `hooks/callback_hook.py` остаются). Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
 
-Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`.
+Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`. У workshop: title/description с городом и услугами, Open Graph, JSON-LD AutomotiveRepair без выдуманного адреса.
 
 Title корня: `Варианты лендинга — Автодиагностика в Мурманске`
 
