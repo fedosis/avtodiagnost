@@ -1,16 +1,17 @@
 # Architecture
 
 ## Goal
-Temporary comparison of four static landing variants for an independent automotive diagnostics specialist in Murmansk. Facts, contacts and reviews stay shared. No framework, backend, tracking, forms, or live images.
+Public static landing for an independent automotive diagnostics specialist in Murmansk. The workshop layout is the homepage.
 
 ## Files
-- `index.html` + `style.css`: variant chooser (noindex)
-- `current/`, `workshop/`, `trust/`, `dispatch/`: one page each (`index.html`, `style.css`, `app.js`)
-- `robots.txt`, `sitemap.xml`: root URL
+- `index.html`, `style.css`, `app.js`, `assets/`: public homepage (index,follow)
+- `workshop/`: redirect + canonical to `/` (noindex)
+- `current/`, `trust/`, `dispatch/`, `variants/`: drafts (noindex, disallowed in robots)
+- `robots.txt`, `sitemap.xml`, `404.html`
 - `qa/check.mjs`: local Chromium checks
 
 ## Decisions
-Primary CTA is Avito. Telegram is `https://t.me/fedosis`. Workshop hero uses `workshop/assets/hero.webp`. Diagnostics: CARMAN cars + Techstream. Coding: XENTRY then CARMAN commercial. Flashing uses the head-unit photo; mileage uses two instrument-cluster photos. Callback form is temporarily off the page.
+Primary CTA is Avito. Telegram is `https://t.me/fedosis`. Homepage is the workshop page. Callback form is temporarily off. Do not add prices or how-tos.
 
 ## Verification
 `node qa/check.mjs` in the project directory.
