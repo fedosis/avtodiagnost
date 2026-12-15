@@ -154,6 +154,7 @@ h2 { font-size: clamp(24px, 3.4vw, 36px); }
   border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
 }
 .callback-form button { justify-self: start; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .form-note, .form-status { margin: 0; font-size: 13px; color: var(--faint); font-weight: 500; }
 
 .footer { padding: 24px 0 96px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }

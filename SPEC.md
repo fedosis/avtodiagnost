@@ -33,7 +33,7 @@ change: "официальная мастерская: оформление ка�
 2. `hero` — H1, предложение, один основной CTA (Авито), слот под фото
 3. `diagnostika` / `funktsii` / `proshivka` / `probeg` — четыре услуги и слот под фото в каждой
 4. `reviews` — четыре согласованных отзыва Авито
-5. `contacts` — город, телефон, Telegram, Авито, форма «Перезвоните мне» (задача + телефон). Заявка уходит в Telegram `@fedosis`, без своего сервера.
+5. `contacts` — город, телефон, Telegram, Авито, форма «Перезвоните мне» (задача + телефон). Основной путь заявки — SMS на опубликованный номер (без VPN). Telegram — запасной. Без своего сервера.
 6. `footer` + мобильная нижняя панель связи
 
 У `workshop` нет секций process и faq.
@@ -109,7 +109,7 @@ dispatch: "служебный лист #f3f4f6 / #111827, акцент #1d4ed8, 
 
 ## 6. Technique
 
-Статика. Без аналитики, cookies, CDN, картинок. Форма перезвона только на workshop: поля «задача» и «телефон», отправка в Telegram. Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
+Статика. Без аналитики, cookies, CDN, картинок. Форма перезвона только на workshop: поля «задача» и «телефон»; основная отправка — SMS на рабочий номер, Telegram по желанию. Skip-link, `:focus-visible`, `prefers-reduced-motion`, `text-wrap: balance` у заголовков.
 
 Canonical у корня: `https://fedosis.github.io/avtodiagnost/`. У вариантов — свой URL. На время сравнения у всех страниц `noindex,nofollow`.
 

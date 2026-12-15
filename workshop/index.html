@@ -8,7 +8,7 @@
   <title>Сложные случаи по диагностике в Мурманске</title>
   <meta name="description" content="Диагностика сложных случаев, дилерское ПО, работа с сервисами в Мурманске.">
   <link rel="canonical" href="https://fedosis.github.io/avtodiagnost/workshop/">
-  <link rel="stylesheet" href="style.css?v=official1">
+  <link rel="stylesheet" href="style.css?v=sms1">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -142,7 +142,7 @@
             <a class="button ghost" href="tel:+79633588255">Позвонить</a>
           </div>
 
-        <form class="callback-form" id="callback-form" action="https://t.me/fedosis" method="get">
+        <form class="callback-form" id="callback-form">
           <h3 class="callback-title">Перезвоните мне</h3>
           <label>Кратко задача
             <textarea name="task" required maxlength="300" rows="3" placeholder="Марка, год, что происходит"></textarea>
@@ -150,8 +150,11 @@
           <label>Телефон
             <input name="phone" type="tel" required maxlength="32" autocomplete="tel" inputmode="tel" placeholder="+7">
           </label>
-          <button class="button primary" type="submit">Отправить заявку</button>
-          <p class="form-note">Заявка откроется в Telegram. На сервер сайта ничего не уходит.</p>
+          <div class="form-actions">
+            <button class="button primary" type="submit" data-channel="sms">Отправить SMS</button>
+            <button class="button secondary" type="submit" data-channel="telegram">Открыть Telegram</button>
+          </div>
+          <p class="form-note">SMS уходит на этот же номер, VPN не нужен. Telegram — если он у вас открывается. Иначе позвоните или напишите на Авито.</p>
           <p class="form-status" hidden></p>
         </form>
         </div>
