@@ -231,6 +231,14 @@ Client explicitly approved this revision and publication together with the remai
 - Transparent service slots supersede earlier neutral/dark letterbox background requirements; 1440px supersedes earlier 1120px shared container references.
 - Re-run QA at 320, 390, 1440 and 1920px and visually inspect desktop/mobile before publication. Implementation and publication explicitly approved.
 
+### Approved — optical alignment and compact hero copy
+
+Client reports that the hero background looks shifted right on large screens. Live container geometry was verified centered; source hero photo itself places the mechanic and car to the right.
+
+Client explicitly approved the centered-background revision and requested smaller, higher text after sharing a screenshot showing description/buttons overlapping the mechanic. Implementation and publication approved.
+
+On desktop (min-width 1100px): constrain the hero picture layer to the same centered horizontal bounds as `.container` (max-width 1440px and existing side gutters), while preserving its existing vertical slot. Keep `object-fit: contain; object-position: center`, original source pixels, dark full-width section fill and text contrast overlays. Do not crop or independently center the mechanic. Align hero content toward the top with 44px vertical padding; restrict its text column to min(38% of the content container, 30rem). Reduce hero H1 to clamp(34px, 3vw, 44px), lead to 17px. Keep text left-aligned, preserve wording and button sizes, all other sections, pricing and metadata. Mobile below 1100px unchanged. Verify centered picture/container bounds, compact text placement, no text/button overlap with the mechanic in desktop screenshots, and no overflow at mobile and wide viewports.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

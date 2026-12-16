@@ -43,7 +43,7 @@ async function axeClean(page, label){
 }
 
 try {
-  for(const width of [320,390,1440,1920]){
+  for(const width of [320,390,1100,1280,1440,1920,2560,3440]){
     const context=await browser.newContext({viewport:{width,height:width<921?844:1000},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
     const page=await context.newPage();
     const errors=[]; const failures=[];
@@ -121,6 +121,26 @@ try {
     }
     const contentWidth=await page.locator('.header .container').evaluate(e=>e.getBoundingClientRect().width);
     assert.ok(Math.abs(contentWidth-Math.min(width-40,1440))<1,`container width ${width}: ${contentWidth}`);
+    const heroGeometry=await page.locator('.hero').evaluate(hero=>{
+      const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,width:r.width};};
+      const copy=hero.querySelector('.hero-copy');
+      const title=hero.querySelector('h1');
+      const lead=hero.querySelector('.hero-lead');
+      return {hero:rect(hero),picture:rect(hero.querySelector('.hero-bg')),container:rect(hero.querySelector('.container')),
+        copy:rect(copy),paddingTop:getComputedStyle(copy).paddingTop,titleSize:parseFloat(getComputedStyle(title).fontSize),leadSize:getComputedStyle(lead).fontSize};
+    });
+    if(width>=1100){
+      assert.ok(Math.abs(heroGeometry.picture.left-heroGeometry.container.left)<1);
+      assert.ok(Math.abs(heroGeometry.picture.right-heroGeometry.container.right)<1);
+      assert.ok(Math.abs(heroGeometry.copy.top-heroGeometry.hero.top)<1);
+      assert.equal(heroGeometry.paddingTop,'44px');
+      assert.ok(heroGeometry.copy.width<=Math.min(heroGeometry.container.width*.38,480)+1);
+      assert.ok(heroGeometry.titleSize<=44);
+      assert.equal(heroGeometry.leadSize,'17px');
+    }else{
+      assert.equal(heroGeometry.paddingTop,'56px');
+      assert.equal(heroGeometry.leadSize,'18px');
+    }
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,`home overflow ${width}`);
     const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -138,7 +158,8 @@ try {
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
-    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits,backgrounds,contentWidth});
+    await page.locator('.hero').screenshot({path:path.join(out,`hero-${width}.png`)});
+    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits,backgrounds,contentWidth,heroGeometry});
     await context.close();
   }
 
