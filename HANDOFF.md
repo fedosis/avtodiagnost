@@ -108,7 +108,10 @@ Superseded: client rejected right-column photos. Next revision uses CSS section 
 Superseded: laptop mirrored, generated right-aligned thematic plates, height-fit `auto 100%`.
 
 ## Latest production — mirrored laptop and generated section plates
-Client asked to mirror the diagnostics laptop, fit it by height, align right, and generate thematic backgrounds for the other three services so most of the picture sits off the text. Files: `diagnostika-xentry-flip.webp`, `funktsii-bg-gen.webp`, `proshivka-bg-gen.webp`, `probeg-bg-gen.webp`. CSS `background-size: auto 100%; background-position: right center` plus the existing intensity gradient. Diagnostics two-column copy kept. Stylesheet `design.css?v=backgrounds5`.
+Superseded: two full-width diagnostics cards; light flashing plate; sections 2 and 4 copy on the right.
+
+## Latest production — two diagnostics cards, light flashing, right-side copy
+Diagnostics what/cost are two separate cards at full content width. Flashing uses `proshivka-bg-gen-light.webp`. Activation and odometer (`service-copy-end`) put copy on the right with photos pinned left. Stylesheet `design.css?v=backgrounds6`.
 
 ## Skills
 SEO: `seo` (eb-seo) and `seo-helper` are installed on lander. Follow `seo` checklists. Noindex is gone on the homepage on purpose.

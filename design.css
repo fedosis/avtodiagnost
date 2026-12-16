@@ -101,14 +101,43 @@ h3 { font-size: 21px; font-weight: 700; }
   background: linear-gradient(90deg, rgba(23,27,32,.96) 0%, rgba(23,27,32,.78) 32%, rgba(23,27,32,.28) 58%, rgba(23,27,32,0) 80%);
 }
 #diagnostika { --section-image: url("assets/diagnostika-xentry-flip.webp"); }
-#funktsii { --section-image: url("assets/funktsii-bg-gen.webp"); }
-#proshivka { --section-image: url("assets/proshivka-bg-gen.webp"); }
-#probeg { --section-image: url("assets/probeg-bg-gen.webp"); }
+#funktsii { --section-image: url("assets/funktsii-bg-gen-left.webp"); }
+#proshivka { --section-image: url("assets/proshivka-bg-gen-light.webp"); }
+#probeg { --section-image: url("assets/probeg-bg-gen-left.webp"); }
+.service-copy-end::before {
+  background-position: left center;
+  -webkit-mask-image: linear-gradient(90deg, #000 32%, rgba(0,0,0,.28) 68%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 32%, rgba(0,0,0,.28) 68%, transparent 100%);
+}
+.service-copy-end::after {
+  background: linear-gradient(90deg, rgba(23,27,32,0) 0%, rgba(23,27,32,.28) 42%, rgba(23,27,32,.78) 68%, rgba(23,27,32,.96) 100%);
+}
 .service-content { min-width: 0; }
 .service-copy { min-width: 0; max-width: min(62%, 780px); padding: 26px 30px; background: rgba(243,245,246,.62); border: 1px solid rgba(224,228,232,.55); border-radius: var(--radius); backdrop-filter: blur(12px); }
-#diagnostika .service-copy { max-width: min(62%, 820px); }
+.service-copy-end .service-copy { margin-left: auto; }
+.service-copy-end h2 { margin-left: auto; max-width: min(62%, 780px); }
+#diagnostika .service-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 20px;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+#diagnostika .service-what, #diagnostika .service-cost {
+  min-width: 0;
+  padding: 26px 30px;
+  background: rgba(243,245,246,.72);
+  border: 1px solid rgba(224,228,232,.55);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+}
 .service-copy--split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 8px 36px; align-items: start; }
 .service-cost { padding-left: 28px; border-left: 1px solid var(--border); }
+#diagnostika .service-cost { padding-left: 30px; border-left: 1px solid rgba(224,228,232,.55); }
 .service-cost h3:first-child { margin-top: 0; }
 .dark .service-cost { border-color: var(--border-dark); }
 .dark .service-copy { background: rgba(34,41,50,.62); border-color: var(--border-dark); }
@@ -178,6 +207,15 @@ h3 { font-size: 21px; font-weight: 700; }
   .hero-points li { align-items: flex-start; flex-direction: column; gap: 8px; }
   .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-copy, #diagnostika .service-copy { max-width: none; }
+  .service-copy-end h2 { max-width: none; margin-left: 0; }
+  .service-copy-end .service-copy { margin-left: 0; }
+  #diagnostika .service-copy { grid-template-columns: 1fr 1fr; }
+  .service-copy-end::before {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
+    background-position: left center;
+  }
+  .service-copy-end::after { background: linear-gradient(180deg, rgba(23,27,32,.96) 0%, rgba(23,27,32,.84) 48%, rgba(23,27,32,.38) 100%); }
   .service::before {
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
     mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
@@ -190,8 +228,9 @@ h3 { font-size: 21px; font-weight: 700; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .service-copy--split { grid-template-columns: 1fr; }
-  .service-cost { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 8px; }
+  .service-copy--split, #diagnostika .service-copy { grid-template-columns: 1fr; }
+  .service-cost, #diagnostika .service-cost { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 0; }
+  #diagnostika .service-cost { padding: 26px 30px; border: 1px solid rgba(224,228,232,.55); }
   .header-phone { display: none; }
   body { padding-bottom: 78px; }
   .mobile-contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--graphite); border-top: 1px solid var(--border-dark); }

@@ -315,6 +315,12 @@ Apply a **left-to-right intensity gradient**: stronger wash under the text, weak
 
 Horizontally mirror the diagnostics laptop (`assets/diagnostika-xentry-flip.webp`). Scale every service background to **fit section height** (`background-size: auto 100%`) and align to the **right edge**. Replace activation, flashing and odometer photos with generated thematic plates (`funktsii-bg-gen`, `proshivka-bg-gen`, `probeg-bg-gen`) composed with empty left / subject on the right so most of the picture is not under the text. Keep the intensity gradient and two-column diagnostics copy. No readable brand UI in the generated art.
 
+### Approved — diagnostics as two full-width cards; flashing light; sections 2 and 4 text on the right
+
+1. Diagnostics: split what/cost into **two separate cards**, full content width (no 62% cap). Wording unchanged.
+2. Flashing background must be **light** (`proshivka-bg-gen-light`). Text stays on the left.
+3. Sections 2 (activation) and 4 (odometer): **copy on the right**. Reverse the intensity gradient; pin those photos to the left (`funktsii-bg-gen-left`, `probeg-bg-gen-left`) so the picture is not under the text. Diagnostics and flashing keep left text / right photo.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

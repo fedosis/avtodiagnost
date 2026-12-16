@@ -56,10 +56,10 @@ try{
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
-    assert.equal(await page.locator('.service-copy--split .service-what, .service-copy--split .service-cost').count(),2);
+    assert.equal(await page.locator('#diagnostika .service-what, #diagnostika .service-cost').count(),2);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds5');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds6');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -86,9 +86,9 @@ try{
     assert.equal(backgrounds.length,4);
     const expected={
       diagnostika:'diagnostika-xentry-flip.webp',
-      funktsii:'funktsii-bg-gen.webp',
-      proshivka:'proshivka-bg-gen.webp',
-      probeg:'probeg-bg-gen.webp'
+      funktsii:'funktsii-bg-gen-left.webp',
+      proshivka:'proshivka-bg-gen-light.webp',
+      probeg:'probeg-bg-gen-left.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
@@ -98,8 +98,17 @@ try{
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
       assert.equal(bg.size.replace(/\s+/g,' '),'auto 100%',`background not height-fit: ${bg.id} ${bg.size}`);
     }
-    const splitCols=await page.locator('.service-copy--split').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const splitCols=await page.locator('#diagnostika .service-copy').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
     assert.equal(splitCols,width>900?2:1,'diagnostics copy is not two columns');
+    if(width>=1100){
+      const pair=await page.locator('#diagnostika .service-what, #diagnostika .service-cost').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().width));
+      assert.ok(Math.min(...pair)>200,'diagnostics cards too narrow');
+      const rightCopy=await page.locator('#funktsii .service-copy').evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        return {left:r.left,right:r.right,parentRight:e.closest('.container').getBoundingClientRect().right};
+      });
+      assert.ok(rightCopy.parentRight-rightCopy.right<8,'activation copy is not right-aligned');
+    }
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
       const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};
