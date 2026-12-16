@@ -166,15 +166,15 @@ h3 { font-size: 21px; font-weight: 700; }
 .price-card h3 { margin-bottom: 10px; }
 .price-card p { margin: 0; color: var(--muted); }
 .price-card p strong { color: var(--ink); }
-.contacts-layout { display: flex; flex-direction: column; gap: 24px; }
-.contacts-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.contacts-head h2 { margin: 0; }
-.contacts-person { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+.contacts-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) auto; grid-template-areas: "title person" "intro channels"; column-gap: 56px; row-gap: 20px; align-items: start; }
+.contacts-head { display: contents; }
+.contacts-head h2 { grid-area: title; margin: 0; align-self: center; }
+.contacts-person { grid-area: person; display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; justify-self: end; }
 .contact-name { margin: 0; color: var(--text-light); font-size: 22px; font-weight: 700; }
-.contact-intro { max-width: 46ch; margin: 0; color: var(--muted-light); font-size: 18px; line-height: 1.7; }
+.contact-intro { grid-area: intro; max-width: 46ch; margin: 0; color: var(--muted-light); font-size: 18px; line-height: 1.7; }
 .contact-phone { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 750; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .contact-phone .icon { width: 28px; height: 28px; color: var(--amber); flex: 0 0 auto; }
-.contact-channels { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-channels { grid-area: channels; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; justify-self: end; align-self: center; }
 .contact-channels .button { min-width: min(100%, 230px); }
 .telegram { width: 19px; height: 19px; }
 .site-footer { padding-block: 28px; border-top: 1px solid var(--border-dark); color: var(--muted-light); font-size: 13px; }
@@ -202,7 +202,10 @@ h3 { font-size: 21px; font-weight: 700; }
   .site-header nav { display: none; }
   .header-phone { display: inline-flex; margin-left: auto; }
   .contact-intro { display: none; }
-  .contacts-layout { gap: 20px; }
+  .contacts-layout { display: flex; flex-direction: column; gap: 20px; }
+  .contacts-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .contacts-head h2 { font-size: 22px; padding-left: 20px; margin: 0; }
+  .contacts-person, .contact-channels { justify-self: stretch; }
   .contact-channels { display: grid; grid-template-columns: 1fr 1fr; }
   .contact-channels .button { min-width: 0; width: 100%; }
   .contact-phone { font-size: clamp(22px, 5.2vw, 34px); margin: 0; }
@@ -277,8 +280,9 @@ h3 { font-size: 21px; font-weight: 700; }
   .hero-points .icon { width: 14px; height: 14px; }
   .hero-copy .actions { justify-content: flex-end; }
   .contacts-person { gap: 8px; }
-  .contact-name { font-size: 16px; }
-  .contact-phone { font-size: 16px; gap: 6px; }
+  .contacts-head h2 { font-size: 16px; padding-left: 16px; }
+  .contact-name { font-size: 14px; }
+  .contact-phone { font-size: 15px; gap: 6px; }
   .contact-phone .icon { width: 16px; height: 16px; }
   .actions { gap: 10px; }
   .button { padding: 12px 16px; font-size: 16px; }

@@ -65,7 +65,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact6');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow1');
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
@@ -114,6 +114,13 @@ try{
       assert.ok(prices.includes(snippet),`missing ${snippet}`);
     }
     if(width>=1100){
+      const contacts=await page.evaluate(()=>{
+        const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
+        return {phone:rect('.contact-phone'),intro:rect('.contact-intro'),channels:rect('.contact-channels')};
+      });
+      assert.ok(contacts.channels.top>=contacts.phone.bottom,'contact buttons are not below the phone');
+      assert.ok(contacts.channels.left>=contacts.intro.right-1,'contact buttons do not share the intro row');
+      assert.ok(Math.abs((contacts.channels.top+contacts.channels.bottom)/2-(contacts.intro.top+contacts.intro.bottom)/2)<2,'contact buttons are not aligned with the intro');
       const copyWidth=await page.locator('#diagnostika .service-copy').evaluate(e=>e.getBoundingClientRect().width);
       const zone=await page.locator('#diagnostika .container').evaluate(e=>e.getBoundingClientRect().width);
       assert.ok(Math.abs(copyWidth/zone-2/3)<.04,`diagnostics copy is not 2/3: ${copyWidth}/${zone}`);
