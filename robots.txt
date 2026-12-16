@@ -5,4 +5,10 @@ Disallow: /trust/
 Disallow: /dispatch/
 Disallow: /workshop/
 Disallow: /variants/
+Disallow: /diagnostika/
+Disallow: /aktivatsiya-funktsiy/
+Disallow: /proshivka-blokov/
+Disallow: /vosstanovlenie-probega/
+
+Host: https://autodiag51.ru
 Sitemap: https://autodiag51.ru/sitemap.xml
