@@ -158,7 +158,7 @@ h2 { font-size: clamp(30px, 4.8vw, 46px); }
   display: block; width: 100%; height: 100%;
 }
 .hero .photo-slot--filled img {
-  object-fit: cover; object-position: 52% 14%;
+  object-fit: cover; object-position: 68% 22%;
 }
 .photo-stack { display: grid; gap: 10px; min-width: 0; }
 .photo-slot--screen {
