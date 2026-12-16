@@ -160,6 +160,26 @@ Open Graph и Twitter совпадают с title/description. `og:locale` `ru_R
 
 Не ставить `meta keywords`. Не добавлять Метрику без отдельного запроса.
 
+### Approved — Wordstat-based keyword revision
+
+Status: explicitly approved by the client in chat. Implementation approved; publication requires separate approval.
+
+Evidence: Yandex Wordstat, 14.11.2026–13.12.2026, all regions, all devices, broad matching with Murmansk in the query. `диагностика авто мурманск` 58; `компьютерная диагностика мурманск` 41; `автодиагностика мурманск` 10; `чип тюнинг мурманск` 82; `корректировка пробега мурманск` 0. Counts overlap and are not unique people. Source: https://wordstat.yandex.ru/.
+
+Client decision: exclude the `автоэлектрик` cluster; do not target accessory installation (dashcams, etc.). Do not add services based on search volume alone.
+
+Proposed changes to the public homepage only:
+- Primary cluster: vehicle diagnostics and computer diagnostics in Murmansk. Retain `автодиагностика` as a natural synonym and brand label, not the sole primary phrase.
+- Title, og:title, twitter:title: `Компьютерная диагностика авто в Мурманске — адаптация и прошивка`.
+- Meta description, og:description, twitter:description: `Компьютерная диагностика авто в Мурманске на дилерском ПО. Адаптация после замены, скрытые функции и прошивка блоков. Напишите марку, год и задачу на Авито.`
+- H1: `Компьютерная диагностика авто в Мурманске`.
+- Hero lead: `Диагностика автомобилей в Мурманске на дилерском ПО: поиск неисправностей, адаптация после замены, активация скрытых функций и прошивка блоков. Если в городе уже отказали — напишите марку, год и что происходит.`
+- Diagnostics H2: `Компьютерная диагностика автомобилей и адаптация после замены`.
+- JSON-LD name follows the new H1; preserve `Автодиагностика Мурманск` as alternateName. Description emphasizes computer vehicle diagnostics, preserving the existing service catalog and verified facts.
+- Retain the current programming, coding and odometer services. Zero frequency for one query is not grounds to remove a service. Do not introduce `чип-тюнинг` as a primary keyword from this preliminary sample: query intent and the precise offer need separate validation.
+- No meta keywords, keyword stuffing, new pages, layout changes, or changes to reviews, contacts, CTA and photos. Update QA expectations for the new H1 when implementing.
+- These approved values supersede conflicting SEO title/description/H1 values above. No deployment without review or explicit approval.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

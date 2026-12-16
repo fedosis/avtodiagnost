@@ -51,7 +51,19 @@ try {
     page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)failures.push([r.status(),r.url()]);});
     await page.goto(origin+'/',{waitUntil:'networkidle'});
     assert.equal(await page.locator('h1').count(),1);
-    assert.equal(await page.locator('h1').innerText(),'Автодиагностика в Мурманске');
+    assert.equal(await page.locator('h1').innerText(),'Компьютерная диагностика авто в Мурманске');
+    const title='Компьютерная диагностика авто в Мурманске — адаптация и прошивка';
+    const description='Компьютерная диагностика авто в Мурманске на дилерском ПО. Адаптация после замены, скрытые функции и прошивка блоков. Напишите марку, год и задачу на Авито.';
+    assert.equal(await page.title(),title);
+    for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])
+      assert.equal(await page.locator(selector).getAttribute('content'),title);
+    for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])
+      assert.equal(await page.locator(selector).getAttribute('content'),description);
+    const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(schema.name,await page.locator('h1').innerText());
+    assert.equal(schema.alternateName,'Автодиагностика Мурманск');
+    assert.equal(await page.locator('meta[name="keywords"]').count(),0);
+    assert.equal(await page.locator('#diagnostika-title').innerText(),'Компьютерная диагностика автомобилей и адаптация после замены');
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
     assert.equal(await page.locator('.photo-slot').count(),7);
     assert.equal(await page.locator('.review-card').count(),4);
