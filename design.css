@@ -203,8 +203,9 @@ h3 { font-size: 21px; font-weight: 700; }
   .header-phone { display: inline-flex; margin-left: auto; }
   .contact-intro { display: none; }
   .contacts-layout { display: flex; flex-direction: column; gap: 20px; }
-  .contacts-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-  .contacts-head h2 { font-size: 22px; padding-left: 20px; margin: 0; }
+  .contacts-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
+  .contacts-head h2 { font-size: 22px; padding-left: 20px; margin: 0 auto 0 0; text-align: left; }
+  .contacts-person { margin-left: auto; }
   .contacts-person, .contact-channels { justify-self: stretch; }
   .contact-channels { display: grid; grid-template-columns: 1fr 1fr; }
   .contact-channels .button { min-width: 0; width: 100%; }

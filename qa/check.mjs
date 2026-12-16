@@ -65,7 +65,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow1');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow2');
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
@@ -142,6 +142,14 @@ try{
         container:r(document.querySelector('.site-header .container')),viewport:document.documentElement.clientWidth};
     });
     assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
+    if(width<1100){
+      const alignment=await page.evaluate(()=>{
+        const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right};};
+        return {head:r(document.querySelector('.contacts-head')),title:r(document.querySelector('.contacts-head h2')),person:r(document.querySelector('.contacts-person'))};
+      });
+      assert.ok(Math.abs(alignment.title.left-alignment.head.left)<1,'contact title is not left-aligned');
+      assert.ok(Math.abs(alignment.person.right-alignment.head.right)<1,'contact name and phone are not right-aligned');
+    }
     if(width<1100) assert.ok(geometry.hero.height<1080-1,'hero still forced to full viewport on narrow screen');
     assert.equal(geometry.position,'static');
     assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
