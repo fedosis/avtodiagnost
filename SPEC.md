@@ -205,6 +205,17 @@ Client explicitly approved the following copy, implementation and publication in
 - Do not imply that fault repair, code clearing, adaptation or comprehensive fault tracing are included in the base scan price.
 - No changes to other service prices, contacts, reviews or CTA. These approved supplied prices supersede the earlier blanket no-prices requirement for diagnostics and travel only; do not invent other prices. Preserve existing SEO metadata and JSON-LD; no fixed-price offer markup, since these are starting prices with separate travel fees.
 
+### Approved — fit images without cropping
+
+Client explicitly approved proportional image scaling without cropping, implementation and publication in chat.
+
+- Scope: all eight content images on the public homepage, including the hero image and the seven service photos/screenshots. Do not modify source image files or unpublished variants.
+- Use `object-fit: contain; object-position: center` in all applicable desktop/mobile styles and theme overrides. Preserve intrinsic proportions; show the complete source image, without stretching or cropping.
+- Preserve existing image slots, responsive grid and photo-column heights. Empty space caused by differing aspect ratios is intentional: use existing neutral photo-slot backgrounds and the existing dark hero background, not blurred duplicates or new decorative fills.
+- Disable any hero-image zoom/transform that would crop an otherwise contained image. Preserve hero copy, CTA, contrast overlays, service copy, pricing and SEO metadata.
+- These approved requirements supersede all earlier `cover`, edge-to-edge filling and no-empty-space image requirements, including hero positioning overrides.
+- Verify all eight images on mobile and desktop: computed object-fit and centering, loaded assets, no crop-inducing image transforms, no overflow, readable hero copy and intact CTA. Publication explicitly approved.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

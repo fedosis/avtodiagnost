@@ -43,7 +43,7 @@ async function axeClean(page, label){
 }
 
 try {
-  for(const width of [390,1440]){
+  for(const width of [320,390,1440,1920]){
     const context=await browser.newContext({viewport:{width,height:width<921?844:1000},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
     const page=await context.newPage();
     const errors=[]; const failures=[];
@@ -79,6 +79,30 @@ try {
     assert.equal(await page.locator('#funktsii img').count(),2);
     assert.equal(await page.locator('#proshivka img').count(),1);
     assert.equal(await page.locator('#probeg img').count(),2);
+    const images=page.locator('.hero-bg img, .photo-slot img');
+    assert.equal(await images.count(),8);
+    for(const image of await images.all()){
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+    }
+    const imageFits=await images.evaluateAll(nodes=>nodes.map(img=>{
+      const style=getComputedStyle(img);
+      const rect=img.getBoundingClientRect();
+      return {src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0,
+        fit:style.objectFit,position:style.objectPosition,transform:style.transform,
+        width:rect.width,height:rect.height};
+    }));
+    for(const image of imageFits){
+      assert.equal(image.loaded,true,`image not loaded: ${image.src}`);
+      assert.equal(image.fit,'contain',`image cropped: ${image.src}`);
+      assert.equal(image.position,'50% 50%',`image not centered: ${image.src}`);
+      assert.equal(image.transform,'none',`image transformed: ${image.src}`);
+      assert.ok(image.width>0&&image.height>0,`empty image slot: ${image.src}`);
+    }
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    assert.deepEqual(await images.evaluateAll(nodes=>nodes.map(img=>getComputedStyle(img).transform)),Array(8).fill('none'));
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(()=>window.scrollTo(0,0));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,`home overflow ${width}`);
     const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -96,7 +120,7 @@ try {
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
-    report.pages.push({page:'home',width,overflow,axeViolations:violations});
+    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits});
     await context.close();
   }
 
