@@ -27,6 +27,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
 const report={origin,browser:browser.version(),pages:[],externalLinks:'href validation only; no calls or messages sent'};
+const publishedBaseline=JSON.parse(await fs.readFile(path.join(root,'qa/content-baseline.json'),'utf8'));
 
 function allowed(href, pageKind){
   if(!href) return false;
@@ -43,7 +44,7 @@ async function axeClean(page, label){
 }
 
 try {
-  for(const width of [320,390,1100,1280,1440,1600,1920,2560,3440]){
+  for(const width of [320,390,768,1024,1100,1280,1440,1599,1600,1601,1920,2560,3440]){
     const context=await browser.newContext({viewport:{width,height:width<921?844:1080},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
     const page=await context.newPage();
     const errors=[]; const failures=[];
@@ -63,6 +64,21 @@ try {
     assert.equal(schema.name,await page.locator('h1').innerText());
     assert.equal(schema.alternateName,'Автодиагностика Мурманск');
     assert.equal(await page.locator('meta[name="keywords"]').count(),0);
+    const preserved=await page.evaluate(baseline=>{
+      const collect=(doc,selector)=>[...doc.querySelectorAll(selector)].map(e=>e.textContent.trim().replace(/\s+/g,' '));
+      return Object.entries(baseline).map(([selector,before])=>({selector,before,after:collect(document,selector)}));
+    },publishedBaseline);
+    for(const entry of preserved) assert.deepEqual(entry.after,entry.before,`changed source content ${entry.selector}`);
+    assert.deepEqual(await page.locator('.direction-card').evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href'))),['#diagnostika','#funktsii','#proshivka','#probeg']);
+    assert.equal(await page.locator('.direction-card > svg').count(),4);
+    assert.equal(await page.locator('.hero-features li').count(),3);
+    assert.equal(await page.locator('.hero-features svg').count(),3);
+    assert.equal(await page.locator('a[href*="wa.me"],a[href*="whatsapp"]').count(),0);
+    assert.equal(await page.locator('form').count(),0);
+    const cardColumns=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    assert.equal(cardColumns,width>=1100?4:width>540?2:1);
+    const markers=await page.locator('main h2').evaluateAll(nodes=>nodes.map(e=>({content:getComputedStyle(e,'::before').content,width:getComputedStyle(e,'::before').width})));
+    for(const marker of markers){assert.equal(marker.content,'""');assert.equal(marker.width,'6px');}
     assert.equal(await page.locator('#diagnostika-title').innerText(),'Компьютерная диагностика автомобилей и адаптация после замены');
     assert.equal(await page.locator('#diagnostika-price-title').innerText(),'Стоимость компьютерной диагностики');
     assert.equal((await page.locator('#diagnostika-price-title + p').innerText()).replace(/\u00a0/g,' '),'Диагностика — от 1 200 ₽. В стоимость входят сканирование всех блоков автомобиля и PDF-отчёт об ошибках. Отправлю отчёт на почту или в мессенджер.');
@@ -122,7 +138,7 @@ try {
     const contentWidth=await page.locator('.header .container').evaluate(e=>e.getBoundingClientRect().width);
     assert.ok(Math.abs(contentWidth-Math.min(width-40,1440))<1,`container width ${width}: ${contentWidth}`);
     const heroGeometry=await page.locator('.hero').evaluate(hero=>{
-      const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,width:r.width};};
+      const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
       const copy=hero.querySelector('.hero-copy');
       const title=hero.querySelector('h1');
       const lead=hero.querySelector('.hero-lead');
@@ -132,16 +148,17 @@ try {
     if(width>=1100){
       assert.ok(Math.abs(heroGeometry.picture.left-heroGeometry.container.left)<1);
       assert.ok(Math.abs(heroGeometry.picture.right-heroGeometry.container.right)<1);
-      assert.ok(Math.abs(heroGeometry.copy.top-heroGeometry.hero.top)<1);
-      assert.equal(heroGeometry.paddingTop,width>=1600?'152px':'44px');
-      const shift=width>=1600?Math.min(width*.1,192):0;
+      assert.ok(Math.abs(heroGeometry.copy.top-heroGeometry.container.top-heroGeometry.container.height*.1)<1,`hero vertical percentage ${width}`);
+      assert.equal(heroGeometry.paddingTop,'0px');
+      const shift=heroGeometry.container.width*.1;
       assert.ok(Math.abs(heroGeometry.copy.left-heroGeometry.container.left-shift)<1,`hero horizontal shift ${width}`);
       assert.ok(heroGeometry.copy.width<=Math.min(heroGeometry.container.width*.38,480)+1);
-      assert.ok(heroGeometry.titleSize<=44);
+      assert.ok(heroGeometry.titleSize<=48);
       assert.equal(heroGeometry.leadSize,'17px');
     }else{
-      assert.equal(heroGeometry.paddingTop,'56px');
-      assert.equal(heroGeometry.leadSize,'18px');
+      assert.equal(heroGeometry.paddingTop,'36px');
+      assert.equal(heroGeometry.leadSize,'17px');
+      assert.ok(heroGeometry.picture.top>=heroGeometry.copy.bottom-1,'mobile hero copy overlaps photograph');
     }
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,`home overflow ${width}`);
@@ -156,6 +173,13 @@ try {
     if(width<921){
       assert.ok(await page.locator('.mobile-contact').isVisible());
     }
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),true);
+    await page.locator('.direction-card').first().focus();
+    assert.equal(await page.locator('.direction-card').first().evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+    await page.locator('.direction-card').first().click();
+    assert.equal(new URL(page.url()).hash,'#diagnostika');
+    await page.evaluate(()=>{history.replaceState(null,'',location.pathname);window.scrollTo(0,0);});
     const violations=await axeClean(page,`home ${width}`);
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);

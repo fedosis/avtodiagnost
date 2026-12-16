@@ -82,16 +82,12 @@ nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--m
   .hero { min-height: min(50vw, 800px); align-items: start; }
   .hero-bg { width: min(calc(100% - 40px), 1440px); margin-inline: auto; }
   .hero-bg img { object-position: center; }
-  .hero-copy { padding: 44px 0; max-width: min(38%, 30rem); }
+  .hero > .container { align-self: stretch; }
+  .hero-copy { top: 10%; margin-left: 10%; padding: 0 0 44px; max-width: min(38%, 30rem); }
   .hero h1 { font-size: clamp(34px, 3vw, 44px); }
   .hero .hero-lead { font-size: 17px; }
 }
-@media (min-width: 1600px) {
-  .hero-copy {
-    margin-left: min(10vw, 192px);
-    padding-top: calc(44px + min(10vh, 108px));
-  }
-}
+
 @media (max-width: 1099px) {
   .hero::after {
     background: linear-gradient(180deg, rgba(15,23,42,.82) 0%, rgba(15,23,42,.58) 48%, rgba(15,23,42,.42) 100%);
