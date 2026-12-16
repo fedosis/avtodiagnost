@@ -251,8 +251,8 @@ nav a,
   padding-block: 64px 76px;
 }
 
-.review-head p {
-  color: var(--muted);
+.rating-score {
+  color: #20262d;
 }
 
 .review-card {
