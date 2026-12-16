@@ -51,7 +51,7 @@ try {
     page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)failures.push([r.status(),r.url()]);});
     await page.goto(origin+'/',{waitUntil:'networkidle'});
     assert.equal(await page.locator('h1').count(),1);
-    assert.equal(await page.locator('h1').innerText(),'Автодиагностика в Мурманске: сложные случаи');
+    assert.equal(await page.locator('h1').innerText(),'Автодиагностика в Мурманске');
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
     assert.equal(await page.locator('.photo-slot').count(),7);
     assert.equal(await page.locator('.review-card').count(),4);
