@@ -1,0 +1,487 @@
+/*
+ * Graphite & Amber — цветовая тема для autodiag51.ru
+ *
+ * Подключать ПОСЛЕ основного style.css:
+ * <link rel="stylesheet" href="theme-graphite-amber.css">
+ *
+ * Файл меняет цвета и визуальные акценты, не перестраивая HTML-разметку.
+ */
+
+:root {
+  --bg: #f3f4f5;
+  --paper: #ffffff;
+  --ink: #20262d;
+  --muted: #59636f;
+  --faint: #818b96;
+  --line: #e0e4e8;
+
+  --accent: #e5a13a;
+  --accent-hover: #c98219;
+
+  --hero: #171b20;
+  --hero-text: #f4f6f8;
+
+  --green: #276b49;
+  --star: #d18b22;
+
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, Manrope, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Верхняя навигация */
+
+.header {
+  background: rgba(23, 27, 32, 0.96);
+  border-bottom: 1px solid #343b43;
+  color: var(--hero-text);
+}
+
+.brand {
+  color: #f4f6f8;
+}
+
+.brand small {
+  color: #e5a13a;
+}
+
+.js nav {
+  background: transparent;
+}
+
+nav a,
+.chooser-back {
+  color: #c3cbd3;
+}
+
+.header-phone {
+  background: var(--accent);
+  color: #171b20;
+  border-radius: 10px;
+}
+
+.menu-toggle {
+  color: #f4f6f8;
+  border-color: #46505a;
+}
+
+/* Первый экран */
+
+.hero {
+  background:
+    linear-gradient(112deg, #171b20 0%, #1c232a 58%, #222932 100%);
+  color: var(--hero-text);
+}
+
+.hero::before {
+  background: radial-gradient(
+    circle,
+    rgba(229, 161, 58, 0.16),
+    transparent 70%
+  );
+}
+
+.hero-badge {
+  background: rgba(229, 161, 58, 0.09);
+  border-color: rgba(229, 161, 58, 0.38);
+  color: #f2c477;
+}
+
+.hero-lead {
+  color: #c5cbd1;
+}
+
+.hero .photo-slot {
+  background: #222932;
+  border-color: #39434e;
+  border-radius: 18px;
+}
+
+.button {
+  border-radius: 10px;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #171b20;
+}
+
+.button.ghost {
+  border-color: rgba(244, 246, 248, 0.42);
+  color: #f4f6f8;
+}
+
+.button.outline,
+.button.secondary {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* Фотографии и блоки услуг */
+
+.photo-slot {
+  background: #e5e8eb;
+  border-radius: 14px;
+}
+
+.photo-slot--screen,
+.photo-slot--shot {
+  background: #20262d;
+  border-radius: 14px;
+}
+
+.service-band {
+  padding-block: 76px;
+}
+
+.service-band:nth-of-type(even) {
+  background: #f0f1f2;
+}
+
+.service-band:nth-of-type(odd) {
+  background: #ffffff;
+}
+
+.service-band h2 {
+  color: #20262d;
+}
+
+.split > h2::after {
+  background: var(--accent);
+  width: 58px;
+  height: 4px;
+}
+
+.service-copy {
+  background: #fff;
+  border: 1px solid #e1e4e7;
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 8px 22px;
+  box-shadow: 0 8px 24px rgba(23, 27, 32, 0.045);
+}
+
+.service-band li {
+  color: #303943;
+  border-top-color: #e8eaed;
+  font-size: 16px;
+  padding: 15px 0 15px 27px;
+  position: relative;
+}
+
+.service-band li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 17px;
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid #c98219;
+  border-bottom: 2px solid #c98219;
+  transform: rotate(45deg);
+}
+
+.service-band li:first-child::before {
+  top: 17px;
+}
+
+/* Дополнительные информационные карточки */
+
+.why {
+  background: #f3f4f5;
+}
+
+.why-card,
+.steps li,
+.faq-list details {
+  background: #fff;
+  border: 1px solid #e0e4e8;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(23, 27, 32, 0.035);
+}
+
+.why-card h3,
+.steps li,
+.faq-list summary {
+  color: #20262d;
+}
+
+.steps li::before {
+  background: var(--accent);
+  color: #171b20;
+}
+
+/* Отзывы */
+
+.review-section {
+  background: #f0f1f2;
+  padding-block: 64px 76px;
+}
+
+.review-head p {
+  color: var(--muted);
+}
+
+.review-card {
+  background: #fff;
+  border: 1px solid #e0e4e8;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 22px rgba(23, 27, 32, 0.04);
+}
+
+.review-avatar {
+  background: #f1f2f3;
+  color: #4a535d;
+}
+
+.review-date {
+  color: #59636f;
+}
+
+.review-stars {
+  color: var(--star);
+}
+
+.review-deal {
+  color: var(--green);
+}
+
+/* Контакты */
+
+.contact-section {
+  background: #171b20;
+  color: #f4f6f8;
+  padding-block: 72px 88px;
+}
+
+.contact-section h2 {
+  color: #f4f6f8;
+}
+
+.contact-section .contact-intro {
+  color: #b7c0c9;
+}
+
+.contact-card {
+  background: #222932;
+  border: 1px solid #39434e;
+  border-radius: 16px;
+  color: #f4f6f8;
+}
+
+.contact-card .field-label {
+  color: #aab4be;
+}
+
+.contact-phone {
+  color: #f4f6f8;
+}
+
+.contact-card .location,
+.contact-section .location {
+  color: #e5a13a;
+}
+
+.contact-card .button.ghost {
+  color: #f4f6f8;
+  border-color: #59636f;
+}
+
+.callback-form input,
+.callback-form textarea {
+  background: #f8f9fa;
+  border-color: #59636f;
+  color: #20262d;
+  border-radius: 10px;
+}
+
+.callback-form input::placeholder,
+.callback-form textarea::placeholder {
+  color: #818b96;
+}
+
+.form-note,
+.form-status {
+  color: #aab4be;
+}
+
+/* Подвал */
+
+.footer {
+  background: #111519;
+  border-top: 1px solid #343b43;
+  color: #aab4be;
+}
+
+.footer-brand {
+  color: #f4f6f8;
+}
+
+/* Мобильная нижняя панель */
+
+@media (max-width: 920px) {
+  .js nav {
+    background: #171b20;
+    border-top: 1px solid #343b43;
+    border-bottom: 1px solid #343b43;
+  }
+
+  .js nav a {
+    color: #f4f6f8;
+  }
+
+  .mobile-contact {
+    background: #171b20;
+    border-top: 1px solid #39434e;
+  }
+
+  .mobile-call {
+    background: #222932;
+    border-color: #59636f;
+    color: #f4f6f8;
+  }
+
+  .mobile-avito {
+    background: var(--accent);
+    color: #171b20;
+  }
+
+  .footer {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 38px 42px;
+  }
+
+  .hero .photo-slot {
+    border-radius: 14px;
+  }
+
+  .service-band {
+    padding-block: 52px;
+  }
+
+  .service-copy {
+    padding-inline: 16px;
+  }
+
+  .service-band li {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .review-section {
+    padding-block: 48px 56px;
+  }
+
+  .review-card {
+    padding: 17px;
+  }
+
+  .contact-section {
+    padding-block: 52px 64px;
+  }
+}
+
+/* Наведение — только для устройств с мышью */
+
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    color: #fff;
+  }
+
+  .header-phone:hover {
+    background: #f2b653;
+  }
+
+  .button.primary:hover {
+    background: #f2b653;
+  }
+
+  .button.ghost:hover {
+    border-color: var(--accent);
+    color: #f2c477;
+  }
+
+  .review-card:hover {
+    border-color: #e5a13a;
+    box-shadow: 0 10px 28px rgba(23, 27, 32, 0.08);
+  }
+
+  .why-card:hover,
+  .steps li:hover,
+  .faq-list details:hover {
+    border-color: #e5a13a;
+  }
+}
+
+/* Фото-колонка тянется на высоту текста, без кучкования сверху */
+@media (min-width: 1100px) {
+  .split {
+    align-items: stretch;
+  }
+
+  .split > .service-copy {
+    align-self: start;
+  }
+
+  .split > .photo-slot,
+  .split > .photo-stack {
+    align-self: stretch;
+  }
+
+  .split > .photo-stack {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    min-height: 420px;
+  }
+
+  .split > .photo-slot {
+    min-height: 420px;
+  }
+
+  .split > .photo-stack .photo-slot {
+    min-height: 0;
+  }
+
+  .split > .photo-slot,
+  .split > .photo-stack .photo-slot {
+    aspect-ratio: auto;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .split > .photo-slot img,
+  .split > .photo-stack .photo-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
