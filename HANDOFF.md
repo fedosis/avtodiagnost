@@ -105,7 +105,10 @@ Root QA updated for the intentional hero paragraph removal, preserved service co
 Superseded: client rejected right-column photos. Next revision uses CSS section backgrounds with an intensity gradient.
 
 ## Latest production — background photos with intensity gradient
-Client asked that service images be section backgrounds, with a gradient of intensity so text stays readable. Diagnostics stays two-column (what | cost). Colour laptop, CARMAN, brightened head-unit and 40% odometer cluster are CSS `::before` backgrounds plus a left-to-right wash. No service `<figure>`. Stylesheet `design.css?v=backgrounds4`.
+Superseded: laptop mirrored, generated right-aligned thematic plates, height-fit `auto 100%`.
+
+## Latest production — mirrored laptop and generated section plates
+Client asked to mirror the diagnostics laptop, fit it by height, align right, and generate thematic backgrounds for the other three services so most of the picture sits off the text. Files: `diagnostika-xentry-flip.webp`, `funktsii-bg-gen.webp`, `proshivka-bg-gen.webp`, `probeg-bg-gen.webp`. CSS `background-size: auto 100%; background-position: right center` plus the existing intensity gradient. Diagnostics two-column copy kept. Stylesheet `design.css?v=backgrounds5`.
 
 ## Skills
 SEO: `seo` (eb-seo) and `seo-helper` are installed on lander. Follow `seo` checklists. Noindex is gone on the homepage on purpose.

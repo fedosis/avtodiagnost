@@ -85,7 +85,7 @@ h3 { font-size: 21px; font-weight: 700; }
   z-index: -2;
   background-image: var(--section-image);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: auto 100%;
   background-position: right center;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 32%, #000 58%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 32%, #000 58%);
@@ -100,19 +100,13 @@ h3 { font-size: 21px; font-weight: 700; }
 .service.dark::after {
   background: linear-gradient(90deg, rgba(23,27,32,.96) 0%, rgba(23,27,32,.78) 32%, rgba(23,27,32,.28) 58%, rgba(23,27,32,0) 80%);
 }
-#diagnostika { --section-image: url("assets/diagnostika-xentry.webp"); }
-#funktsii { --section-image: url("assets/code-carman-trucks.webp"); }
-#proshivka { --section-image: url("assets/flash-headunit-bright.webp"); }
-#probeg { --section-image: url("assets/odo-cluster-truck-bright.webp"); }
-#probeg::before {
-  background-size: 40% auto;
-  background-position: right 6% center;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
+#diagnostika { --section-image: url("assets/diagnostika-xentry-flip.webp"); }
+#funktsii { --section-image: url("assets/funktsii-bg-gen.webp"); }
+#proshivka { --section-image: url("assets/proshivka-bg-gen.webp"); }
+#probeg { --section-image: url("assets/probeg-bg-gen.webp"); }
 .service-content { min-width: 0; }
 .service-copy { min-width: 0; max-width: min(62%, 780px); padding: 26px 30px; background: rgba(243,245,246,.62); border: 1px solid rgba(224,228,232,.55); border-radius: var(--radius); backdrop-filter: blur(12px); }
-#diagnostika .service-copy { max-width: min(74%, 960px); }
+#diagnostika .service-copy { max-width: min(62%, 820px); }
 .service-copy--split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 8px 36px; align-items: start; }
 .service-cost { padding-left: 28px; border-left: 1px solid var(--border); }
 .service-cost h3:first-child { margin-top: 0; }
@@ -187,9 +181,8 @@ h3 { font-size: 21px; font-weight: 700; }
   .service::before {
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
     mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
-    background-position: center right;
+    background-position: right center;
   }
-  #probeg::before { background-size: 42% auto; background-position: right 4% 72%; -webkit-mask-image: none; mask-image: none; }
   .service::after { background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.86) 46%, rgba(255,255,255,.4) 100%); }
   .service.dark::after { background: linear-gradient(180deg, rgba(23,27,32,.96) 0%, rgba(23,27,32,.84) 48%, rgba(23,27,32,.38) 100%); }
   .contacts-grid { grid-template-columns: 1fr; gap: 30px; }

@@ -59,7 +59,7 @@ try{
     assert.equal(await page.locator('.service-copy--split .service-what, .service-copy--split .service-cost').count(),2);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds4');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds5');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -85,10 +85,10 @@ try{
     }));
     assert.equal(backgrounds.length,4);
     const expected={
-      diagnostika:'diagnostika-xentry.webp',
-      funktsii:'code-carman-trucks.webp',
-      proshivka:'flash-headunit-bright.webp',
-      probeg:'odo-cluster-truck-bright.webp'
+      diagnostika:'diagnostika-xentry-flip.webp',
+      funktsii:'funktsii-bg-gen.webp',
+      proshivka:'proshivka-bg-gen.webp',
+      probeg:'probeg-bg-gen.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
@@ -96,12 +96,10 @@ try{
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
+      assert.equal(bg.size.replace(/\s+/g,' '),'auto 100%',`background not height-fit: ${bg.id} ${bg.size}`);
     }
     const splitCols=await page.locator('.service-copy--split').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
     assert.equal(splitCols,width>900?2:1,'diagnostics copy is not two columns');
-    const odo=backgrounds.find(bg=>bg.id==='probeg');
-    const odoSize=odo.size.replace(/\s+/g,' ');
-    assert.ok(/40%|42%/.test(odoSize),`odometer background not scaled down: ${odo.size}`);
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
       const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};

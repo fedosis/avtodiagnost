@@ -311,6 +311,10 @@ Client rejected right-column content photos. Service images must be **section ba
 
 Apply a **left-to-right intensity gradient**: stronger wash under the text, weaker toward the photograph so the picture remains visible on the right. Light sections use a white wash; dark sections use graphite. Text stays readable without covering the whole section with an opaque panel. Diagnostics two-column copy (what | cost) is unchanged. Odometer background is brighter and scaled to about 40% (1/2.5 of cover), `no-repeat`, right-aligned. No separate service `<img>` except the hero. Cache-bust CSS. QA: four CSS backgrounds decode; no `.service-photo`; gradient overlay present; odometer `background-size` about 40%.
 
+### Approved — mirrored laptop, generated right-aligned backgrounds
+
+Horizontally mirror the diagnostics laptop (`assets/diagnostika-xentry-flip.webp`). Scale every service background to **fit section height** (`background-size: auto 100%`) and align to the **right edge**. Replace activation, flashing and odometer photos with generated thematic plates (`funktsii-bg-gen`, `proshivka-bg-gen`, `probeg-bg-gen`) composed with empty left / subject on the right so most of the picture is not under the text. Keep the intensity gradient and two-column diagnostics copy. No readable brand UI in the generated art.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
