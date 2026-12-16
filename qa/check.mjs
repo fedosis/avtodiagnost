@@ -65,7 +65,8 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact5');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact6');
+    assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
     assert.equal(await page.locator('.card-more').count(),4);

@@ -169,6 +169,8 @@ h3 { font-size: 21px; font-weight: 700; }
 .contacts-layout { display: flex; flex-direction: column; gap: 24px; }
 .contacts-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .contacts-head h2 { margin: 0; }
+.contacts-person { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+.contact-name { margin: 0; color: var(--text-light); font-size: 22px; font-weight: 700; }
 .contact-intro { max-width: 46ch; margin: 0; color: var(--muted-light); font-size: 18px; line-height: 1.7; }
 .contact-phone { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 750; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .contact-phone .icon { width: 28px; height: 28px; color: var(--amber); flex: 0 0 auto; }
@@ -274,8 +276,8 @@ h3 { font-size: 21px; font-weight: 700; }
   .hero-points li { flex-direction: row; align-items: flex-start; white-space: normal; max-width: 11ch; }
   .hero-points .icon { width: 14px; height: 14px; }
   .hero-copy .actions { justify-content: flex-end; }
-  .contacts-head { gap: 8px; }
-  .contacts-head h2 { font-size: 22px; padding-left: 22px; }
+  .contacts-person { gap: 8px; }
+  .contact-name { font-size: 16px; }
   .contact-phone { font-size: 16px; gap: 6px; }
   .contact-phone .icon { width: 16px; height: 16px; }
   .actions { gap: 10px; }
