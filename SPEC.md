@@ -305,6 +305,12 @@ Client requested these four production fixes after reviewing the muted photograp
 
 Remove the four muted CSS `::before` section backgrounds. Keep one photo per service (not the old seven-slot stacks). Hero, prices, reviews, contacts, metadata and schema stay as approved. Cache-bust `design.css`. Update QA for five homepage images (hero + four service photos), two-column diagnostics from 900px, and the smaller odometer photo.
 
+### Approved — photographic backgrounds with intensity gradient
+
+Client rejected right-column content photos. Service images must be **section backgrounds**, not `<figure>` / image columns. Keep the colour/bright source files from the previous revision (laptop, CARMAN commercial, brightened head unit, brightened truck cluster). Do not return to the desaturated empty WebP backgrounds.
+
+Apply a **left-to-right intensity gradient**: stronger wash under the text, weaker toward the photograph so the picture remains visible on the right. Light sections use a white wash; dark sections use graphite. Text stays readable without covering the whole section with an opaque panel. Diagnostics two-column copy (what | cost) is unchanged. Odometer background is brighter and scaled to about 40% (1/2.5 of cover), `no-repeat`, right-aligned. No separate service `<img>` except the hero. Cache-bust CSS. QA: four CSS backgrounds decode; no `.service-photo`; gradient overlay present; odometer `background-size` about 40%.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

@@ -55,17 +55,17 @@ try{
     assert.equal(await page.locator('.direction-card').count(),4);
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
-    assert.equal(await page.locator('.service-photo').count(),4,'expected one visible photo per service');
+    assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
     assert.equal(await page.locator('.service-copy--split .service-what, .service-copy--split .service-cost').count(),2);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photos4');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds4');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
     }
     const images=page.locator('main img');
-    assert.equal(await images.count(),5);
+    assert.equal(await images.count(),1);
     for(const image of await images.all()){
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(e=>e.decode());
@@ -76,31 +76,32 @@ try{
     }));
     for(const image of imageMetrics){
       assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
+      assert.equal(image.fit,'cover');
       assert.equal(image.transform,'none');
     }
-    assert.equal(imageMetrics[0].fit,'cover');
-    const servicePhotos=await page.locator('.service-photo img').evaluateAll(nodes=>nodes.map(e=>{
-      const r=e.getBoundingClientRect();
-      return {id:e.closest('.service').id,src:e.getAttribute('src'),width:r.width,height:r.height,naturalWidth:e.naturalWidth,fit:getComputedStyle(e).objectFit};
+    const backgrounds=await page.locator('.service').evaluateAll(nodes=>nodes.map(e=>{
+      const before=getComputedStyle(e,'::before'), after=getComputedStyle(e,'::after');
+      return {id:e.id,image:before.backgroundImage,size:before.backgroundSize,overlay:after.backgroundImage};
     }));
-    assert.deepEqual(servicePhotos.map(p=>p.id),['diagnostika','funktsii','proshivka','probeg']);
-    assert.ok(servicePhotos[0].src.includes('diagnostika-xentry'));
-    assert.ok(servicePhotos[1].src.includes('code-carman-trucks'));
-    assert.ok(servicePhotos[2].src.includes('flash-headunit-bright'));
-    assert.ok(servicePhotos[3].src.includes('odo-cluster-truck-bright'));
-    assert.equal(servicePhotos[0].fit,'cover');
-    assert.equal(servicePhotos[1].fit,'contain');
-    assert.equal(servicePhotos[2].fit,'contain');
-    assert.equal(servicePhotos[3].fit,'contain');
+    assert.equal(backgrounds.length,4);
+    const expected={
+      diagnostika:'diagnostika-xentry.webp',
+      funktsii:'code-carman-trucks.webp',
+      proshivka:'flash-headunit-bright.webp',
+      probeg:'odo-cluster-truck-bright.webp'
+    };
+    for(const bg of backgrounds){
+      assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
+      assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
+      const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
+      const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
+      assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
+    }
     const splitCols=await page.locator('.service-copy--split').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
     assert.equal(splitCols,width>900?2:1,'diagnostics copy is not two columns');
-    if(width>=1100){
-      const other=Math.max(servicePhotos[1].width,servicePhotos[2].width);
-      assert.ok(other>0);
-      assert.ok(servicePhotos[3].width<=other/2.2+2,`odometer photo not scaled down: ${servicePhotos[3].width} vs ${other}`);
-    }
-    const mutedBackgrounds=await page.locator('.service').evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e,'::before').backgroundImage));
-    assert.ok(mutedBackgrounds.every(s=>s==='none'),'muted CSS section backgrounds remain');
+    const odo=backgrounds.find(bg=>bg.id==='probeg');
+    const odoSize=odo.size.replace(/\s+/g,' ');
+    assert.ok(/40%|42%/.test(odoSize),`odometer background not scaled down: ${odo.size}`);
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
       const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};
@@ -147,7 +148,7 @@ try{
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`page-${width}.png`),fullPage:true});
     await page.locator('.hero').screenshot({path:path.join(out,`hero-${width}.png`)});
-    report.pages.push({width,geometry,imageMetrics,servicePhotos,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true,requestedHeroParagraphRemoved:true});
+    report.pages.push({width,geometry,imageMetrics,backgrounds,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true,requestedHeroParagraphRemoved:true});
     await context.close();
   }
   console.log('PRODUCTION DESIGN QA PASSED');

@@ -102,7 +102,10 @@ Client approved immediate publication. Commit `eddf0c4047e70f7a8f3214bdfe6bdb36b
 Root QA updated for the intentional hero paragraph removal, preserved service copy/schema/contacts/prices/reviews, four decoded backgrounds, full-height hero coverage, responsive opacity, scrolling and normal icon sizes; passed on 320–3440px. Desktop/mobile screenshots inspected. Pages deployment completed; live HTML, CSS and all four background files HTTP 200 exactly match source. Actual live browser checks at 390/1920px: hero image and section heights equal, four backgrounds loaded, no old image panels or long hero paragraph, no overflow. Active stylesheet `design.css?v=backgrounds3`. These background requirements supersede earlier standalone-photo/containment/grid-hero requirements; local `redesign/` drafts/standalone preview are now historical, not production source.
 
 ## Latest production — visible service photos
-Client asked to fix the muted backgrounds: laptop too pale, activation/flashing empty, odometer almost invisible and too large, diagnostics copy in two columns (what | cost). Commit pending after this handoff. Root now uses one visible right-column photo per service, not CSS `::before` backgrounds. Diagnostics uses the colour XENTRY laptop photo plus a two-column card. Activation uses existing CARMAN commercial screenshot. Flashing uses a brightened head-unit photo. Odometer uses a brightened truck cluster at ~1/2.5 the other photo-column width. `node qa/check.mjs` → `PRODUCTION DESIGN QA PASSED` on 320–3440px. Active stylesheet `design.css?v=photos4`. These visible-photo requirements supersede the muted-background treatment.
+Superseded: client rejected right-column photos. Next revision uses CSS section backgrounds with an intensity gradient.
+
+## Latest production — background photos with intensity gradient
+Client asked that service images be section backgrounds, with a gradient of intensity so text stays readable. Diagnostics stays two-column (what | cost). Colour laptop, CARMAN, brightened head-unit and 40% odometer cluster are CSS `::before` backgrounds plus a left-to-right wash. No service `<figure>`. Stylesheet `design.css?v=backgrounds4`.
 
 ## Skills
 SEO: `seo` (eb-seo) and `seo-helper` are installed on lander. Follow `seo` checklists. Noindex is gone on the homepage on purpose.
