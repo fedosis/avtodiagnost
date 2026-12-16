@@ -191,9 +191,21 @@ h3 { font-size: 21px; font-weight: 700; }
   .hero h1 { max-width: none; font-size: clamp(34px, 4.5vw, 46px); }
   .hero-photo img { object-position: 70% center; }
   .hero-visual::after { background: linear-gradient(90deg, rgba(23,27,32,.96), rgba(23,27,32,.7)); }
-  .hero-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .hero-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-size: 16px; }
   .hero-points li { align-items: flex-start; flex-direction: column; gap: 8px; }
   .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html { scroll-snap-type: none; }
+  body { font-size: 18px; line-height: 1.7; }
+  .snap { min-height: 0; scroll-snap-align: none; scroll-snap-stop: normal; justify-content: flex-start; }
+  h2 { font-size: clamp(32px, 5.4vw, 40px); }
+  h3 { font-size: 23px; }
+  .direction-card h3 { font-size: 24px; }
+  .direction-card p { font-size: 17px; }
+  .service-copy li { font-size: 18px; line-height: 1.7; }
+  .review-card blockquote { font-size: 17px; line-height: 1.75; }
+  .price-card p { font-size: 17px; line-height: 1.7; }
+  .price-card h3 { font-size: 22px; }
+  .button { font-size: 16px; }
   .service-copy, .service-stack, .service-copy-end h2 { width: auto; max-width: none; }
   .service-copy-end h2 { margin-left: 0; }
   .service-copy-end .service-copy { margin-left: 0; }
@@ -226,35 +238,43 @@ h3 { font-size: 21px; font-weight: 700; }
 }
 @media (max-width: 640px) {
   .container { width: calc(100% - 40px); }
-  .section { padding-block: 44px; }
-  h2 { font-size: 28px; padding-left: 24px; margin-bottom: 26px; }
+  .section { padding-block: 52px; }
+  h2 { font-size: 34px; padding-left: 24px; margin-bottom: 26px; }
   h2::before { height: 22px; }
+  h3 { font-size: 24px; }
   .header-inner { min-height: 72px; gap: 12px; }
-  .brand { gap: 8px; font-size: 15px; }
+  .brand { gap: 8px; font-size: 16px; }
   .brand > .icon { width: 26px; height: 26px; }
-  .brand small { font-size: 9px; }
-  .site-header nav { gap: 0; font-size: 13px; }
+  .brand small { font-size: 11px; }
+  .site-header nav { gap: 0; font-size: 14px; }
   .site-header nav a:not(:last-child) { display: none; }
   .hero-grid { padding-block: 36px; }
-  .hero-badge { font-size: 11px; padding: 5px 9px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(32px, 7vw, 40px); }
+  .hero-badge { font-size: 13px; padding: 6px 11px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(36px, 8.6vw, 46px); }
 
-  .hero-points { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+  .hero-points { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; font-size: 18px; }
   .hero-points li { flex-direction: row; align-items: center; }
   .actions { gap: 10px; }
-  .button { padding: 11px 16px; font-size: 14px; }
+  .button { padding: 12px 16px; font-size: 16px; }
   .directions-grid { grid-template-columns: 1fr; gap: 14px; }
   .direction-card { padding: 24px; }
+  .direction-card h3 { font-size: 26px; }
+  .direction-card p { font-size: 18px; }
   .service-copy { padding: 22px 18px; }
-  .service-copy li { font-size: 15px; }
-  .service-copy h3 { font-size: 20px; }
+  .service-copy li { font-size: 19px; line-height: 1.7; }
+  .service-copy h3 { font-size: 22px; }
 
   .section-top { display: block; margin-bottom: 24px; }
-  .section-top .text-link { margin-top: 8px; }
+  .section-top .text-link { margin-top: 8px; font-size: 16px; }
   .reviews-grid { grid-template-columns: 1fr; gap: 14px; }
   .price-grid { grid-template-columns: 1fr; }
   .review-card { padding: 22px; }
-  .contact-intro { font-size: 16px; }
+  .review-name { font-size: 18px; }
+  .review-date { font-size: 15px; }
+  .review-card blockquote { font-size: 18px; }
+  .price-card { padding: 22px 18px; }
+  .price-card p { font-size: 18px; }
+  .contact-intro { font-size: 18px; }
   .contact-card { padding: 24px 18px; }
   .contact-phone { font-size: clamp(22px, 6vw, 30px); }
   .footer-inner { grid-template-columns: 1fr; gap: 14px; }

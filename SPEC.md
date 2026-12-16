@@ -329,6 +329,10 @@ Horizontally mirror the diagnostics laptop (`assets/diagnostika-xentry-flip.webp
 4. ECU flashing and odometer share **one screen** (`#proshivka` wraps both; keep `#probeg` as an inner target for existing anchors). One light flashing background.
 5. Section copy uses **2/3 of the content container width**.
 
+### Approved — larger type on portrait / narrow screens
+
+On vertical and narrow viewports, increase body, list, heading, review and price type. Disable mandatory scroll-snap below 1100px so larger copy can flow instead of being packed into a 100svh slide.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
