@@ -38,7 +38,7 @@ try{
     const facts=await page.evaluate(html=>{
       const old=new DOMParser().parseFromString(html,'text/html');
       const collect=(doc,selector)=>[...doc.querySelectorAll(selector)].map(e=>e.textContent.trim().replace(/\s+/g,' '));
-      const selectors=['h1','.hero-lead','.service-copy','.review-card','.contact-intro'];
+      const selectors=['h1','.service-copy','.review-card','.contact-intro'];
       return {copies:selectors.map(selector=>({selector,old:collect(old,selector),now:collect(document,selector)})),titleBefore:old.title,titleNow:document.title,
         schemaBefore:JSON.parse(old.querySelector('script[type="application/ld+json"]').textContent),schemaNow:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
         externalBefore:[...new Set([...old.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).filter(s=>!s.startsWith('#')))].sort(),
@@ -54,15 +54,17 @@ try{
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
     assert.equal(await page.locator('.hero-points li').count(),3);
+    assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
+    assert.equal(await page.locator('.service-media,.service-photo,.service img').count(),0,'old service image panels remain');
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=technical2');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds3');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
     }
     const images=page.locator('main img');
-    assert.equal(await images.count(),8);
+    assert.equal(await images.count(),1);
     for(const image of await images.all()){
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(e=>e.decode());
@@ -73,25 +75,33 @@ try{
     }));
     for(const image of imageMetrics){
       assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
-      assert.equal(image.fit,'contain');
+      assert.equal(image.fit,'cover');
       assert.equal(image.transform,'none');
-      assert.ok(Math.abs(image.width/image.height-image.naturalWidth/image.naturalHeight)<.015,`distorted image ${image.src}`);
+
     }
-    const transparent=await page.locator('.service-photo').evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e).backgroundColor));
-    assert.equal(transparent.length,7);
-    assert.ok(transparent.every(s=>s==='rgba(0, 0, 0, 0)'));
+    const backgrounds=await page.locator('.service').evaluateAll(nodes=>nodes.map(e=>({id:e.id,image:getComputedStyle(e,'::before').backgroundImage,opacity:getComputedStyle(e,'::before').opacity})));
+    assert.equal(backgrounds.length,4);
+    for(const bg of backgrounds){
+      assert.ok(bg.image.includes(`/assets/backgrounds/${bg.id}-bg.webp`),`missing background for ${bg.id}`);
+      assert.ok(Number(bg.opacity)<=.5);
+      const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
+      const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
+      assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
+    }
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
       const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};
       const copy=document.querySelector('.hero-copy');
-      return {copy:r(copy),visual:r(document.querySelector('.hero-visual')),position:getComputedStyle(copy).position,overflow:document.documentElement.scrollWidth>innerWidth,
+      return {copy:r(copy),hero:r(document.querySelector('.hero')),layer:r(document.querySelector('.hero-grid')),visual:r(document.querySelector('.hero-visual')),image:r(document.querySelector('.hero-photo img')),photoOpacity:parseFloat(getComputedStyle(document.querySelector('.hero-visual')).opacity),position:getComputedStyle(copy).position,overflow:document.documentElement.scrollWidth>innerWidth,
         container:r(document.querySelector('.site-header .container')),viewport:document.documentElement.clientWidth};
     });
     assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
     assert.equal(geometry.position,'static');
     assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
-    if(width>=1100)assert.ok(geometry.copy.right<=geometry.visual.left+1,'desktop hero overlaps photo');
-    else assert.ok(geometry.copy.bottom<=geometry.visual.top+1,'mobile hero overlaps photo');
+    assert.ok(Math.abs(geometry.visual.height-geometry.hero.height)<1,'hero background does not fill section height');
+    assert.ok(Math.abs(geometry.image.height-geometry.hero.height)<1,'hero photo does not fill section height');
+    assert.ok(geometry.copy.top>=geometry.visual.top&&geometry.copy.bottom<=geometry.visual.bottom+1,'hero text outside background layer');
+    assert.ok(Math.abs(geometry.photoOpacity-Math.max(.24,Math.min(width/2000,.94)))<.01,'hero opacity does not adapt to viewport');
     const cols=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     assert.equal(cols,width>=1100?4:width>640?2:1);
     assert.equal(await page.locator('.mobile-contact').isVisible(),width<=900);
@@ -124,7 +134,7 @@ try{
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`page-${width}.png`),fullPage:true});
     await page.locator('.hero').screenshot({path:path.join(out,`hero-${width}.png`)});
-    report.pages.push({width,geometry,imageMetrics,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true});
+    report.pages.push({width,geometry,imageMetrics,backgrounds,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true,requestedHeroParagraphRemoved:true});
     await context.close();
   }
   console.log('PRODUCTION DESIGN QA PASSED');

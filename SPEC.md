@@ -278,6 +278,21 @@ Rebuild the already approved Graphite & Amber design from the attached descripti
 
 Client explicitly approved publishing the fresh `redesign/` implementation on the main site instead of continuing preview review. Promote its HTML and single `design.css` to the root, with asset references corrected for the root URL. The fresh architecture/content in `redesign/SPEC.md` now governs production and supersedes rejected overlay/hero-offset revisions above. Do not link the legacy style.css, theme-graphite-amber.css or app.js. Preserve all factual content, schema, metadata and destinations from the pre-redesign site. Do not publish the self-contained preview or draft-only materials. Carry forward portable baseline-source checks and verify live styles, normal SVG sizes, full-page scrolling, mobile/desktop grids and deployment before claiming success.
 
+### Approved — full-height responsive hero and photographic section backgrounds
+
+Client explicitly approved immediate implementation and publication of these three changes. Source photo inspected: `/home/shtorm/.hermes/profiles/lander/cache/documents/native-inputs/387e0a479ca8048fe85ebb33db94eba4b663d473ca49ab94f8c6e9151b80b36b/upload_b4ax293q.jpg` (XENTRY laptop in workshop).
+
+1. Convert hero photo from a separate intrinsic-height grid column to a full-height background layer. Hero height follows its content; the image fills that height. Keep the existing person/photograph, H1, three icon highlights and Avito/call buttons. Desktop text remains left and the person visually right. On smaller screens the same photograph continues behind the text with stronger graphite shading/lower visual intensity, rather than forming a separate photo row. Readability and usable CTA take priority; verify narrow/mobile crops. Background cover/cropping is now intentional and supersedes prior uncropped-photo/separate-column constraints for this use.
+2. Remove the entire `.hero-lead` paragraph, including both the activity description and the "Если в городе уже отказали" invitation, as explicitly requested. Do not remove the detailed services or alter SEO title/description/H1/schema as a side effect.
+3. Remove the seven separate service screenshot/photo figures and their right-column layout. Give each service a single decorative photographic background using existing materials instead of generated images:
+   - Diagnostics: new client-supplied XENTRY/workshop photograph.
+   - Activation: first existing activation image, `assets/code-xentry.jpg`.
+   - ECU flashing: first existing flashing photo, `assets/flash-headunit.jpg`.
+   - Odometer: first existing odometer photo, `assets/odo-cluster-truck.jpg`.
+   Make optimized WebP derivatives in the project's assets directory; preserve originals. Desaturate and reduce contrast/brightness, apply a subtle warm graphite/amber cast, and use tonal overlays matching the existing alternating light/dark sections. Keep images atmospheric, not independent content panels or legible software advertisements. Do not invent details, regenerate the person, or alter photographed interface text to imply capabilities. Decorative background cropping is allowed. Existing text/prices remain fully visible in their own readable card/column with room for background imagery on wide screens; on mobile the background stays faint behind text. No parallax or continuous animation.
+
+Preserve service text, all prices and travel conditions, review contents, rating, phone/Telegram/Avito destinations, four summary cards, headings/icons and the 1440px content framework. Update QA to explicitly allow only the requested hero paragraph removal, validate four new backgrounds and their assets, full-height hero coverage, progressive narrow-screen darkening, no overflow, normal SVG sizes, scroll to footer, and contrast across mobile/desktop. No embedded preview requested; deploy and verify the actual site after checks. This section supersedes earlier image-count/containment checks only for the replaced decorative backgrounds.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
