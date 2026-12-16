@@ -60,18 +60,21 @@ try{
     assert.equal(await page.locator('#prices').count(),0);
     assert.equal(await page.locator('#proshivka #probeg').count(),1);
     assert.equal(await page.locator('.service').count(),3);
-    assert.equal(await page.locator('.snap').count(),7);
+    assert.equal(await page.locator('.snap').count(),5);
     assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow3');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=herofooter1');
+    assert.equal(await page.locator('.hero .directions .direction-card').count(),4);
+    assert.equal(await page.locator('.hero .actions').count(),0);
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
     assert.equal(await page.locator('.card-more').count(),4);
     assert.equal(await page.locator('a:text("Позвонить")').count(),0);
-    assert.equal(await page.locator('.location,footer,.mobile-contact').count(),0);
+    assert.equal(await page.locator('.location,.mobile-contact').count(),0);
+    assert.equal(await page.locator('body > footer#contacts').count(),1);
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -124,15 +127,15 @@ try{
       const copyWidth=await page.locator('#diagnostika .service-copy').evaluate(e=>e.getBoundingClientRect().width);
       const zone=await page.locator('#diagnostika .container').evaluate(e=>e.getBoundingClientRect().width);
       assert.ok(Math.abs(copyWidth/zone-2/3)<.04,`diagnostics copy is not 2/3: ${copyWidth}/${zone}`);
-      const rightCopy=await page.locator('#funktsii .service-copy').evaluate(e=>{
+      const activationCopy=await page.locator('#funktsii .service-copy').evaluate(e=>{
         const r=e.getBoundingClientRect();
-        return {left:r.left,right:r.right,parentRight:e.closest('.container').getBoundingClientRect().right};
+        return {left:r.left,parentLeft:e.closest('.container').getBoundingClientRect().left};
       });
-      assert.ok(rightCopy.parentRight-rightCopy.right<8,'activation copy is not right-aligned');
+      assert.ok(Math.abs(activationCopy.left-activationCopy.parentLeft)<2,'activation copy is not left-aligned');
       const minH=await page.locator('#diagnostika').evaluate(e=>parseFloat(getComputedStyle(e).minHeight));
       assert.ok(minH>=1080-1,'section is not full viewport height');
       const heading=await page.locator('#funktsii-title').evaluate(e=>getComputedStyle(e).textAlign);
-      assert.equal(heading,'right');
+      assert.ok(['left','start'].includes(heading),'activation heading is not left-aligned');
     }
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
@@ -155,9 +158,16 @@ try{
     if(width<1100) assert.ok(geometry.hero.height<1080-1,'hero still forced to full viewport on narrow screen');
     assert.equal(geometry.position,'static');
     assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
-    assert.ok(Math.abs(geometry.visual.height-geometry.hero.height)<1,'hero background does not fill section height');
-    assert.ok(Math.abs(geometry.image.height-geometry.hero.height)<1,'hero photo does not fill section height');
+    assert.ok(Math.abs(geometry.visual.height-geometry.layer.height)<1,'hero background does not fill copy layer height');
+    assert.ok(Math.abs(geometry.image.height-geometry.layer.height)<1,'hero photo does not fill copy layer height');
     assert.ok(geometry.copy.top>=geometry.visual.top&&geometry.copy.bottom<=geometry.visual.bottom+1,'hero text outside background layer');
+    const heroCards=await page.evaluate(()=>{
+      const a=document.querySelector('.hero-grid').getBoundingClientRect(),b=document.querySelector('.directions').getBoundingClientRect(),c=document.querySelector('.hero').getBoundingClientRect(),f=document.querySelector('#contacts').getBoundingClientRect();
+      return {copyBottom:a.bottom,cardsTop:b.top,cardsBottom:b.bottom,heroBottom:c.bottom,footerHeight:f.height,footerMinHeight:getComputedStyle(document.querySelector('#contacts')).minHeight};
+    });
+    assert.ok(Math.abs(heroCards.copyBottom-heroCards.cardsTop)<2&&Math.abs(heroCards.cardsBottom-heroCards.heroBottom)<2,'cards are not at hero bottom');
+    assert.ok(parseFloat(heroCards.footerMinHeight)<1,'footer has a forced minimum height');
+    assert.ok(heroCards.footerHeight<1080,'contacts still occupy an entire screen');
     assert.ok(Math.abs(geometry.photoOpacity-Math.max(.24,Math.min(width/2000,.94)))<.01,'hero opacity does not adapt to viewport');
     const cols=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     assert.equal(cols,width>=1100?4:width>640?2:1);

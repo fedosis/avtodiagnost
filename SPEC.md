@@ -359,6 +359,13 @@ Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100p
 5. Drop «Позвонить» buttons; the phone number is the call control, with a handset icon.
 6. Drop the footer and mobile bar. **Avito and Telegram return in contacts**, with a responsive layout. Wide-screen intro: `В обращении укажите модель автомобиля, год выпуска и расскажите подробно что случилось/какие работы требуются. Это позволит получить подробный ответ в кратчайшие сроки.` Hidden on narrow screens.
 
+### Approved — service cards in hero, left-aligned activation, compact contact footer
+
+1. Move the four existing service cards into the bottom of the hero, below its headline and points, without changing their links, prices or wording. They are no longer a separate full-height screen. On narrow screens retain responsive two-column/one-column cards and keep the three hero benefits legible without overlap.
+2. Remove «Написать на Авито» from the hero copy. Keep the existing contact links in the footer.
+3. Left-align the activation heading and copy on wide screens, as for the other service sections. Ensure the dark overlay keeps the copy legible against its photo. This supersedes the earlier right-aligned activation rule.
+4. Replace the full-screen `#contacts` section with a compact semantic footer: heading, Илья, clickable phone, the approved message guidance on wide screens, Avito and Telegram actions. Preserve the existing narrow-screen left heading/right phone and right-aligned action buttons. The footer does not occupy a viewport height or become a separate snap screen; its `#contacts` anchor remains valid. No additional content or new CTA.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
