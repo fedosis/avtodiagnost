@@ -49,7 +49,8 @@ try{
     assert.equal(facts.titleNow,facts.titleBefore);
     assert.equal(facts.descriptionNow,facts.descriptionBefore);
     assert.deepEqual(facts.schemaNow,facts.schemaBefore);
-    assert.deepEqual(facts.externalNow,facts.externalBefore);
+    assert.ok(facts.externalNow.some(h=>h.includes('avito.ru')));
+    assert.ok(!facts.externalNow.some(h=>/t\.me|telegram/i.test(h)));
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
@@ -64,7 +65,10 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact1');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact2');
+    assert.equal(await page.locator('.card-more').count(),4);
+    assert.equal(await page.locator('a:text("Позвонить")').count(),0);
+    assert.equal(await page.locator('.location,footer,.mobile-contact').count(),0);
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -137,12 +141,18 @@ try{
     assert.ok(Math.abs(geometry.photoOpacity-Math.max(.24,Math.min(width/2000,.94)))<.01,'hero opacity does not adapt to viewport');
     const cols=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     assert.equal(cols,width>=1100?4:width>640?2:1);
-    assert.equal(await page.locator('.mobile-contact').isVisible(),width<=900);
+    assert.equal(await page.locator('.mobile-contact').count(),0);
+    const heroPointDir=await page.locator('.hero-points li').first().evaluate(e=>getComputedStyle(e).flexDirection);
+    assert.equal(heroPointDir,'row');
+    if(width>=1100){
+      const heights=await page.locator('.direction-card').evaluateAll(nodes=>nodes.map(e=>Math.round(e.getBoundingClientRect().height)));
+      assert.ok(heights.every(h=>h===heights[0]),`uneven cards ${heights}`);
+    }
     const iconSizes=await page.locator('svg.icon').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height};}).filter(r=>r.width||r.height));
     assert.ok(iconSizes.every(r=>r.width>0&&r.width<=36&&r.height>0&&r.height<=36),'oversized SVG icon');
     assert.equal(await page.locator('link[rel="stylesheet"]').evaluate(e=>!!e.sheet),true,'stylesheet failed to load');
-    await page.locator('footer').scrollIntoViewIfNeeded();
-    const scrollCheck=await page.evaluate(()=>({y:scrollY,footerTop:document.querySelector('footer').getBoundingClientRect().top,viewport:innerHeight}));
+    await page.locator('#contacts').scrollIntoViewIfNeeded();
+    const scrollCheck=await page.evaluate(()=>({y:scrollY,footerTop:document.querySelector('#contacts').getBoundingClientRect().top,viewport:innerHeight}));
     assert.ok(scrollCheck.y>0&&scrollCheck.footerTop<scrollCheck.viewport,'cannot scroll to footer');
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.keyboard.press('Tab');

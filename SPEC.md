@@ -346,6 +346,15 @@ Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100p
 7. Narrow header: **name + phone only**, no nav.
 8. Tablet/narrow contacts: hide the «укажите модель, год и задачу» intro; large contact actions only. On small screens keep only essential elements at readable type.
 
+### Approved — white hero title, equal cards, contacts are phone only
+
+1. `Компьютерная диагностика авто` is white; city line stays amber.
+2. Hero points stay **icon + label on one row**.
+3. Direction cards share one height. Bottom: price left, «Подробнее» + accent arrow right.
+4. Contacts: drop the Murmansk line.
+5. Drop «Позвонить» buttons; the phone number is the call control, with a handset icon.
+6. Drop everything below the phone (Avito/Telegram buttons, footer, mobile bar).
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
