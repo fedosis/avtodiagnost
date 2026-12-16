@@ -4,185 +4,131 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import assert from 'node:assert/strict';
-import {fileURLToPath} from 'node:url';
+import { fileURLToPath } from 'node:url';
 
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const out=path.join(root,'qa/artifacts');
+const draft=path.dirname(fileURLToPath(import.meta.url));
+const root=path.dirname(draft);
+const out=path.join(draft,'artifacts');
 await fs.mkdir(out,{recursive:true});
-const phone='+79633588255';
-const telegram='https://t.me/fedosis';
-const avito='https://www.avito.ru/user/ee82c628a846fa024b07d4356a659414/profile?src=sharing';
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml','.txt':'text/plain','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
+const sourceHTML=await fs.readFile(path.join(root,'qa/pre-redesign-source.html'),'utf8');
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
 const server=http.createServer(async(req,res)=>{
- try {
-  const name=decodeURIComponent(new URL(req.url,'http://local').pathname);
-  const pathname=name==='/'?'/index.html':name.endsWith('/')?name+'index.html':name;
-  const file=path.resolve(root,'.'+pathname);
-  if(!file.startsWith(root+path.sep))throw Error('Invalid path');
-  const data=await fs.readFile(file);
-  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(data);
- }catch{res.writeHead(404);res.end('Not found');}
+  try{
+    const url=new URL(req.url,'http://local');
+    let name=decodeURIComponent(url.pathname);
+    if(name.endsWith('/')) name+='index.html';
+    const file=path.resolve(root,'.'+name);
+    if(!file.startsWith(root+path.sep))throw Error('Invalid path');
+    const content=await fs.readFile(file);
+    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(content);
+  }catch{res.writeHead(404);res.end('Not found');}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-const report={origin,browser:browser.version(),pages:[],externalLinks:'href validation only; no calls or messages sent'};
-
-function allowed(href, pageKind){
-  if(!href) return false;
-  if(href.startsWith('#')) return true;
-  if(href==='../') return pageKind==='variant';
-  return href===`tel:${phone}` || href===telegram || href===avito;
-}
-
-async function axeClean(page, label){
-  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-  const violations=axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));
-  assert.equal(violations.length,0,`axe ${label}: ${JSON.stringify(violations)}`);
-  return violations;
-}
-
-try {
-  for(const width of [320,390,1100,1280,1440,1600,1920,2560,3440]){
-    const context=await browser.newContext({viewport:{width,height:width<921?844:1080},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
+const report={pages:[],externalActions:'No calls, messages or submissions; internal anchors tested only.'};
+try{
+  for(const width of [320,390,768,1024,1100,1280,1440,1599,1600,1601,1920,2560,3440]){
+    const context=await browser.newContext({viewport:{width,height:1080},reducedMotion:'reduce'});
     const page=await context.newPage();
-    const errors=[]; const failures=[];
+    const errors=[],failures=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)failures.push([r.status(),r.url()]);});
     await page.goto(origin+'/',{waitUntil:'networkidle'});
+    const facts=await page.evaluate(html=>{
+      const old=new DOMParser().parseFromString(html,'text/html');
+      const collect=(doc,selector)=>[...doc.querySelectorAll(selector)].map(e=>e.textContent.trim().replace(/\s+/g,' '));
+      const selectors=['h1','.hero-lead','.service-copy','.review-card','.contact-intro'];
+      return {copies:selectors.map(selector=>({selector,old:collect(old,selector),now:collect(document,selector)})),titleBefore:old.title,titleNow:document.title,
+        schemaBefore:JSON.parse(old.querySelector('script[type="application/ld+json"]').textContent),schemaNow:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
+        externalBefore:[...new Set([...old.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).filter(s=>!s.startsWith('#')))].sort(),
+        externalNow:[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).filter(s=>!s.startsWith('#')))].sort(),
+        descriptionBefore:old.querySelector('meta[name="description"]').content,descriptionNow:document.querySelector('meta[name="description"]').content};
+    },sourceHTML);
+    for(const entry of facts.copies)assert.deepEqual(entry.now,entry.old,`source copy changed: ${entry.selector}`);
+    assert.equal(facts.titleNow,facts.titleBefore);
+    assert.equal(facts.descriptionNow,facts.descriptionBefore);
+    assert.deepEqual(facts.schemaNow,facts.schemaBefore);
+    assert.deepEqual(facts.externalNow,facts.externalBefore);
     assert.equal(await page.locator('h1').count(),1);
-    assert.equal(await page.locator('h1').innerText(),'Компьютерная диагностика авто в Мурманске');
-    const title='Компьютерная диагностика авто в Мурманске — адаптация и прошивка';
-    const description='Компьютерная диагностика авто в Мурманске на дилерском ПО. Адаптация после замены, скрытые функции и прошивка блоков. Напишите марку, год и задачу на Авито.';
-    assert.equal(await page.title(),title);
-    for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])
-      assert.equal(await page.locator(selector).getAttribute('content'),title);
-    for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])
-      assert.equal(await page.locator(selector).getAttribute('content'),description);
-    const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-    assert.equal(schema.name,await page.locator('h1').innerText());
-    assert.equal(schema.alternateName,'Автодиагностика Мурманск');
-    assert.equal(await page.locator('meta[name="keywords"]').count(),0);
-    assert.equal(await page.locator('#diagnostika-title').innerText(),'Компьютерная диагностика автомобилей и адаптация после замены');
-    assert.equal(await page.locator('#diagnostika-price-title').innerText(),'Стоимость компьютерной диагностики');
-    assert.equal((await page.locator('#diagnostika-price-title + p').innerText()).replace(/\u00a0/g,' '),'Диагностика — от 1 200 ₽. В стоимость входят сканирование всех блоков автомобиля и PDF-отчёт об ошибках. Отправлю отчёт на почту или в мессенджер.');
-    assert.equal(await page.locator('#diagnostika-travel-title').innerText(),'Выездная компьютерная диагностика в Мурманске');
-    assert.equal((await page.locator('#diagnostika-travel-title + p').innerText()).replace(/\u00a0/g,' '),'Выезд оплачивается дополнительно к диагностике: по Мурманску — от 1 000 ₽ в зависимости от удалённости. Выезд по Мурманской области — по отдельной договорённости.');
-    const flashing='Прошивка ЭБУ и обновление блоков управления';
-    assert.equal(await page.locator('#proshivka-title').innerText(),flashing);
-    assert.equal(schema.hasOfferCatalog.itemListElement[2].itemOffered.name,flashing);
-    for(const [section,text] of [
-      ['funktsii','Активация скрытых функций — от 3 000 ₽.'],
-      ['proshivka','Прошивка блоков — от 5 000 ₽.'],
-      ['probeg','Коррекция одометра — от 4 000 ₽.']
-    ]){
-      const price=page.locator(`#${section} .service-copy #${section}-price`);
-      assert.equal((await price.innerText()).replace(/\u00a0/g,' '),text);
-      await price.scrollIntoViewIfNeeded();
-      assert.equal(await price.isVisible(),true);
-    }
-    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
-    assert.equal(await page.locator('.photo-slot').count(),7);
     assert.equal(await page.locator('.review-card').count(),4);
-    assert.equal(await page.locator('.hero picture img').count(),1);
-    assert.equal(await page.locator('#diagnostika img').count(),2);
-    assert.equal(await page.locator('#funktsii img').count(),2);
-    assert.equal(await page.locator('#proshivka img').count(),1);
-    assert.equal(await page.locator('#probeg img').count(),2);
-    const images=page.locator('.hero-bg img, .photo-slot img');
+    assert.equal(await page.locator('.direction-card').count(),4);
+    assert.equal(await page.locator('.hero-points li').count(),3);
+    assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
+    assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=technical2');
+    for(const link of await page.locator('a[href^="#"]').all()){
+      const href=await link.getAttribute('href');
+      assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
+    }
+    const images=page.locator('main img');
     assert.equal(await images.count(),8);
     for(const image of await images.all()){
       await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img=>img.decode());
+      await image.evaluate(e=>e.decode());
     }
-    const imageFits=await images.evaluateAll(nodes=>nodes.map(img=>{
-      const style=getComputedStyle(img);
-      const rect=img.getBoundingClientRect();
-      return {src:img.getAttribute('src'),loaded:img.complete&&img.naturalWidth>0,
-        fit:style.objectFit,position:style.objectPosition,transform:style.transform,
-        width:rect.width,height:rect.height};
+    const imageMetrics=await images.evaluateAll(nodes=>nodes.map(e=>{
+      const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+      return {src:e.getAttribute('src'),width:r.width,height:r.height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,fit:s.objectFit,transform:s.transform};
     }));
-    for(const image of imageFits){
-      assert.equal(image.loaded,true,`image not loaded: ${image.src}`);
-      assert.equal(image.fit,'contain',`image cropped: ${image.src}`);
-      assert.equal(image.position,'50% 50%',`image not centered: ${image.src}`);
-      assert.equal(image.transform,'none',`image transformed: ${image.src}`);
-      assert.ok(image.width>0&&image.height>0,`empty image slot: ${image.src}`);
+    for(const image of imageMetrics){
+      assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
+      assert.equal(image.fit,'contain');
+      assert.equal(image.transform,'none');
+      assert.ok(Math.abs(image.width/image.height-image.naturalWidth/image.naturalHeight)<.015,`distorted image ${image.src}`);
     }
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    assert.deepEqual(await images.evaluateAll(nodes=>nodes.map(img=>getComputedStyle(img).transform)),Array(8).fill('none'));
-    await page.emulateMedia({reducedMotion:'reduce'});
+    const transparent=await page.locator('.service-photo').evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e).backgroundColor));
+    assert.equal(transparent.length,7);
+    assert.ok(transparent.every(s=>s==='rgba(0, 0, 0, 0)'));
     await page.evaluate(()=>window.scrollTo(0,0));
-    const backgrounds=await page.locator('.photo-slot').evaluateAll(nodes=>nodes.map(e=>({color:getComputedStyle(e).backgroundColor,image:getComputedStyle(e).backgroundImage})));
-    assert.equal(backgrounds.length,7);
-    for(const bg of backgrounds){
-      assert.equal(bg.color,'rgba(0, 0, 0, 0)');
-      assert.equal(bg.image,'none');
-    }
-    const contentWidth=await page.locator('.header .container').evaluate(e=>e.getBoundingClientRect().width);
-    assert.ok(Math.abs(contentWidth-Math.min(width-40,1440))<1,`container width ${width}: ${contentWidth}`);
-    const heroGeometry=await page.locator('.hero').evaluate(hero=>{
-      const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,width:r.width};};
-      const copy=hero.querySelector('.hero-copy');
-      const title=hero.querySelector('h1');
-      const lead=hero.querySelector('.hero-lead');
-      return {hero:rect(hero),picture:rect(hero.querySelector('.hero-bg')),container:rect(hero.querySelector('.container')),
-        copy:rect(copy),paddingTop:getComputedStyle(copy).paddingTop,titleSize:parseFloat(getComputedStyle(title).fontSize),leadSize:getComputedStyle(lead).fontSize};
+    const geometry=await page.evaluate(()=>{
+      const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};
+      const copy=document.querySelector('.hero-copy');
+      return {copy:r(copy),visual:r(document.querySelector('.hero-visual')),position:getComputedStyle(copy).position,overflow:document.documentElement.scrollWidth>innerWidth,
+        container:r(document.querySelector('.site-header .container')),viewport:document.documentElement.clientWidth};
     });
-    if(width>=1100){
-      assert.ok(Math.abs(heroGeometry.picture.left-heroGeometry.container.left)<1);
-      assert.ok(Math.abs(heroGeometry.picture.right-heroGeometry.container.right)<1);
-      assert.ok(Math.abs(heroGeometry.copy.top-heroGeometry.hero.top)<1);
-      assert.equal(heroGeometry.paddingTop,width>=1600?'152px':'44px');
-      const shift=width>=1600?Math.min(width*.1,192):0;
-      assert.ok(Math.abs(heroGeometry.copy.left-heroGeometry.container.left-shift)<1,`hero horizontal shift ${width}`);
-      assert.ok(heroGeometry.copy.width<=Math.min(heroGeometry.container.width*.38,480)+1);
-      assert.ok(heroGeometry.titleSize<=44);
-      assert.equal(heroGeometry.leadSize,'17px');
-    }else{
-      assert.equal(heroGeometry.paddingTop,'56px');
-      assert.equal(heroGeometry.leadSize,'18px');
+    assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
+    assert.equal(geometry.position,'static');
+    assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
+    if(width>=1100)assert.ok(geometry.copy.right<=geometry.visual.left+1,'desktop hero overlaps photo');
+    else assert.ok(geometry.copy.bottom<=geometry.visual.top+1,'mobile hero overlaps photo');
+    const cols=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    assert.equal(cols,width>=1100?4:width>640?2:1);
+    assert.equal(await page.locator('.mobile-contact').isVisible(),width<=900);
+    const iconSizes=await page.locator('svg.icon').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height};}).filter(r=>r.width||r.height));
+    assert.ok(iconSizes.every(r=>r.width>0&&r.width<=36&&r.height>0&&r.height<=36),'oversized SVG icon');
+    assert.equal(await page.locator('link[rel="stylesheet"]').evaluate(e=>!!e.sheet),true,'stylesheet failed to load');
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    const scrollCheck=await page.evaluate(()=>({y:scrollY,footerTop:document.querySelector('footer').getBoundingClientRect().top,viewport:innerHeight}));
+    assert.ok(scrollCheck.y>0&&scrollCheck.footerTop<scrollCheck.viewport,'cannot scroll to footer');
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),true);
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).hash,'#main');
+    for(const card of await page.locator('.direction-card').all()){
+      await card.focus();
+      assert.equal(await card.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+      const href=await card.getAttribute('href');
+      await page.keyboard.press('Enter');
+      assert.equal(new URL(page.url()).hash,href);
     }
-    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
-    assert.equal(overflow,false,`home overflow ${width}`);
-    const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
-    assert.ok(links.includes('tel:'+phone));
-    assert.ok(links.includes(telegram));
-    assert.ok(links.includes(avito));
-    for(const href of links){
-      if(href.startsWith('#')) assert.equal(await page.locator(href).count(),1,`home missing ${href}`);
-      else assert.ok(allowed(href,'home'),`home unapproved ${href}`);
-    }
-    if(width<921){
-      assert.ok(await page.locator('.mobile-contact').isVisible());
-    }
-    const violations=await axeClean(page,`home ${width}`);
+    await page.evaluate(()=>{history.replaceState(null,'',location.pathname);window.scrollTo(0,0);});
+    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    const violations=axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));
+    assert.deepEqual(violations,[],`axe ${width}: ${JSON.stringify(violations)}`);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    assert.ok((await images.evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e).transform))).every(s=>s==='none'));
+    await page.emulateMedia({reducedMotion:'reduce'});
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);
-    await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
+    await page.screenshot({path:path.join(out,`page-${width}.png`),fullPage:true});
     await page.locator('.hero').screenshot({path:path.join(out,`hero-${width}.png`)});
-    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits,backgrounds,contentWidth,heroGeometry});
+    report.pages.push({width,geometry,imageMetrics,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true});
     await context.close();
   }
-
-  const drafts={
-    current:'Автодиагностика и автоэлектроника в Мурманске',
-    trust:'Сначала покажем, что не так',
-    dispatch:'Напишите марку, год и задачу'
-  };
-  for(const [folder,h1] of Object.entries(drafts)){
-    const width=390;
-    const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
-    const page=await context.newPage();
-    await page.goto(`${origin}/${folder}/`,{waitUntil:'networkidle'});
-    assert.equal(await page.locator('h1').innerText(),h1);
-    assert.ok((await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')))).includes('../'));
-    await context.close();
-    report.pages.push({page:folder,width,draft:true});
-  }
-  console.log('QA PASSED');
-} finally {
+  console.log('PRODUCTION DESIGN QA PASSED');
+}finally{
   await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
-  await browser.close();
-  await new Promise(resolve=>server.close(resolve));
+  await browser.close();await new Promise(resolve=>server.close(resolve));
 }
