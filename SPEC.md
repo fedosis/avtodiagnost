@@ -190,11 +190,26 @@ Client explicitly approved implementation and publication in chat. This is a wor
 - No new pages, offers, accessory-installation keywords, design changes, tracking or forms. Preserve contacts, reviews and photos. Add regression assertions, run local mobile/desktop QA, then publish to the existing GitHub Pages site and verify the live HTML.
 - These approved H2 and on-site wording requirements supersede conflicting earlier values.
 
+### Approved — diagnostic pricing and travel fees
+
+Client-provided facts:
+- Diagnostics starts at 1,200 RUB and includes scanning all vehicle control units and delivering a PDF fault report by email or messenger.
+- Travel within Murmansk starts at 1,000 RUB depending on distance; the client explicitly confirmed this fee is additional to diagnostics.
+- Travel within the region is agreed separately.
+
+Client explicitly approved the following copy, implementation and publication in chat. Add within the existing diagnostics section using existing typography:
+- H3 `Стоимость компьютерной диагностики`.
+- `Диагностика — от 1 200 ₽. В стоимость входят сканирование всех блоков автомобиля и PDF-отчёт об ошибках. Отправлю отчёт на почту или в мессенджер.`
+- Under the existing on-site H3: `Выезд оплачивается дополнительно к диагностике: по Мурманску — от 1 000 ₽ в зависимости от удалённости. Выезд по Мурманской области — по отдельной договорённости.`
+- Pricing facts, final copy and the additional travel fee are confirmed. Do not present travel as including diagnostics.
+- Do not imply that fault repair, code clearing, adaptation or comprehensive fault tracing are included in the base scan price.
+- No changes to other service prices, contacts, reviews or CTA. These approved supplied prices supersede the earlier blanket no-prices requirement for diagnostics and travel only; do not invent other prices. Preserve existing SEO metadata and JSON-LD; no fixed-price offer markup, since these are starting prices with separate travel fees.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
 - [ ] Факты, контакты, отзывы совпадают
 - [ ] Герой, диагностика, кодирование, прошивка (ГУ) и пробег (две приборки) с фото
-- [ ] Нет цен и инструкций
+- [ ] Только согласованные стартовые цены диагностики и выезда; без инструкций
 - [ ] 320–1920 без горизонтального скролла
 - [ ] Деплой на GitHub Pages

@@ -64,8 +64,10 @@ try {
     assert.equal(schema.alternateName,'Автодиагностика Мурманск');
     assert.equal(await page.locator('meta[name="keywords"]').count(),0);
     assert.equal(await page.locator('#diagnostika-title').innerText(),'Компьютерная диагностика автомобилей и адаптация после замены');
-    assert.equal(await page.locator('#diagnostika h3').innerText(),'Выездная компьютерная диагностика в Мурманске');
-    assert.equal(await page.locator('#diagnostika h3 + p').innerText(),'Работаю на выезде. Стоимость обговаривается отдельно в зависимости от расстояния.');
+    assert.equal(await page.locator('#diagnostika-price-title').innerText(),'Стоимость компьютерной диагностики');
+    assert.equal((await page.locator('#diagnostika-price-title + p').innerText()).replace(/\u00a0/g,' '),'Диагностика — от 1 200 ₽. В стоимость входят сканирование всех блоков автомобиля и PDF-отчёт об ошибках. Отправлю отчёт на почту или в мессенджер.');
+    assert.equal(await page.locator('#diagnostika-travel-title').innerText(),'Выездная компьютерная диагностика в Мурманске');
+    assert.equal((await page.locator('#diagnostika-travel-title + p').innerText()).replace(/\u00a0/g,' '),'Выезд оплачивается дополнительно к диагностике: по Мурманску — от 1 000 ₽ в зависимости от удалённости. Выезд по Мурманской области — по отдельной договорённости.');
     const flashing='Прошивка ЭБУ и обновление блоков управления';
     assert.equal(await page.locator('#proshivka-title').innerText(),flashing);
     assert.equal(schema.hasOfferCatalog.itemListElement[2].itemOffered.name,flashing);
