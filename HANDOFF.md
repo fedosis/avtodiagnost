@@ -111,7 +111,10 @@ Superseded: laptop mirrored, generated right-aligned thematic plates, height-fit
 Superseded: two full-width diagnostics cards; light flashing plate; sections 2 and 4 copy on the right.
 
 ## Latest production — two diagnostics cards, light flashing, right-side copy
-Diagnostics what/cost are two separate cards at full content width. Flashing uses `proshivka-bg-gen-light.webp`. Activation and odometer (`service-copy-end`) put copy on the right with photos pinned left. Stylesheet `design.css?v=backgrounds6`.
+Superseded: full-screen snap sections, prices before contacts, flashing+odometer on one screen.
+
+## Latest production — snap screens and collected prices
+Hero keeps `в Мурманске` on one line. Major sections use `min-height: 100svh` and CSS scroll-snap (`mandatory`). All prices live in `#prices` before contacts. Flashing and odometer share `#proshivka` (inner `#probeg`). Service copy is 2/3 of the content width. Stylesheet `design.css?v=screens1`.
 
 ## Skills
 SEO: `seo` (eb-seo) and `seo-helper` are installed on lander. Follow `seo` checklists. Noindex is gone on the homepage on purpose.

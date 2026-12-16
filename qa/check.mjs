@@ -38,7 +38,7 @@ try{
     const facts=await page.evaluate(html=>{
       const old=new DOMParser().parseFromString(html,'text/html');
       const collect=(doc,selector)=>[...doc.querySelectorAll(selector)].map(e=>e.textContent.trim().replace(/\s+/g,' '));
-      const selectors=['h1','.service-copy','.review-card','.contact-intro'];
+      const selectors=['h1','.review-card','.contact-intro'];
       return {copies:selectors.map(selector=>({selector,old:collect(old,selector),now:collect(document,selector)})),titleBefore:old.title,titleNow:document.title,
         schemaBefore:JSON.parse(old.querySelector('script[type="application/ld+json"]').textContent),schemaNow:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
         externalBefore:[...new Set([...old.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).filter(s=>!s.startsWith('#')))].sort(),
@@ -56,10 +56,14 @@ try{
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
-    assert.equal(await page.locator('#diagnostika .service-what, #diagnostika .service-cost').count(),2);
+    assert.equal(await page.locator('#prices .price-card').count(),5);
+    assert.equal(await page.locator('#proshivka #probeg').count(),1);
+    assert.equal(await page.locator('.service').count(),3);
+    assert.equal(await page.locator('.snap').count(),8);
+    assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=backgrounds6');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=screens1');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -83,12 +87,11 @@ try{
       const before=getComputedStyle(e,'::before'), after=getComputedStyle(e,'::after');
       return {id:e.id,image:before.backgroundImage,size:before.backgroundSize,overlay:after.backgroundImage};
     }));
-    assert.equal(backgrounds.length,4);
+    assert.equal(backgrounds.length,3);
     const expected={
       diagnostika:'diagnostika-xentry-flip.webp',
       funktsii:'funktsii-bg-gen-left.webp',
-      proshivka:'proshivka-bg-gen-light.webp',
-      probeg:'probeg-bg-gen-left.webp'
+      proshivka:'proshivka-bg-gen-light.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
@@ -98,16 +101,21 @@ try{
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
       assert.equal(bg.size.replace(/\s+/g,' '),'auto 100%',`background not height-fit: ${bg.id} ${bg.size}`);
     }
-    const splitCols=await page.locator('#diagnostika .service-copy').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
-    assert.equal(splitCols,width>900?2:1,'diagnostics copy is not two columns');
+    const prices=(await page.locator('#prices').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ');
+    for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
+      assert.ok(prices.includes(snippet),`missing ${snippet} in prices section`);
+    }
     if(width>=1100){
-      const pair=await page.locator('#diagnostika .service-what, #diagnostika .service-cost').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().width));
-      assert.ok(Math.min(...pair)>200,'diagnostics cards too narrow');
+      const copyWidth=await page.locator('#diagnostika .service-copy').evaluate(e=>e.getBoundingClientRect().width);
+      const zone=await page.locator('#diagnostika .container').evaluate(e=>e.getBoundingClientRect().width);
+      assert.ok(Math.abs(copyWidth/zone-2/3)<.04,`diagnostics copy is not 2/3: ${copyWidth}/${zone}`);
       const rightCopy=await page.locator('#funktsii .service-copy').evaluate(e=>{
         const r=e.getBoundingClientRect();
         return {left:r.left,right:r.right,parentRight:e.closest('.container').getBoundingClientRect().right};
       });
       assert.ok(rightCopy.parentRight-rightCopy.right<8,'activation copy is not right-aligned');
+      const minH=await page.locator('#diagnostika').evaluate(e=>parseFloat(getComputedStyle(e).minHeight));
+      assert.ok(minH>=1080-1,'section is not full viewport height');
     }
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{

@@ -321,6 +321,14 @@ Horizontally mirror the diagnostics laptop (`assets/diagnostika-xentry-flip.webp
 2. Flashing background must be **light** (`proshivka-bg-gen-light`). Text stays on the left.
 3. Sections 2 (activation) and 4 (odometer): **copy on the right**. Reverse the intensity gradient; pin those photos to the left (`funktsii-bg-gen-left`, `probeg-bg-gen-left`) so the picture is not under the text. Diagnostics and flashing keep left text / right photo.
 
+### Approved — full-screen snap sections, prices before contacts, combined flashing/odometer
+
+1. Hero H1: keep `в Мурманске` on **one line** (`white-space: nowrap` on that span).
+2. Each major section fills the viewport (`min-height: 100svh`) and the page **scroll-snaps** to the next section (`scroll-snap-type: y mandatory`, `scroll-snap-stop: always`). Respect `prefers-reduced-motion` (no mandatory snap).
+3. Collect **all prices** into a new `#prices` section immediately **before contacts**. Remove starting prices from direction cards and from service copy. Keep the approved wording: diagnostics from 1 200 ₽ including full scan and PDF; Murmansk travel from 1 000 ₽ extra; region by agreement; activation from 3 000 ₽; flashing from 5 000 ₽; odometer from 4 000 ₽.
+4. ECU flashing and odometer share **one screen** (`#proshivka` wraps both; keep `#probeg` as an inner target for existing anchors). One light flashing background.
+5. Section copy uses **2/3 of the content container width**.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
