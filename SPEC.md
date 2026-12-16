@@ -353,7 +353,7 @@ Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100p
 3. Direction cards share one height. Bottom: price left, «Подробнее» + accent arrow right.
 4. Contacts: drop the Murmansk line.
 5. Drop «Позвонить» buttons; the phone number is the call control, with a handset icon.
-6. Drop everything below the phone (Avito/Telegram buttons, footer, mobile bar).
+6. Drop the footer and mobile bar. **Avito and Telegram return in contacts**, with a responsive layout. Wide-screen intro: `В обращении укажите модель автомобиля, год выпуска и расскажите подробно что случилось/какие работы требуются. Это позволит получить подробный ответ в кратчайшие сроки.` Hidden on narrow screens.
 
 ## 7. Acceptance
 

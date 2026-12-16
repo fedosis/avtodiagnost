@@ -38,7 +38,7 @@ try{
     const facts=await page.evaluate(html=>{
       const old=new DOMParser().parseFromString(html,'text/html');
       const collect=(doc,selector)=>[...doc.querySelectorAll(selector)].map(e=>e.textContent.trim().replace(/\s+/g,' '));
-      const selectors=['h1','.review-card','.contact-intro'];
+      const selectors=['h1','.review-card'];
       return {copies:selectors.map(selector=>({selector,old:collect(old,selector),now:collect(document,selector)})),titleBefore:old.title,titleNow:document.title,
         schemaBefore:JSON.parse(old.querySelector('script[type="application/ld+json"]').textContent),schemaNow:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
         externalBefore:[...new Set([...old.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).filter(s=>!s.startsWith('#')))].sort(),
@@ -50,7 +50,7 @@ try{
     assert.equal(facts.descriptionNow,facts.descriptionBefore);
     assert.deepEqual(facts.schemaNow,facts.schemaBefore);
     assert.ok(facts.externalNow.some(h=>h.includes('avito.ru')));
-    assert.ok(!facts.externalNow.some(h=>/t\.me|telegram/i.test(h)));
+    assert.ok(facts.externalNow.some(h=>h.includes('t.me/fedosis')));
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
@@ -65,7 +65,9 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact2');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact3');
+    assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
+    assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
     assert.equal(await page.locator('.card-more').count(),4);
     assert.equal(await page.locator('a:text("Позвонить")').count(),0);
     assert.equal(await page.locator('.location,footer,.mobile-contact').count(),0);
