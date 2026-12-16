@@ -239,6 +239,10 @@ Client explicitly approved the centered-background revision and requested smalle
 
 On desktop (min-width 1100px): constrain the hero picture layer to the same centered horizontal bounds as `.container` (max-width 1440px and existing side gutters), while preserving its existing vertical slot. Keep `object-fit: contain; object-position: center`, original source pixels, dark full-width section fill and text contrast overlays. Do not crop or independently center the mechanic. Align hero content toward the top with 44px vertical padding; restrict its text column to min(38% of the content container, 30rem). Reduce hero H1 to clamp(34px, 3vw, 44px), lead to 17px. Keep text left-aligned, preserve wording and button sizes, all other sections, pricing and metadata. Mobile below 1100px unchanged. Verify centered picture/container bounds, compact text placement, no text/button overlap with the mechanic in desktop screenshots, and no overflow at mobile and wide viewports.
 
+### Approved — fine-position desktop hero copy
+
+Client explicitly approved implementation and publication. Move the complete hero copy group (badge, H1, lead, both CTAs) 192px right and 108px down relative to its previous placement at 1920x1080. Preserve font sizes, source image position/containment, all wording and other sections. Apply only at wide desktop >=1600px; use proportional offsets capped at 192px horizontally and 108px vertically so ultrawide screens do not push copy into the mechanic. Below 1600px keep the current layout. Verify 1920x1080 placement visually plus narrow/mobile and ultrawide regression checks. This supersedes fixed 44px top spacing only at the wide-desktop breakpoint.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

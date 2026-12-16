@@ -43,8 +43,8 @@ async function axeClean(page, label){
 }
 
 try {
-  for(const width of [320,390,1100,1280,1440,1920,2560,3440]){
-    const context=await browser.newContext({viewport:{width,height:width<921?844:1000},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
+  for(const width of [320,390,1100,1280,1440,1600,1920,2560,3440]){
+    const context=await browser.newContext({viewport:{width,height:width<921?844:1080},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
     const page=await context.newPage();
     const errors=[]; const failures=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -133,7 +133,9 @@ try {
       assert.ok(Math.abs(heroGeometry.picture.left-heroGeometry.container.left)<1);
       assert.ok(Math.abs(heroGeometry.picture.right-heroGeometry.container.right)<1);
       assert.ok(Math.abs(heroGeometry.copy.top-heroGeometry.hero.top)<1);
-      assert.equal(heroGeometry.paddingTop,'44px');
+      assert.equal(heroGeometry.paddingTop,width>=1600?'152px':'44px');
+      const shift=width>=1600?Math.min(width*.1,192):0;
+      assert.ok(Math.abs(heroGeometry.copy.left-heroGeometry.container.left-shift)<1,`hero horizontal shift ${width}`);
       assert.ok(heroGeometry.copy.width<=Math.min(heroGeometry.container.width*.38,480)+1);
       assert.ok(heroGeometry.titleSize<=44);
       assert.equal(heroGeometry.leadSize,'17px');
