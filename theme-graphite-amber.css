@@ -153,13 +153,13 @@ nav a,
 /* Фотографии и блоки услуг */
 
 .photo-slot {
-  background: #e5e8eb;
+  background: transparent;
   border-radius: 14px;
 }
 
 .photo-slot--screen,
 .photo-slot--shot {
-  background: #20262d;
+  background: transparent;
   border-radius: 14px;
 }
 

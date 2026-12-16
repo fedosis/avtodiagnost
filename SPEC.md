@@ -216,11 +216,26 @@ Client explicitly approved proportional image scaling without cropping, implemen
 - These approved requirements supersede all earlier `cover`, edge-to-edge filling and no-empty-space image requirements, including hero positioning overrides.
 - Verify all eight images on mobile and desktop: computed object-fit and centering, loaded assets, no crop-inducing image transforms, no overflow, readable hero copy and intact CTA. Publication explicitly approved.
 
+### Approved — remaining service starting prices
+
+Client-provided facts: hidden-function activation starts at 3,000 RUB; control-unit flashing starts at 5,000 RUB; odometer correction starts at 4,000 RUB.
+
+Client explicitly approved implementation and publication in chat. Add one short, visible starting-price paragraph to each corresponding existing service-copy card: `Активация скрытых функций — от 3 000 ₽.`, `Прошивка блоков — от 5 000 ₽.`, `Коррекция одометра — от 4 000 ₽.` Use non-breaking spaces for amounts. Do not extend these prices to all retrofitting, head-unit work or other tasks; do not invent included operations, discounts or final totals. Preserve approved diagnostics pricing and separate travel terms, headings, metadata, reviews, contacts, images and layout. These supplied prices supersede conflicting earlier no-other-prices restrictions. Add regression checks, run QA, publish and verify the live result.
+
+### Approved — transparent image slots and wider content
+
+Client explicitly approved this revision and publication together with the remaining service prices:
+- Remove CSS background fills from the seven service-image slots, including screen/shot variants and Graphite & Amber overrides: `background: transparent`. Preserve proportional containment and current image files. Dark pixels within original photos/screenshots are source content, not removable CSS padding; do not erase or alter them without a separate image-editing request.
+- Increase shared `.container` maximum width from 1120px to 1440px (client requested wider than the initial 1280px proposal); preserve `calc(100% - 40px)` mobile gutters and existing responsive breakpoints, grids and typography constraints.
+- Preserve the hero section's dark background/contrast overlays, prices, copy, links and metadata. No other visual changes.
+- Transparent service slots supersede earlier neutral/dark letterbox background requirements; 1440px supersedes earlier 1120px shared container references.
+- Re-run QA at 320, 390, 1440 and 1920px and visually inspect desktop/mobile before publication. Implementation and publication explicitly approved.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
 - [ ] Факты, контакты, отзывы совпадают
 - [ ] Герой, диагностика, кодирование, прошивка (ГУ) и пробег (две приборки) с фото
-- [ ] Только согласованные стартовые цены диагностики и выезда; без инструкций
+- [ ] Только согласованные стартовые цены услуг и выезда; без инструкций
 - [ ] 320–1920 без горизонтального скролла
 - [ ] Деплой на GitHub Pages

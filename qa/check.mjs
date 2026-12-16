@@ -71,6 +71,16 @@ try {
     const flashing='Прошивка ЭБУ и обновление блоков управления';
     assert.equal(await page.locator('#proshivka-title').innerText(),flashing);
     assert.equal(schema.hasOfferCatalog.itemListElement[2].itemOffered.name,flashing);
+    for(const [section,text] of [
+      ['funktsii','Активация скрытых функций — от 3 000 ₽.'],
+      ['proshivka','Прошивка блоков — от 5 000 ₽.'],
+      ['probeg','Коррекция одометра — от 4 000 ₽.']
+    ]){
+      const price=page.locator(`#${section} .service-copy #${section}-price`);
+      assert.equal((await price.innerText()).replace(/\u00a0/g,' '),text);
+      await price.scrollIntoViewIfNeeded();
+      assert.equal(await price.isVisible(),true);
+    }
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
     assert.equal(await page.locator('.photo-slot').count(),7);
     assert.equal(await page.locator('.review-card').count(),4);
@@ -103,6 +113,14 @@ try {
     assert.deepEqual(await images.evaluateAll(nodes=>nodes.map(img=>getComputedStyle(img).transform)),Array(8).fill('none'));
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.evaluate(()=>window.scrollTo(0,0));
+    const backgrounds=await page.locator('.photo-slot').evaluateAll(nodes=>nodes.map(e=>({color:getComputedStyle(e).backgroundColor,image:getComputedStyle(e).backgroundImage})));
+    assert.equal(backgrounds.length,7);
+    for(const bg of backgrounds){
+      assert.equal(bg.color,'rgba(0, 0, 0, 0)');
+      assert.equal(bg.image,'none');
+    }
+    const contentWidth=await page.locator('.header .container').evaluate(e=>e.getBoundingClientRect().width);
+    assert.ok(Math.abs(contentWidth-Math.min(width-40,1440))<1,`container width ${width}: ${contentWidth}`);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,`home overflow ${width}`);
     const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -120,7 +138,7 @@ try {
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
-    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits});
+    report.pages.push({page:'home',width,overflow,axeViolations:violations,imageFits,backgrounds,contentWidth});
     await context.close();
   }
 
