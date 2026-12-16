@@ -202,10 +202,10 @@ h2 { font-size: clamp(30px, 4.8vw, 46px); }
 .review-head { display: grid; gap: 12px; margin-bottom: 24px; }
 .review-head p { color: var(--muted); max-width: 46ch; }
 .rating-line {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px;
   margin: 10px 0 0; max-width: none; font-size: 16px; font-weight: 600;
 }
-.rating-line .review-stars { margin: 0; font-size: 18px; letter-spacing: 2px; }
+.rating-line .review-stars { margin: 0; font-size: 1.05em; letter-spacing: 0; }
 .rating-score { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
 .reviews-grid { display: grid; gap: 12px; }
 .review-headrow { display: flex; gap: 12px; align-items: center; }
