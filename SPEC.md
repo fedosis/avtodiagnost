@@ -335,6 +335,17 @@ On vertical and narrow viewports, increase body, list, heading, review and price
 
 Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100px). On portrait/narrow the hero follows content height and is not forced to fill the screen.
 
+### Approved — compact header, inline card titles, drop prices section
+
+1. Hero: keep `Компьютерная диагностика авто` on **one line**.
+2. Remove visible «Основные направления» heading; four cards immediately. Icon and title on **one row**. Each card shows its starting price (`от 1 200 ₽` / `3 000` / `5 000` / `4 000`).
+3. Diagnostics H2: `Компьютерная диагностика автомобилей и адаптация`.
+4. Activation H2 **right-aligned** (desktop).
+5. Remove the separate `#prices` block.
+6. End of diagnostics: travel is possible, paid separately by distance, from 1 000 ₽ in the city.
+7. Narrow header: **name + phone only**, no nav.
+8. Tablet/narrow contacts: hide the «укажите модель, год и задачу» intro; large contact actions only. On small screens keep only essential elements at readable type.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

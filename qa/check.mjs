@@ -56,14 +56,15 @@ try{
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
-    assert.equal(await page.locator('#prices .price-card').count(),5);
+    assert.equal(await page.locator('#prices').count(),0);
     assert.equal(await page.locator('#proshivka #probeg').count(),1);
     assert.equal(await page.locator('.service').count(),3);
-    assert.equal(await page.locator('.snap').count(),8);
-    assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
+    assert.equal(await page.locator('.snap').count(),7);
+    assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
+    assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=screens3');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=compact1');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -101,9 +102,9 @@ try{
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
       assert.equal(bg.size.replace(/\s+/g,' '),'auto 100%',`background not height-fit: ${bg.id} ${bg.size}`);
     }
-    const prices=(await page.locator('#prices').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ');
+    const prices=(await page.locator('body').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ').toLowerCase();
     for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
-      assert.ok(prices.includes(snippet),`missing ${snippet} in prices section`);
+      assert.ok(prices.includes(snippet),`missing ${snippet}`);
     }
     if(width>=1100){
       const copyWidth=await page.locator('#diagnostika .service-copy').evaluate(e=>e.getBoundingClientRect().width);
@@ -116,6 +117,8 @@ try{
       assert.ok(rightCopy.parentRight-rightCopy.right<8,'activation copy is not right-aligned');
       const minH=await page.locator('#diagnostika').evaluate(e=>parseFloat(getComputedStyle(e).minHeight));
       assert.ok(minH>=1080-1,'section is not full viewport height');
+      const heading=await page.locator('#funktsii-title').evaluate(e=>getComputedStyle(e).textAlign);
+      assert.equal(heading,'right');
     }
     await page.evaluate(()=>window.scrollTo(0,0));
     const geometry=await page.evaluate(()=>{
