@@ -64,6 +64,11 @@ try {
     assert.equal(schema.alternateName,'Автодиагностика Мурманск');
     assert.equal(await page.locator('meta[name="keywords"]').count(),0);
     assert.equal(await page.locator('#diagnostika-title').innerText(),'Компьютерная диагностика автомобилей и адаптация после замены');
+    assert.equal(await page.locator('#diagnostika h3').innerText(),'Выездная компьютерная диагностика в Мурманске');
+    assert.equal(await page.locator('#diagnostika h3 + p').innerText(),'Работаю на выезде. Стоимость обговаривается отдельно в зависимости от расстояния.');
+    const flashing='Прошивка ЭБУ и обновление блоков управления';
+    assert.equal(await page.locator('#proshivka-title').innerText(),flashing);
+    assert.equal(schema.hasOfferCatalog.itemListElement[2].itemOffered.name,flashing);
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
     assert.equal(await page.locator('.photo-slot').count(),7);
     assert.equal(await page.locator('.review-card').count(),4);

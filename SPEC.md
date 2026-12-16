@@ -180,6 +180,16 @@ Proposed changes to the public homepage only:
 - No meta keywords, keyword stuffing, new pages, layout changes, or changes to reviews, contacts, CTA and photos. Update QA expectations for the new H1 when implementing.
 - These approved values supersede conflicting SEO title/description/H1 values above. No deployment without review or explicit approval.
 
+### Approved — Google query wording follow-up
+
+Client explicitly approved implementation and publication in chat. This is a wording refinement based on Google autocomplete, not verified Google search volumes or rankings.
+
+- Keep the approved title, descriptions, H1 and main diagnostics H2 unchanged.
+- In the diagnostics copy, move the existing on-site service sentence out of the list into a separate H3 `Выездная компьютерная диагностика в Мурманске` and paragraph `Работаю на выезде. Стоимость обговаривается отдельно в зависимости от расстояния.` Preserve its factual scope; do not imply pre-purchase inspections.
+- Replace the flashing H2 with `Прошивка ЭБУ и обновление блоков управления`. Synchronize the corresponding existing JSON-LD service name, without removing head-unit work or other services.
+- No new pages, offers, accessory-installation keywords, design changes, tracking or forms. Preserve contacts, reviews and photos. Add regression assertions, run local mobile/desktop QA, then publish to the existing GitHub Pages site and verify the live HTML.
+- These approved H2 and on-site wording requirements supersede conflicting earlier values.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
