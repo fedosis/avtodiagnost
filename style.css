@@ -76,11 +76,11 @@ nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--m
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(15,23,42,.88) 0%, rgba(15,23,42,.62) 36%, rgba(15,23,42,.22) 62%, rgba(15,23,42,.28) 100%);
 }
-.hero-copy { position: relative; z-index: 2; padding: 56px 0 64px; max-width: 38rem; }
+.hero-copy { position: relative; z-index: 2; padding: 56px 0 64px; max-width: 34ch; }
 @media (min-width: 1100px) {
   .hero { min-height: min(50vw, 800px); }
-  .hero-bg img { object-position: center center; }
-  .hero-copy { padding: 72px 0; }
+  .hero-bg img { object-position: 78% center; }
+  .hero-copy { padding: 72px 8px 72px 0; max-width: 32ch; }
 }
 @media (max-width: 1099px) {
   .hero::after {
