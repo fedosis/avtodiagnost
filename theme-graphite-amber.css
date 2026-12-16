@@ -86,17 +86,37 @@ nav a,
 /* Первый экран */
 
 .hero {
-  background:
-    linear-gradient(112deg, #171b20 0%, #1c232a 58%, #222932 100%);
+  background: #171b20;
   color: var(--hero-text);
 }
 
 .hero::before {
   background: radial-gradient(
-    circle,
-    rgba(229, 161, 58, 0.16),
-    transparent 70%
+    circle at 22% 40%,
+    rgba(229, 161, 58, 0.18),
+    transparent 58%
   );
+}
+
+.hero::after {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 27, 32, 0.86) 0%,
+    rgba(23, 27, 32, 0.58) 34%,
+    rgba(23, 27, 32, 0.18) 58%,
+    rgba(23, 27, 32, 0.22) 100%
+  );
+}
+
+@media (max-width: 1099px) {
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(23, 27, 32, 0.84) 0%,
+      rgba(23, 27, 32, 0.58) 48%,
+      rgba(23, 27, 32, 0.4) 100%
+    );
+  }
 }
 
 .hero-badge {
@@ -107,12 +127,6 @@ nav a,
 
 .hero-lead {
   color: #c5cbd1;
-}
-
-.hero .photo-slot {
-  background: #222932;
-  border-color: #39434e;
-  border-radius: 18px;
 }
 
 .button {
@@ -372,14 +386,6 @@ nav a,
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding-block: 38px 42px;
-  }
-
-  .hero .photo-slot {
-    border-radius: 14px;
-  }
-
   .service-band {
     padding-block: 52px;
   }

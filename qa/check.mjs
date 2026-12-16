@@ -12,7 +12,7 @@ await fs.mkdir(out,{recursive:true});
 const phone='+79633588255';
 const telegram='https://t.me/fedosis';
 const avito='https://www.avito.ru/user/ee82c628a846fa024b07d4356a659414/profile?src=sharing';
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml','.txt':'text/plain'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml','.txt':'text/plain','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
  try {
   const name=decodeURIComponent(new URL(req.url,'http://local').pathname);
@@ -32,7 +32,6 @@ function allowed(href, pageKind){
   if(!href) return false;
   if(href.startsWith('#')) return true;
   if(href==='../') return pageKind==='variant';
-  if(['current/','workshop/','trust/','dispatch/'].includes(href)) return pageKind==='chooser';
   return href===`tel:${phone}` || href===telegram || href===avito;
 }
 
@@ -51,63 +50,51 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)failures.push([r.status(),r.url()]);});
     await page.goto(origin+'/',{waitUntil:'networkidle'});
-    assert.equal(await page.locator('h1').innerText(),'Какой лендинг оставляем');
-    const chooserLinks=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
-    for(const href of chooserLinks) assert.ok(allowed(href,'chooser'),`chooser unapproved ${href}`);
-    for(const folder of ['current/','workshop/','trust/','dispatch/']) assert.ok(chooserLinks.includes(folder),`missing ${folder}`);
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('h1').innerText(),'Сложные случаи по диагностике в Мурманске');
+    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
+    assert.equal(await page.locator('.photo-slot').count(),7);
+    assert.equal(await page.locator('.review-card').count(),4);
+    assert.equal(await page.locator('.hero picture img').count(),1);
+    assert.equal(await page.locator('#diagnostika img').count(),2);
+    assert.equal(await page.locator('#funktsii img').count(),2);
+    assert.equal(await page.locator('#proshivka img').count(),1);
+    assert.equal(await page.locator('#probeg img').count(),2);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
-    assert.equal(overflow,false,`chooser overflow ${width}`);
-    await page.screenshot({path:path.join(out,`chooser-${width}.png`),fullPage:true});
-    const violations=await axeClean(page,`chooser ${width}`);
+    assert.equal(overflow,false,`home overflow ${width}`);
+    const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+    assert.ok(links.includes('tel:'+phone));
+    assert.ok(links.includes(telegram));
+    assert.ok(links.includes(avito));
+    for(const href of links){
+      if(href.startsWith('#')) assert.equal(await page.locator(href).count(),1,`home missing ${href}`);
+      else assert.ok(allowed(href,'home'),`home unapproved ${href}`);
+    }
+    if(width<921){
+      assert.ok(await page.locator('.mobile-contact').isVisible());
+    }
+    const violations=await axeClean(page,`home ${width}`);
     assert.deepEqual(errors,[]);
     assert.deepEqual(failures,[]);
-    report.pages.push({page:'chooser',width,overflow,axeViolations:violations});
+    await page.screenshot({path:path.join(out,`home-${width}.png`),fullPage:true});
+    report.pages.push({page:'home',width,overflow,axeViolations:violations});
     await context.close();
   }
 
-  const variants={
+  const drafts={
     current:'Автодиагностика и автоэлектроника в Мурманске',
-    workshop:'Сложные случаи по диагностике в Мурманске',
     trust:'Сначала покажем, что не так',
     dispatch:'Напишите марку, год и задачу'
   };
-  for(const [folder,h1] of Object.entries(variants)){
-    for(const width of [390,1440]){
-      const context=await browser.newContext({viewport:{width,height:width<921?844:1000},isMobile:width<921,hasTouch:width<921,reducedMotion:'reduce'});
-      const page=await context.newPage();
-      const errors=[]; const failures=[];
-      page.on('pageerror',e=>errors.push(e.message));
-      page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)failures.push([r.status(),r.url()]);});
-      await page.goto(`${origin}/${folder}/`,{waitUntil:'networkidle'});
-      assert.equal(await page.locator('h1').count(),1);
-      assert.equal(await page.locator('h1').innerText(),h1);
-      assert.equal(await page.locator('.photo-slot').count(),5);
-      assert.equal(await page.locator('.review-card').count(),4);
-      assert.equal(await page.locator('html').getAttribute('lang'),'ru');
-      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
-      assert.equal(overflow,false,`${folder} overflow ${width}`);
-      const links=await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
-      assert.ok(links.includes('tel:'+phone));
-      assert.ok(links.includes(telegram));
-      assert.ok(links.includes(avito));
-      assert.ok(links.includes('../'));
-      for(const href of links){
-        if(href.startsWith('#')) assert.equal(await page.locator(href).count(),1,`${folder} missing ${href}`);
-        else assert.ok(allowed(href,'variant'),`${folder} unapproved ${href}`);
-      }
-      assert.equal(await page.locator('img,svg,picture,meta[property="og:image"],link[rel="icon"]').count(),0);
-      if(width<921){
-        assert.equal(await page.getByRole('button',{name:'Меню'}).count(),0);
-        await page.locator('nav').getByRole('link',{name:'Контакты',exact:true}).click();
-        assert.ok(await page.locator('.mobile-contact').isVisible());
-      }
-      const violations=await axeClean(page,`${folder} ${width}`);
-      assert.deepEqual(errors,[]);
-      assert.deepEqual(failures,[]);
-      await page.screenshot({path:path.join(out,`${folder}-${width}.png`),fullPage:true});
-      report.pages.push({page:folder,width,overflow,axeViolations:violations});
-      await context.close();
-    }
+  for(const [folder,h1] of Object.entries(drafts)){
+    const width=390;
+    const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    const page=await context.newPage();
+    await page.goto(`${origin}/${folder}/`,{waitUntil:'networkidle'});
+    assert.equal(await page.locator('h1').innerText(),h1);
+    assert.ok((await page.locator('a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')))).includes('../'));
+    await context.close();
+    report.pages.push({page:folder,width,draft:true});
   }
   console.log('QA PASSED');
 } finally {
