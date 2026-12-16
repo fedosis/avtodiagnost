@@ -333,6 +333,8 @@ Horizontally mirror the diagnostics laptop (`assets/diagnostika-xentry-flip.webp
 
 On vertical and narrow viewports, increase body, list, heading, review and price type. Disable mandatory scroll-snap below 1100px so larger copy can flow instead of being packed into a 100svh slide.
 
+Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100px). On portrait/narrow the hero follows content height and is not forced to fill the screen.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

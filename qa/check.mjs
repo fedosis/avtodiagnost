@@ -63,7 +63,7 @@ try{
     assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=screens2');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=screens3');
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
@@ -125,6 +125,7 @@ try{
         container:r(document.querySelector('.site-header .container')),viewport:document.documentElement.clientWidth};
     });
     assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
+    if(width<1100) assert.ok(geometry.hero.height<1080-1,'hero still forced to full viewport on narrow screen');
     assert.equal(geometry.position,'static');
     assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
     assert.ok(Math.abs(geometry.visual.height-geometry.hero.height)<1,'hero background does not fill section height');
