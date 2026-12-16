@@ -366,6 +366,13 @@ Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100p
 3. Left-align the activation heading and copy on wide screens, as for the other service sections. Ensure the dark overlay keeps the copy legible against its photo. This supersedes the earlier right-aligned activation rule.
 4. Replace the full-screen `#contacts` section with a compact semantic footer: heading, Илья, clickable phone, the approved message guidance on wide screens, Avito and Telegram actions. Preserve the existing narrow-screen left heading/right phone and right-aligned action buttons. The footer does not occupy a viewport height or become a separate snap screen; its `#contacts` anchor remains valid. No additional content or new CTA.
 
+### Approved — visual polish and fluid layout
+
+- Preserve the graphite/amber palette, photography, content, prices, service-card order, navigation and contact links. Keep the four cards at the bottom of the hero and Avito out of the hero.
+- Let the hero and subsequent sections size to their content with fluid spacing. Use normal page scrolling instead of mandatory full-height snap screens. Keep “в Мурманске” together; allow the main headline to wrap on phones at a readable size.
+- Keep service headings on the same left grid as their panels, with balanced line breaks and a brighter/darker backing as appropriate so photos do not compete with text; strengthen the division before the odometer subsection. Bring the review summary and cards closer together. Limit motion to subtle interaction feedback, honoring reduced-motion preferences.
+- Reduce the footer phone number to 24–28px on desktop, 18–23px on tablets and 14px on phones; keep it clickable and preserve the compact footer and existing alignments. Keep the footer action buttons adjacent on wide screens and right-aligned on smaller ones.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow

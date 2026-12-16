@@ -60,12 +60,12 @@ try{
     assert.equal(await page.locator('#prices').count(),0);
     assert.equal(await page.locator('#proshivka #probeg').count(),1);
     assert.equal(await page.locator('.service').count(),3);
-    assert.equal(await page.locator('.snap').count(),5);
-    assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
+    assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),width<=640?'normal':'nowrap');
+    assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=herofooter1');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=fluid1');
     assert.equal(await page.locator('.hero .directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero .actions').count(),0);
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
@@ -132,8 +132,8 @@ try{
         return {left:r.left,parentLeft:e.closest('.container').getBoundingClientRect().left};
       });
       assert.ok(Math.abs(activationCopy.left-activationCopy.parentLeft)<2,'activation copy is not left-aligned');
-      const minH=await page.locator('#diagnostika').evaluate(e=>parseFloat(getComputedStyle(e).minHeight));
-      assert.ok(minH>=1080-1,'section is not full viewport height');
+      const buttons=await page.locator('.contact-channels .button').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().top));
+      assert.equal(buttons[0],buttons[1],'desktop contact buttons do not share one row');
       const heading=await page.locator('#funktsii-title').evaluate(e=>getComputedStyle(e).textAlign);
       assert.ok(['left','start'].includes(heading),'activation heading is not left-aligned');
     }
@@ -145,6 +145,14 @@ try{
         container:r(document.querySelector('.site-header .container')),viewport:document.documentElement.clientWidth};
     });
     assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
+    const phone=await page.locator('.contact-phone').evaluate(e=>({font:parseFloat(getComputedStyle(e).fontSize),height:e.getBoundingClientRect().height,href:e.getAttribute('href')}));
+    const [minPhone,maxPhone]=width<=640?[14,14]:width<1100?[18,23]:[24,28];
+    assert.ok(phone.font>=minPhone&&phone.font<=maxPhone&&phone.height>=44&&phone.href.startsWith('tel:'),'invalid footer phone sizing or hit target');
+    const serviceHeadings=await page.locator('.service h2').evaluateAll(nodes=>nodes.map(e=>{
+      const a=e.getBoundingClientRect(),b=e.nextElementSibling.querySelector('.service-copy')?.getBoundingClientRect()??e.nextElementSibling.getBoundingClientRect();
+      return Math.abs(a.left-b.left)<1&&a.right<=b.right+1;
+    }));
+    assert.ok(serviceHeadings.every(Boolean),'a service heading extends beyond its copy column');
     if(width<1100){
       const alignment=await page.evaluate(()=>{
         const r=e=>{const x=e.getBoundingClientRect();return {left:x.left,right:x.right};};
@@ -195,12 +203,17 @@ try{
       const href=await card.getAttribute('href');
       await page.keyboard.press('Enter');
       assert.equal(new URL(page.url()).hash,href);
+      const targetTop=await page.locator(href).evaluate(e=>e.getBoundingClientRect().top);
+      const headerBottom=await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().bottom);
+      assert.ok(targetTop>=Math.max(0,headerBottom)-1&&targetTop<900,`anchor obscured or offscreen: ${href} at ${width}`);
     }
     await page.evaluate(()=>{history.replaceState(null,'',location.pathname);window.scrollTo(0,0);});
     const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     const violations=axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));
     assert.deepEqual(violations,[],`axe ${width}: ${JSON.stringify(violations)}`);
     await page.emulateMedia({reducedMotion:'no-preference'});
+    assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollSnapType),'none');
+    assert.ok((await page.locator('.service,.reviews').evaluateAll(nodes=>nodes.map(e=>parseFloat(getComputedStyle(e).minHeight)))).every(h=>h===0),'section has a forced minimum height');
     assert.ok((await images.evaluateAll(nodes=>nodes.map(e=>getComputedStyle(e).transform))).every(s=>s==='none'));
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.deepEqual(errors,[]);
