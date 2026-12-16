@@ -77,18 +77,20 @@ h3 { font-size: 21px; font-weight: 700; }
 .card-bottom { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; font-size: 16px; }
 .card-bottom > .icon { width: 20px; height: 20px; color: var(--amber-ink); }
 .service { position: relative; isolation: isolate; overflow: hidden; }
-.service::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--section-image); background-size: cover; background-position: right center; opacity: .5; }
-.service::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 45%, rgba(255,255,255,.55) 100%); }
-.service.dark::after { background: linear-gradient(90deg, rgba(23,27,32,.99) 0%, rgba(23,27,32,.88) 45%, rgba(23,27,32,.3) 100%); }
-.service.dark::before { opacity: .35; }
-#proshivka::before { opacity: .35; }
 .service.light { background: var(--paper); }
-#diagnostika { --section-image: url('assets/backgrounds/diagnostika-bg.webp'); }
-#funktsii { --section-image: url('assets/backgrounds/funktsii-bg.webp'); }
-#proshivka { --section-image: url('assets/backgrounds/proshivka-bg.webp'); }
-#probeg { --section-image: url('assets/backgrounds/probeg-bg.webp'); }
-.service-content { min-width: 0; }
-.service-copy { min-width: 0; max-width: min(62%, 780px); padding: 26px 30px; background: rgba(243,245,246,.96); border: 1px solid var(--border); border-radius: var(--radius); }
+.service-content { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr); gap: 28px 36px; align-items: center; }
+#diagnostika .service-content { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .9fr); align-items: stretch; }
+#probeg .service-content { grid-template-columns: minmax(0, 1.8fr) minmax(120px, .34fr); }
+.service-copy { min-width: 0; padding: 26px 30px; background: rgba(243,245,246,.96); border: 1px solid var(--border); border-radius: var(--radius); }
+.service-copy--split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 8px 36px; align-items: start; }
+.service-cost { padding-left: 28px; border-left: 1px solid var(--border); }
+.service-cost h3:first-child { margin-top: 0; }
+.dark .service-cost { border-color: var(--border-dark); }
+.service-photo { min-width: 0; margin: 0; }
+.service-photo img { width: 100%; height: auto; max-height: 520px; object-fit: contain; object-position: center; border-radius: var(--radius); background: transparent; }
+#diagnostika .service-photo, #diagnostika .service-photo picture { height: 100%; }
+#diagnostika .service-photo img { max-height: none; height: 100%; object-fit: cover; }
+#probeg .service-photo img { max-height: 280px; }
 .dark .service-copy { background: rgba(34,41,50,.96); border-color: var(--border-dark); }
 .service-copy ul { list-style: none; margin: 0; padding: 0; }
 .service-copy li { position: relative; padding: 13px 0 13px 27px; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
@@ -155,13 +157,17 @@ h3 { font-size: 21px; font-weight: 700; }
   .hero-points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .hero-points li { align-items: flex-start; flex-direction: column; gap: 8px; }
   .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .service-copy { max-width: none; }
-  .service::before, .service.dark::before, #proshivka::before { opacity: .28; }
+  .service-content, #diagnostika .service-content, #probeg .service-content { grid-template-columns: 1fr; }
+  #diagnostika .service-photo, #diagnostika .service-photo picture { height: auto; }
+  #diagnostika .service-photo img { height: auto; max-height: 380px; object-fit: cover; }
+  #probeg .service-photo { max-width: 224px; }
   .contacts-grid { grid-template-columns: 1fr; gap: 30px; }
   .contact-card { max-width: 800px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
+  .service-copy--split { grid-template-columns: 1fr; }
+  .service-cost { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 8px; }
   .header-phone { display: none; }
   body { padding-bottom: 78px; }
   .mobile-contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--graphite); border-top: 1px solid var(--border-dark); }

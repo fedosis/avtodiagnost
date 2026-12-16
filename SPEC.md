@@ -293,6 +293,18 @@ Client explicitly approved immediate implementation and publication of these thr
 
 Preserve service text, all prices and travel conditions, review contents, rating, phone/Telegram/Avito destinations, four summary cards, headings/icons and the 1440px content framework. Update QA to explicitly allow only the requested hero paragraph removal, validate four new backgrounds and their assets, full-height hero coverage, progressive narrow-screen darkening, no overflow, normal SVG sizes, scroll to footer, and contrast across mobile/desktop. No embedded preview requested; deploy and verify the actual site after checks. This section supersedes earlier image-count/containment checks only for the replaced decorative backgrounds.
 
+### Approved — visible service photos, diagnostics two-column copy
+
+Client requested these four production fixes after reviewing the muted photographic backgrounds. They supersede the desaturated/low-opacity background treatment above.
+
+1. Diagnostics laptop is too pale. Use the original colour workshop photograph (`assets/diagnostika-xentry.jpg` / `.webp`, source `upload_b4ax293q.jpg`) as a **visible right-column photo**, not a washed-out full-bleed background. Keep colour, contrast and keyboard/screen detail. Do not desaturate, blur or graphite-cast this frame.
+2. Diagnostics copy is two columns on desktop: **left = what** (existing bullet list), **right = cost** (existing «Стоимость компьютерной диагностики» and «Выездная компьютерная диагностика в Мурманске» blocks, unchanged wording and prices). Stack to one column below ~900px. Do not invent extra headings or prices.
+3. Activation has no picture. The tiny XENTRY splash (`code-xentry.jpg`, 530×317) plus heavy blur produced an empty grey field. Replace the decorative background with a visible right-column photo using the existing CARMAN commercial screenshot `assets/code-carman-trucks.webp` / `.jpg`.
+4. ECU flashing is equally empty. Show a visible right-column photo of the existing head-unit shot, slightly brightened (`assets/flash-headunit-bright.webp` / `.jpg`); leave the original `flash-headunit.jpg` untouched.
+5. Odometer cluster is almost invisible and too large as a cover background. Show the existing truck cluster as a visible photo, brightened (`assets/odo-cluster-truck-bright.webp` / `.jpg`), at **~1/2.5 of the other service-photo column width**, `object-fit: contain`, no cover-crop. Keep the original truck photo file.
+
+Remove the four muted CSS `::before` section backgrounds. Keep one photo per service (not the old seven-slot stacks). Hero, prices, reviews, contacts, metadata and schema stay as approved. Cache-bust `design.css`. Update QA for five homepage images (hero + four service photos), two-column diagnostics from 900px, and the smaller odometer photo.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
