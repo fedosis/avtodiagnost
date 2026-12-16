@@ -65,7 +65,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow2');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=contactsrow3');
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
@@ -149,6 +149,8 @@ try{
       });
       assert.ok(Math.abs(alignment.title.left-alignment.head.left)<1,'contact title is not left-aligned');
       assert.ok(Math.abs(alignment.person.right-alignment.head.right)<1,'contact name and phone are not right-aligned');
+      const channelsRight=await page.locator('.contact-channels').evaluate(e=>e.getBoundingClientRect().right);
+      assert.ok(Math.abs(channelsRight-alignment.head.right)<1,'contact channels are not right-aligned');
     }
     if(width<1100) assert.ok(geometry.hero.height<1080-1,'hero still forced to full viewport on narrow screen');
     assert.equal(geometry.position,'static');
