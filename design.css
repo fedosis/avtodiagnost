@@ -115,8 +115,10 @@ h3 { font-size: 20px; font-weight: 700; }
 #diagnostics { --section-image: url("assets/images/sections/diag-xentry-workshop.webp"); }
 #diagnostics::before { background-position: 55% center; }
 #activation { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
-#ecu-flashing { --section-image: url("assets/images/sections/ecu-bench-open-module.webp"); }
-#odometer { --section-image: url("assets/images/sections/cluster-bench-repair.webp"); }
+.service-pair { position: relative; isolation: isolate; overflow: hidden; background: var(--paper); }
+.service-pair::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: url("assets/images/sections/ecu-bench-open-module.webp"); background-repeat: no-repeat; background-size: cover; background-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 32%, #000 58%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 32%, #000 58%); }
+.service-pair .service { background: transparent; }
+.service-pair .service::before { content: none; }
 .service-content { min-width: 0; }
 .service h2, .service-copy, .service-stack { width: min(70%, 900px); }
 .service-copy { min-width: 0; padding: clamp(16px, 2.3vw, 30px); background: rgba(248,249,250,.94); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -251,6 +253,7 @@ h3 { font-size: 20px; font-weight: 700; }
     mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
     background-position: right center;
   }
+  .service-pair::before { opacity: .1; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%); mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%); background-position: right center; }
   .service::after { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.92) 46%, rgba(255,255,255,.55) 100%); }
   .service.dark::after { background: linear-gradient(180deg, var(--graphite) 0%, rgba(23,27,32,.9) 48%, rgba(23,27,32,.52) 100%); }
   .contacts-grid { grid-template-columns: 1fr; gap: 30px; }
