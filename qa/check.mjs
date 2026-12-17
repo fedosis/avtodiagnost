@@ -48,13 +48,22 @@ try{
     for(const entry of facts.copies)assert.deepEqual(entry.now,entry.old,`source copy changed: ${entry.selector}`);
     assert.equal(facts.titleNow,facts.titleBefore);
     assert.equal(facts.descriptionNow,facts.descriptionBefore);
-    assert.deepEqual(facts.schemaNow,facts.schemaBefore);
+    assert.deepEqual({...facts.schemaNow,image:facts.schemaBefore.image},facts.schemaBefore);
+    assert.equal(facts.schemaNow.image,'https://autodiag51.ru/assets/hero-new.jpg');
     assert.ok(facts.externalNow.some(h=>h.includes('avito.ru')));
     assert.ok(facts.externalNow.some(h=>h.includes('t.me/fedosis')));
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
     assert.equal(await page.locator('.directions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 27, 32)','direction cards must sit over the graphite backdrop');
+    const directionsBackground=await page.locator('.directions').evaluate(e=>getComputedStyle(e).backgroundImage);
+    if(width>=1100){
+      assert.ok(directionsBackground.includes('linear-gradient')&&directionsBackground.includes('hero-new.webp'),'single-row directions must use the hero photo with a graphite overlay');
+      const backgroundURL=directionsBackground.match(/url\(["']?(.*?)["']?\)/)[1];
+      const backgroundSize=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return [image.naturalWidth,image.naturalHeight];},backgroundURL);
+      assert.deepEqual(backgroundSize,[2132,738]);
+    }
+    else assert.equal(directionsBackground,'none','multi-row directions must keep the solid graphite backdrop');
     assert.equal(await page.locator('.direction-card').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','direction cards must remain white and distinct');
     assert.equal(await page.locator('.direction-card').evaluateAll(cards=>cards.every(card=>card.getBoundingClientRect().bottom<=document.querySelector('.directions').getBoundingClientRect().bottom+1)),true,'all direction cards must remain inside the dark directions region');
     for(const id of ['diagnostics','activation','ecu-flashing','odometer']) assert.equal(await page.locator(`#${id}`).count(),1,`missing English service identifier #${id}`);
@@ -82,7 +91,12 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set10');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set11');
+    assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
+    assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
+    assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'),'2132');
+    assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'),'738');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
@@ -111,6 +125,9 @@ try{
     }));
     for(const image of imageMetrics){
       assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
+      assert.equal(image.src,'assets/hero-new.jpg');
+      assert.equal(image.naturalWidth,2132);
+      assert.equal(image.naturalHeight,738);
       assert.equal(image.fit,'contain');
       assert.equal(await page.locator('main img').first().evaluate(e=>getComputedStyle(e).objectPosition),'50% 50%');
       assert.equal(image.transform,'none');
