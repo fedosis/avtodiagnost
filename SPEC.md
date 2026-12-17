@@ -425,3 +425,7 @@ IMG-06 is only 650×293 and must remain a small right-aligned illustration: cap 
 At desktop widths, keep the activation copy/title within 52% of the section container (max 680px) so the IMG-06 illustration on the right is not obscured. Keep the existing stacked mobile layout.
 
 During required mobile overflow verification, hide the mobile dropdown navigation while its native `<details>` is closed and tighten header spacing/type at ≤380px so the clickable phone remains visible without overflow. Preserve the menu's open-state layout and keyboard operation.
+
+### Approved — IMG-06 processing and activation placement correction
+
+Client clarified that IMG-06 belongs in the existing «Активация скрытых функций и дооснащение» section. Process IMG-06 with the same conservative color treatment as IMG-04 (reduce brightness slightly, saturation to about 88%, moderate contrast), but retain its native 650×293 resolution and full frame. Do not enlarge, crop, blur, or use as a full-section background. Place it as a right-column illustration beside the existing activation copy on desktop, with proportional scaling; stack it after the copy on mobile. Remove IMG-06 as the activation CSS background. Keep the existing section order/copy and keep IMG-02 assigned to ECU programming. This correction supersedes the earlier background/positioning instructions for IMG-06 only, including the preceding 52%-width activation-copy constraint.

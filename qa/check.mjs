@@ -56,7 +56,7 @@ try{
     assert.equal(await page.locator('.direction-card').count(),4);
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
-    assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
+    assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),1,'only the selected activation illustration is a service img');
     assert.equal(await page.locator('#prices').count(),0);
     assert.equal(await page.locator('#probeg.service').count(),1);
     assert.equal(await page.locator('.service').count(),4);
@@ -83,19 +83,20 @@ try{
       assert.equal(await page.locator(href).count(),1,`missing anchor ${href}`);
     }
     const images=page.locator('main img');
-    assert.equal(await images.count(),1);
+    assert.equal(await images.count(),2);
     for(const image of await images.all()){
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(e=>e.decode());
     }
     const imageMetrics=await images.evaluateAll(nodes=>nodes.map(e=>{
       const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-      return {src:e.getAttribute('src'),width:r.width,height:r.height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,fit:s.objectFit,transform:s.transform};
+      return {src:e.getAttribute('src'),alt:e.getAttribute('alt'),attrWidth:e.getAttribute('width'),attrHeight:e.getAttribute('height'),width:r.width,height:r.height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,fit:s.objectFit,transform:s.transform};
     }));
     for(const image of imageMetrics){
       assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
-      assert.equal(image.fit,'cover');
+      assert.equal(image.fit,image.src.includes('mazda-infotainment-update')?'contain':'cover');
       assert.equal(image.transform,'none');
+      assert.ok(image.alt&&Number(image.attrWidth)>0&&Number(image.attrHeight)>0);
     }
     const backgrounds=await page.locator('.service').evaluateAll(nodes=>nodes.map(e=>{
       const before=getComputedStyle(e,'::before'), after=getComputedStyle(e,'::after');
@@ -104,24 +105,26 @@ try{
     assert.equal(backgrounds.length,4);
     const expected={
       diagnostika:'diag-mazda-workshop.webp',
-      funktsii:'mazda-infotainment-update.webp',
       proshivka:'ecu-bench-open-module.webp',
       probeg:'cluster-bench-repair.webp'
     };
     for(const bg of backgrounds){
+      if(bg.id==='funktsii'){
+        assert.equal(bg.image,'none','activation photo must be a content illustration, not a CSS background');
+        continue;
+      }
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
-      if(bg.id==='funktsii'){
-        assert.ok(!bg.size.includes('cover'),`IMG-06 must not use cover: ${bg.size}`);
-        assert.ok(parseFloat(bg.size)<=650,`IMG-06 enlarged beyond native width: ${bg.size}`);
-        assert.deepEqual(decoded,{width:650,height:293});
-      }else{
-        assert.equal(bg.size.replace(/\s+/g,' '),'cover',`background not cover: ${bg.id} ${bg.size}`);
-      }
+      assert.equal(bg.size.replace(/\s+/g,' '),'cover',`background not cover: ${bg.id} ${bg.size}`);
     }
+    const activationImage=page.locator('#funktsii .service-image img');
+    assert.equal(await activationImage.getAttribute('src'),'assets/images/sections/mazda-infotainment-update.webp');
+    const activationDimensions=await activationImage.evaluate(e=>({naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,width:e.getBoundingClientRect().width,fit:getComputedStyle(e).objectFit}));
+    assert.deepEqual({width:activationDimensions.naturalWidth,height:activationDimensions.naturalHeight},{width:650,height:293});
+    assert.ok(activationDimensions.width<=650&&activationDimensions.fit==='contain');
     const prices=(await page.locator('body').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ').toLowerCase();
     for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
       assert.ok(prices.includes(snippet),`missing ${snippet}`);
