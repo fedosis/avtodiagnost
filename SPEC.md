@@ -459,3 +459,7 @@ Client requests that the three hero highlights (dealer software, multibrand diag
 Client reports that all three hero highlights still wrap at a 1920px browser width. Reduce only the desktop horizontal gap enough to keep all items on one line at 1920px while preserving order, labels, icons, and responsive wrapping below desktop. Assert the three item top coordinates match at the 1920px QA viewport, cache-bust CSS, and publish.
 
 Client additionally requests a wider hero grid. Increase only the hero-grid container maximum width from 1280px to 1440px and give the hero copy up to 760px so the highlight row has comfortable width. Keep the shared non-hero containers, responsive mobile gutters, centered grid, and all existing content unchanged. Verify the 1920px grid width and single-line highlights.
+
+### Approved — keep direction cards inside the hero background
+
+Client corrected the visual direction: use one continuous dark graphite background behind the hero and the direction-card area, so the white cards remain distinct after crossing the hero's bottom edge. Keep existing card positions, hero height/copy placement, spacing, content/order, and responsive layout; do not move cards over the hero text. Apply the dark background to the full directions area on desktop and mobile, including its complete 2×2 tablet grid and single-column mobile grid, so every card remains on graphite regardless of section height. Add QA asserting the directions backdrop is graphite and all cards stay within the dark directions region, then publish.

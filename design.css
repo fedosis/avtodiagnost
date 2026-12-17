@@ -78,7 +78,7 @@ h3 { font-size: 20px; font-weight: 700; }
 .primary { color: var(--graphite); background: var(--amber); }
 .outline { color: var(--text-light); background: transparent; border-color: var(--amber); }
 .quiet { color: var(--text-light); border-color: #667482; }
-.directions { position: relative; z-index: 2; margin-top: -172px; padding-bottom: 24px; scroll-margin-top: calc(var(--header-height) + 12px); }
+.directions { position: relative; z-index: 2; margin-top: -172px; padding-bottom: 24px; background: var(--graphite); scroll-margin-top: calc(var(--header-height) + 12px); }
 .directions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
 .direction-card { min-width: 0; min-height: 205px; display: flex; align-items: flex-start; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-decoration: none; transition: background-color .18s, border-color .18s, box-shadow .18s; }
 .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }

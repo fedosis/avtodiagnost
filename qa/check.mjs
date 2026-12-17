@@ -54,6 +54,9 @@ try{
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
+    assert.equal(await page.locator('.directions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(23, 27, 32)','direction cards must sit over the graphite backdrop');
+    assert.equal(await page.locator('.direction-card').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','direction cards must remain white and distinct');
+    assert.equal(await page.locator('.direction-card').evaluateAll(cards=>cards.every(card=>card.getBoundingClientRect().bottom<=document.querySelector('.directions').getBoundingClientRect().bottom+1)),true,'all direction cards must remain inside the dark directions region');
     for(const id of ['diagnostics','activation','ecu-flashing','odometer']) assert.equal(await page.locator(`#${id}`).count(),1,`missing English service identifier #${id}`);
     assert.equal(await page.locator('[id="diagnostika"],[id="funktsii"],[id="proshivka"],[id="probeg"]').count(),0,'legacy transliterated service identifiers remain');
     assert.equal(await page.locator('.hero-points li').count(),3);
@@ -79,7 +82,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set9');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set10');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
