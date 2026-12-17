@@ -57,6 +57,14 @@ try{
     for(const id of ['diagnostics','activation','ecu-flashing','odometer']) assert.equal(await page.locator(`#${id}`).count(),1,`missing English service identifier #${id}`);
     assert.equal(await page.locator('[id="diagnostika"],[id="funktsii"],[id="proshivka"],[id="probeg"]').count(),0,'legacy transliterated service identifiers remain');
     assert.equal(await page.locator('.hero-points li').count(),3);
+    const heroPointsLayout=await page.locator('.hero-points').evaluate(list=>{
+      const style=getComputedStyle(list),items=[...list.children].map(node=>node.getBoundingClientRect());
+      const gap=parseFloat(style.columnGap)||0;
+      return {display:style.display,wrap:style.flexWrap,width:list.clientWidth,totalWidth:items.reduce((sum,item)=>sum+item.width,0)+gap*(items.length-1),tops:items.map(item=>item.top)};
+    });
+    assert.equal(heroPointsLayout.display,'flex');
+    assert.equal(heroPointsLayout.wrap,'wrap');
+    if(heroPointsLayout.totalWidth<=heroPointsLayout.width+1) assert.ok(heroPointsLayout.tops.every(top=>Math.abs(top-heroPointsLayout.tops[0])<1),'hero highlights wrap even though they fit in one row');
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service images remain CSS backgrounds');
     assert.equal(await page.locator('#prices').count(),0);
@@ -67,7 +75,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set7');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set8');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);

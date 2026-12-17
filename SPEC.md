@@ -449,3 +449,7 @@ Client requested a further 15% rightward visual shift of the activation-section 
 ### Approved — show the full hero photo, centered
 
 Client reports that the hero photo crops the subject's head. Fit the entire hero image inside its existing hero slot using `object-fit: contain` and centered positioning at every viewport width. Keep the existing centered alignment, hero slot/layout, dark background/overlays, copy and CTA. Update image-fit QA and cache-bust CSS; verify mobile and desktop, then publish.
+
+### Approved — keep hero highlights on one row when they fit
+
+Client requests that the three hero highlights (dealer software, multibrand diagnostics, complex cases) share one horizontal row whenever their combined content fits the available width. Use a wrapping row layout: retain one line when it fits, wrap items only when necessary, and prevent horizontal overflow. Do not change their order, labels, icons, or other hero content. Add responsive QA and publish.

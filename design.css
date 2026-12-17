@@ -226,8 +226,8 @@ h3 { font-size: 20px; font-weight: 700; }
   .contact-channels .button { min-width: 0; width: 100%; }
   .contact-phone { font-size: clamp(18px, 2.1vw, 23px); }
   .contacts-head { align-items: center; }
-  .hero-points { display: grid; grid-template-columns: 1fr; justify-content: start; gap: 8px; font-size: 15px; }
-  .hero-points li { flex-direction: row; align-items: center; white-space: normal; gap: 10px; }
+  .hero-points { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; font-size: 15px; }
+  .hero-points li { flex-direction: row; align-items: center; white-space: nowrap; gap: 10px; }
   .hero-points .icon { width: 20px; height: 20px; flex: 0 0 auto; }
   .hero-badge, .review-deal, .footer-inner p { display: none; }
   .hero-photo img { object-position: center; }
@@ -281,8 +281,8 @@ h3 { font-size: 20px; font-weight: 700; }
   .hero-line { white-space: normal; text-wrap: balance; }
   .hero-badge, .review-deal, .location { display: none; }
   .direction-card p { display: block; font-size: 14px; margin-bottom: 10px; }
-  .hero-points { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 15px; margin-bottom: 16px; }
-  .hero-points li { flex-direction: row; align-items: center; white-space: normal; }
+  .hero-points { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; font-size: 15px; margin-bottom: 16px; }
+  .hero-points li { flex-direction: row; align-items: center; white-space: nowrap; }
   .hero-points .icon { width: 20px; height: 20px; }
   .hero-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
   .hero-actions .button { min-height: 52px; padding-inline: 12px; font-size: 15px; }
