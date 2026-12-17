@@ -151,7 +151,10 @@ h3 { font-size: 20px; font-weight: 700; }
 .rating-score { font-size: 23px; font-weight: 800; }
 .rating-line .review-stars { margin-inline: 5px; color: var(--amber-ink); }
 .reviews-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.review-card { padding: clamp(16px, 2vw, 28px); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); }
+.review-card { padding: clamp(16px, 2vw, 28px); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); color: var(--ink); }
+.reviews.dark .text-link { color: var(--amber-hover); }
+.reviews.dark .rating-line { color: var(--text-light); }
+.reviews.dark .rating-line .review-stars { color: var(--amber-hover); }
 .review-headrow { display: flex; align-items: center; gap: 12px; }
 .review-avatar { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; background: var(--light); border-radius: 50%; font-weight: 700; color: var(--muted); }
 .review-name { margin: 0; font-size: 16px; font-weight: 700; }
@@ -175,6 +178,9 @@ h3 { font-size: 20px; font-weight: 700; }
 .contact-phone { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; margin: 0; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .contact-phone .icon { width: 20px; height: 20px; color: var(--amber); }
 .contact-channels { grid-area: channels; display: flex; gap: 12px; justify-self: end; align-self: center; }
+.contacts.light { border-top-color: var(--border); }
+.contacts.light .contact-name, .contacts.light .contact-intro { color: var(--muted); }
+.contacts.light .button.outline { color: var(--ink); }
 .telegram { width: 19px; height: 19px; }
 .contacts { padding-block: clamp(26px, 3.2vw, 48px); border-top: 1px solid var(--border-dark); }
 .mobile-contact { display: none; }
