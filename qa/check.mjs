@@ -67,7 +67,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set6');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set7');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
@@ -96,7 +96,8 @@ try{
     }));
     for(const image of imageMetrics){
       assert.ok(image.naturalWidth>0&&image.width>0&&image.height>0);
-      assert.equal(image.fit,'cover');
+      assert.equal(image.fit,'contain');
+      assert.equal(await page.locator('main img').first().evaluate(e=>getComputedStyle(e).objectPosition),'50% 50%');
       assert.equal(image.transform,'none');
       assert.ok(image.alt&&Number(image.attrWidth)>0&&Number(image.attrHeight)>0);
     }
@@ -115,7 +116,7 @@ try{
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
       if(bg.id==='diagnostics') assert.equal(bg.position,'55% 50%');
-      if(bg.id==='activation'&&width>=1100) assert.equal(bg.position,'100% 50%','activation background is not right-aligned');
+      if(bg.id==='activation'&&width>=1100) assert.equal(bg.position,'85% 50%','activation background is not shifted right by 15%');
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
@@ -227,6 +228,7 @@ try{
       assert.equal(await card.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
       const href=await card.getAttribute('href');
       await page.keyboard.press('Enter');
+      await page.waitForFunction(expected=>location.hash===expected,href);
       assert.equal(new URL(page.url()).hash,href);
       const targetTop=await page.locator(href).evaluate(e=>e.getBoundingClientRect().top);
       const headerBottom=await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().bottom);

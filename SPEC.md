@@ -441,3 +441,11 @@ Replace the IMG-01 source photo in `#diagnostika` with the user's attached HP la
 ### Approved — English service identifiers and activation background alignment
 
 Client requested implementation and publication: replace the public homepage's transliterated service section IDs with `diagnostics`, `activation`, `ecu-flashing`, and `odometer`. Update the section heading IDs, direction-card anchor links, CSS selectors, and regression tests consistently; keep Russian visible copy and all other behavior/content unchanged. At desktop widths (>=1100px), align the activation section background to the right edge. Bump the stylesheet cache key and verify the production site after deployment.
+
+### Approved — shift activation background right by 15%
+
+Client requested a further 15% rightward visual shift of the activation-section background. Preserve its desktop-only behavior and all other layout/content. Adjust the background positioning accordingly, update its regression expectation and cache-bust the stylesheet; run QA and publish.
+
+### Approved — show the full hero photo, centered
+
+Client reports that the hero photo crops the subject's head. Fit the entire hero image inside its existing hero slot using `object-fit: contain` and centered positioning at every viewport width. Keep the existing centered alignment, hero slot/layout, dark background/overlays, copy and CTA. Update image-fit QA and cache-bust CSS; verify mobile and desktop, then publish.
