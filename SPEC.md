@@ -453,3 +453,9 @@ Client reports that the hero photo crops the subject's head. Fit the entire hero
 ### Approved — keep hero highlights on one row when they fit
 
 Client requests that the three hero highlights (dealer software, multibrand diagnostics, complex cases) share one horizontal row whenever their combined content fits the available width. Use a wrapping row layout: retain one line when it fits, wrap items only when necessary, and prevent horizontal overflow. Do not change their order, labels, icons, or other hero content. Add responsive QA and publish.
+
+### Approved — keep all hero highlights on one line at 1920px
+
+Client reports that all three hero highlights still wrap at a 1920px browser width. Reduce only the desktop horizontal gap enough to keep all items on one line at 1920px while preserving order, labels, icons, and responsive wrapping below desktop. Assert the three item top coordinates match at the 1920px QA viewport, cache-bust CSS, and publish.
+
+Client additionally requests a wider hero grid. Increase only the hero-grid container maximum width from 1280px to 1440px and give the hero copy up to 760px so the highlight row has comfortable width. Keep the shared non-hero containers, responsive mobile gutters, centered grid, and all existing content unchanged. Verify the 1920px grid width and single-line highlights.

@@ -64,6 +64,10 @@ try{
     });
     assert.equal(heroPointsLayout.display,'flex');
     assert.equal(heroPointsLayout.wrap,'wrap');
+    if(width>=1920){
+      assert.equal(await page.locator('.hero-grid').evaluate(e=>e.getBoundingClientRect().width),1440,'hero grid must use the wider 1440px container');
+      assert.ok(heroPointsLayout.tops.every(top=>Math.abs(top-heroPointsLayout.tops[0])<1),'hero highlights must stay on one row at 1920px and wider');
+    }
     if(heroPointsLayout.totalWidth<=heroPointsLayout.width+1) assert.ok(heroPointsLayout.tops.every(top=>Math.abs(top-heroPointsLayout.tops[0])<1),'hero highlights wrap even though they fit in one row');
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service images remain CSS backgrounds');
@@ -75,7 +79,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set8');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set9');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
