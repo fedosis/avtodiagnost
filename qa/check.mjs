@@ -28,8 +28,8 @@ const origin=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
 const report={pages:[],externalActions:'No calls, messages or submissions; internal anchors tested only.'};
 try{
-  for(const width of [320,390,768,1024,1100,1280,1440,1599,1600,1601,1920,2560,3440]){
-    const context=await browser.newContext({viewport:{width,height:1080},reducedMotion:'reduce'});
+  for(const [width,height] of [[320,800],[360,800],[390,844],[768,1024],[844,390],[1024,768],[1100,900],[1280,800],[1440,900],[1599,1080],[1600,1080],[1601,1080],[1920,1080],[2560,1440],[3440,1440]]){
+    const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
     const page=await context.newPage();
     const errors=[],failures=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -58,22 +58,25 @@ try{
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service photos must be CSS backgrounds');
     assert.equal(await page.locator('#prices').count(),0);
-    assert.equal(await page.locator('#proshivka #probeg').count(),1);
-    assert.equal(await page.locator('.service').count(),3);
-    assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),width<=640?'normal':'nowrap');
+    assert.equal(await page.locator('#probeg.service').count(),1);
+    assert.equal(await page.locator('.service').count(),4);
+    assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),'normal');
     assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=fluid1');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=redesign1');
     assert.equal(await page.locator('.hero .directions .direction-card').count(),4);
-    assert.equal(await page.locator('.hero .actions').count(),0);
+    assert.equal(await page.locator('.hero-actions .button').count(),2);
+    assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
+    assert.equal(await page.locator('.hero-actions a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('.contact-name').innerText(),'Илья');
     assert.equal(await page.locator('#contacts a[href*="avito.ru"]').count(),1);
     assert.equal(await page.locator('#contacts a[href="https://t.me/fedosis"]').count(),1);
     assert.equal(await page.locator('.card-more').count(),4);
-    assert.equal(await page.locator('a:text("Позвонить")').count(),0);
-    assert.equal(await page.locator('.location,.mobile-contact').count(),0);
+    assert.equal(await page.locator('#contacts a:text("Позвонить")').count(),0);
+    assert.equal(await page.locator('.location').count(),0);
+    assert.equal(await page.locator('.mobile-contact').count(),1);
     assert.equal(await page.locator('body > footer#contacts').count(),1);
     for(const link of await page.locator('a[href^="#"]').all()){
       const href=await link.getAttribute('href');
@@ -98,11 +101,12 @@ try{
       const before=getComputedStyle(e,'::before'), after=getComputedStyle(e,'::after');
       return {id:e.id,image:before.backgroundImage,size:before.backgroundSize,overlay:after.backgroundImage};
     }));
-    assert.equal(backgrounds.length,3);
+    assert.equal(backgrounds.length,4);
     const expected={
       diagnostika:'diagnostika-xentry-flip.webp',
       funktsii:'funktsii-bg-gen-left.webp',
-      proshivka:'proshivka-bg-gen-light.webp'
+      proshivka:'proshivka-bg-gen-light.webp',
+      probeg:'probeg-bg-gen-left.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
@@ -110,7 +114,7 @@ try{
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
-      assert.equal(bg.size.replace(/\s+/g,' '),'auto 100%',`background not height-fit: ${bg.id} ${bg.size}`);
+      assert.equal(bg.size.replace(/\s+/g,' '),'cover',`background not cover: ${bg.id} ${bg.size}`);
     }
     const prices=(await page.locator('body').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ').toLowerCase();
     for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
@@ -146,7 +150,7 @@ try{
     });
     assert.equal(geometry.overflow,false,`horizontal overflow at ${width}`);
     const phone=await page.locator('.contact-phone').evaluate(e=>({font:parseFloat(getComputedStyle(e).fontSize),height:e.getBoundingClientRect().height,href:e.getAttribute('href')}));
-    const [minPhone,maxPhone]=width<=640?[14,14]:width<1100?[18,23]:[24,28];
+    const [minPhone,maxPhone]=width<=640?[18,18]:width<1100?[18,23]:[28,28];
     assert.ok(phone.font>=minPhone&&phone.font<=maxPhone&&phone.height>=44&&phone.href.startsWith('tel:'),'invalid footer phone sizing or hit target');
     const serviceHeadings=await page.locator('.service h2').evaluateAll(nodes=>nodes.map(e=>{
       const a=e.getBoundingClientRect(),b=e.nextElementSibling.querySelector('.service-copy')?.getBoundingClientRect()??e.nextElementSibling.getBoundingClientRect();
@@ -163,23 +167,24 @@ try{
       const channelsRight=await page.locator('.contact-channels').evaluate(e=>e.getBoundingClientRect().right);
       assert.ok(Math.abs(channelsRight-alignment.head.right)<1,'contact channels are not right-aligned');
     }
-    if(width<1100) assert.ok(geometry.hero.height<1080-1,'hero still forced to full viewport on narrow screen');
+    const heroMinHeight=await page.locator('.hero-grid').evaluate(e=>parseFloat(getComputedStyle(e).minHeight));
+    if(width<=640) assert.equal(heroMinHeight,0,'mobile hero has a forced minimum height');
+    else if(width<1100) assert.ok(heroMinHeight<height,'tablet hero exceeds its viewport minimum');
     assert.equal(geometry.position,'static');
     assert.ok(Math.abs(geometry.container.left-(geometry.viewport-geometry.container.right))<1);
-    assert.ok(Math.abs(geometry.visual.height-geometry.layer.height)<1,'hero background does not fill copy layer height');
-    assert.ok(Math.abs(geometry.image.height-geometry.layer.height)<1,'hero photo does not fill copy layer height');
+    assert.ok(Math.abs(geometry.visual.height-geometry.hero.height)<1,'hero background does not fill hero height');
+    assert.ok(Math.abs(geometry.image.height-geometry.hero.height)<1,'hero photo does not fill hero height');
     assert.ok(geometry.copy.top>=geometry.visual.top&&geometry.copy.bottom<=geometry.visual.bottom+1,'hero text outside background layer');
     const heroCards=await page.evaluate(()=>{
-      const a=document.querySelector('.hero-grid').getBoundingClientRect(),b=document.querySelector('.directions').getBoundingClientRect(),c=document.querySelector('.hero').getBoundingClientRect(),f=document.querySelector('#contacts').getBoundingClientRect();
+      const a=document.querySelector('.hero-copy').getBoundingClientRect(),b=document.querySelector('.directions').getBoundingClientRect(),c=document.querySelector('.hero').getBoundingClientRect(),f=document.querySelector('#contacts').getBoundingClientRect();
       return {copyBottom:a.bottom,cardsTop:b.top,cardsBottom:b.bottom,heroBottom:c.bottom,footerHeight:f.height,footerMinHeight:getComputedStyle(document.querySelector('#contacts')).minHeight};
     });
-    assert.ok(Math.abs(heroCards.copyBottom-heroCards.cardsTop)<2&&Math.abs(heroCards.cardsBottom-heroCards.heroBottom)<2,'cards are not at hero bottom');
+    assert.ok(heroCards.cardsTop>=heroCards.copyBottom-4&&Math.abs(heroCards.cardsBottom-heroCards.heroBottom)<2,'cards are not at hero bottom');
     assert.ok(parseFloat(heroCards.footerMinHeight)<1,'footer has a forced minimum height');
     assert.ok(heroCards.footerHeight<1080,'contacts still occupy an entire screen');
-    assert.ok(Math.abs(geometry.photoOpacity-Math.max(.24,Math.min(width/2000,.94)))<.01,'hero opacity does not adapt to viewport');
+    assert.equal(geometry.photoOpacity,1,'hero photo is artificially dimmed');
     const cols=await page.locator('.directions-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     assert.equal(cols,width>=1100?4:width>640?2:1);
-    assert.equal(await page.locator('.mobile-contact').count(),0);
     const heroPointDir=await page.locator('.hero-points li').first().evaluate(e=>getComputedStyle(e).flexDirection);
     assert.equal(heroPointDir,'row');
     if(width>=1100){
@@ -189,6 +194,17 @@ try{
     const iconSizes=await page.locator('svg.icon').evaluateAll(nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height};}).filter(r=>r.width||r.height));
     assert.ok(iconSizes.every(r=>r.width>0&&r.width<=36&&r.height>0&&r.height<=36),'oversized SVG icon');
     assert.equal(await page.locator('link[rel="stylesheet"]').evaluate(e=>!!e.sheet),true,'stylesheet failed to load');
+    assert.equal(await page.locator('.direction-card p').first().evaluate(e=>getComputedStyle(e).display==='none'),false,'service card description hidden');
+    if(width<=1099){
+      assert.equal(await page.locator('.mobile-contact').evaluate(e=>e.getAttribute('aria-hidden')),'true');
+      await page.evaluate(()=>window.scrollTo(0,document.querySelector('#diagnostika').offsetTop));
+      await page.waitForTimeout(100);
+      assert.ok(await page.locator('.mobile-contact').evaluate(e=>e.classList.contains('is-visible')),'mobile contact bar not shown after hero');
+      await page.locator('#contacts').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(100);
+      assert.equal(await page.locator('.mobile-contact').evaluate(e=>e.classList.contains('is-visible')),false,'mobile contact bar overlaps footer');
+      await page.evaluate(()=>window.scrollTo(0,0));
+    }
     await page.locator('#contacts').scrollIntoViewIfNeeded();
     const scrollCheck=await page.evaluate(()=>({y:scrollY,footerTop:document.querySelector('#contacts').getBoundingClientRect().top,viewport:innerHeight}));
     assert.ok(scrollCheck.y>0&&scrollCheck.footerTop<scrollCheck.viewport,'cannot scroll to footer');
@@ -220,7 +236,7 @@ try{
     assert.deepEqual(failures,[]);
     await page.screenshot({path:path.join(out,`page-${width}.png`),fullPage:true});
     await page.locator('.hero').screenshot({path:path.join(out,`hero-${width}.png`)});
-    report.pages.push({width,geometry,imageMetrics,backgrounds,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true,requestedHeroParagraphRemoved:true});
+    report.pages.push({width,height,geometry,imageMetrics,backgrounds,iconSizes,scrollCheck,axeViolations:violations,sourceContentPreserved:true,requestedHeroParagraphRemoved:true});
     await context.close();
   }
   console.log('PRODUCTION DESIGN QA PASSED');

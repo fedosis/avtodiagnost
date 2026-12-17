@@ -373,6 +373,20 @@ Full-viewport height (`100svh`) and snap apply **only on wide screens** (>=1100p
 - Keep service headings on the same left grid as their panels, with balanced line breaks and a brighter/darker backing as appropriate so photos do not compete with text; strengthen the division before the odometer subsection. Bring the review summary and cards closer together. Limit motion to subtle interaction feedback, honoring reduced-motion preferences.
 - Reduce the footer phone number to 24–28px on desktop, 18–23px on tablets and 14px on phones; keep it clickable and preserve the compact footer and existing alignments. Keep the footer action buttons adjacent on wide screens and right-aligned on smaller ones.
 
+### Approved — supplied technical redesign brief
+
+The user's attached `paste.txt` technical redesign brief governs the next redesign and supersedes only conflicting prior visual decisions; preserve all current factual content and SEO/schema/IDs/links/assets unless a specific requirement below explicitly changes the UI.
+
+1. Tokens: Graphite & Amber palette from this brief, max content 1280px, gutters 32/24/16px desktop/tablet/mobile, 16px card gaps, 14px card and 10px button radii. Fluid section spacing 88/64/48px.
+2. Sticky header: 76px desktop / 64px mobile. Preserve logo, nav and phone; hide nav on mobile and keep logo and unwrapped clickable phone.
+3. Hero: 560–600px desktop, 460–500px tablet, content-height mobile. Existing photo fills hero, cover/70% center; gradient keeps left copy legible and right subject visible. H1 48–52px / 40px / 32–36px and natural mobile wrap, white with amber city. Keep all three existing benefits. Add Avito and phone CTAs with verified existing links and a truthful rating line `4,8 из 5 · 287 отзывов на Авито`.
+4. Four existing service cards: desktop 4 columns, tablet 2, mobile 1. Keep icon, name, existing description, starting price and link. Descriptions must remain visible on mobile; target 205px desktop card minimum height and 16px mobile inset.
+5. Services: keep all service facts, technical names, limitations, prices, review/contact facts and IDs. Group existing content visibly by equipment/vehicle or service type, not by adding capabilities. Preserve alternating light/dark and existing background photos. Align text away from imagery and overlay on mobile at 8–12% or hide. Make `#probeg` a distinct service section.
+6. Reviews: keep all four full, real reviews, Avito link and 4.8/287 rating; desktop/tablet two columns as space allows, mobile one column. No carousel.
+7. Contact footer: preserve name, clickable phone, message guidance, Avito and Telegram; contact phone 28/22/18px desktop/tablet/mobile; actions 48–52px desktop and full-width stacked at mobile.
+8. Mobile sticky bar: add fixed bottom Avito + «Позвонить» buttons on mobile/tablet only, reveal after hero leaves view and hide while footer is visible. Implement with IntersectionObserver, safe-area padding, content clearance and no third-party JS.
+9. Keep reduced-motion, visible focus, >=44px controls and no horizontal overflow. Preserve original meta/title/description/Open Graph/JSON-LD and the substantive existing copy.
+
 ## 7. Acceptance
 
 - [ ] Корень — продающая мастерская, index,follow
