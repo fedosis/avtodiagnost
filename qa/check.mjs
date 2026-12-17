@@ -65,7 +65,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set4');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set5');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
@@ -100,11 +100,11 @@ try{
     }
     const backgrounds=await page.locator('.service').evaluateAll(nodes=>nodes.map(e=>{
       const before=getComputedStyle(e,'::before'), after=getComputedStyle(e,'::after');
-      return {id:e.id,image:before.backgroundImage,size:before.backgroundSize,overlay:after.backgroundImage};
+      return {id:e.id,image:before.backgroundImage,size:before.backgroundSize,position:before.backgroundPosition,overlay:after.backgroundImage};
     }));
     assert.equal(backgrounds.length,4);
     const expected={
-      diagnostika:'diag-mazda-workshop.webp',
+      diagnostika:'diag-xentry-workshop.webp',
       funktsii:'mazda-infotainment-update.webp',
       proshivka:'ecu-bench-open-module.webp',
       probeg:'cluster-bench-repair.webp'
@@ -112,6 +112,7 @@ try{
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
+      if(bg.id==='diagnostika') assert.equal(bg.position,'55% 50%');
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);

@@ -112,7 +112,8 @@ h3 { font-size: 20px; font-weight: 700; }
 .service.dark::after {
   background: linear-gradient(90deg, var(--graphite) 0%, rgba(23,27,32,.97) 38%, rgba(23,27,32,.82) 62%, rgba(23,27,32,.12) 92%);
 }
-#diagnostika { --section-image: url("assets/images/sections/diag-mazda-workshop.webp"); }
+#diagnostika { --section-image: url("assets/images/sections/diag-xentry-workshop.webp"); }
+#diagnostika::before { background-position: 55% center; }
 #funktsii { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
 #proshivka { --section-image: url("assets/images/sections/ecu-bench-open-module.webp"); }
 #probeg { --section-image: url("assets/images/sections/cluster-bench-repair.webp"); }
