@@ -101,7 +101,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set14');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgshift20');
     assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
     assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
@@ -158,6 +158,12 @@ try{
       if(expected[bg.id]) assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
       else assert.equal(bg.image,'none',`${bg.id} must not have a separate background`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
+      if(expected[bg.id]) {
+        const x=await page.locator(`#${bg.id}`).evaluate(e=>getComputedStyle(e,'::before').transform);
+        assert.ok(Math.abs(Number(x.match(/matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*([^,]+)/)?.[1])-width*.2)<.01,`background is not shifted 20vw: ${bg.id} (${x})`);
+        assert.equal(await page.locator(`#${bg.id}`).evaluate(e=>getComputedStyle(e,'::before').opacity),'0.8');
+        assert.match(await page.locator(`#${bg.id} .service-copy`).evaluate(e=>getComputedStyle(e).backgroundColor),/0\.6\)$/,'service text panel must be 60% opaque');
+      }
       if(bg.id==='diagnostics') assert.equal(bg.position,'55% 50%');
       if(bg.id==='activation'&&width>=1100) assert.equal(bg.position,'85% 50%','activation background is not shifted right by 15%');
       if(expected[bg.id]){
@@ -170,6 +176,9 @@ try{
     const sharedServiceBackground=await page.locator('.service-pair').evaluate(e=>({image:getComputedStyle(e,'::before').backgroundImage,mask:getComputedStyle(e,'::before').maskImage,bounds:{top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom},ecu:document.querySelector('#ecu-flashing').getBoundingClientRect(),odometer:document.querySelector('#odometer').getBoundingClientRect()}));
     assert.ok(sharedServiceBackground.image.includes('ecu-bench-open-module.webp'),'shared ECU/odometer parent background missing');
     assert.ok(sharedServiceBackground.mask.includes('linear-gradient'),'shared ECU/odometer background lacks a readability mask');
+    const sharedTransform=await page.locator('.service-pair').evaluate(e=>getComputedStyle(e,'::before').transform);
+    assert.ok(Math.abs(Number(sharedTransform.match(/matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*([^,]+)/)?.[1])-width*.2)<.01,`shared service background is not shifted 20vw (${sharedTransform})`);
+    assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e,'::before').opacity),'0.8');
     assert.ok(sharedServiceBackground.bounds.top<=sharedServiceBackground.ecu.top&&sharedServiceBackground.bounds.bottom>=sharedServiceBackground.odometer.bottom,'shared background does not span both services');
     assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e.querySelector('#ecu-flashing'),'::before').backgroundImage),'none');
     assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e.querySelector('#odometer'),'::before').backgroundImage),'none');

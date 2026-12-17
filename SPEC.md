@@ -471,3 +471,7 @@ Client requests one common parent container and one shared background for the ex
 Client requests a follow-up: make both sections use the same light presentation. Change only the odometer section from dark to light treatment so both headings, text, copy panels, and readability gradients match across the shared parent. Preserve the shared image, copy, layout, IDs, mobile treatment and other sections. Add a regression assertion for matching light styles, bump the stylesheet key, test and publish.
 
 Client additionally requests the following section sequence: Avito reviews use the dark treatment, and the contact footer uses the light treatment. Preserve review-card contrast and make footer name, guidance, phone and outline action readable on light. Do not alter content or links; update accessibility/style regression checks and publish.
+
+### Approved — shift and reveal service-section backgrounds
+
+For all photographic service backgrounds (`diagnostics`, `activation`, and the shared `ecu-flashing`/`odometer` background), shift imagery right by 20% of viewport width at all viewport sizes. Increase photo visibility by reducing the white/graphite section wash while preserving copy contrast. Set service text-card backgrounds to approximately 60% opacity (white on light sections, graphite on dark sections). Preserve copy, image sources, section order and responsive behavior. Update stylesheet cache-busting, verify desktop/mobile rendering, readability and no horizontal overflow, then publish.
