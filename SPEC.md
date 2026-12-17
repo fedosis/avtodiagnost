@@ -483,3 +483,7 @@ The client clarifies that the photo's `background-position` rules remain as need
 ### Approved — tighten subsection spacing in the third service area
 
 Reduce the vertical distance between the ECU-flashing subsection's final `Головные устройства` item and the following heading. The heading text must be exactly `Коррекция одометра`. The two sections are siblings inside the shared background wrapper, so reduce only `#ecu-flashing` bottom padding and `#odometer` top padding to 12–20px responsively. Preserve all other copy, shared background, other section spacing and responsive flow. Update the cache key and QA, then verify desktop/mobile and publish.
+
+### Approved — full-width service backgrounds
+
+All photographic backgrounds in the service sections must span the full width of their section/viewport, including activation at desktop sizes. Remove narrowed pseudo-element insets and remove the additional 20vw rightward image shift. Restore each image to its established alignment (diagnostics 55%, desktop activation 85%, shared pair right; responsive right alignment where previously used), while preserving overlays, content and section layout. Verify full-width background layers and no horizontal overflow on desktop/mobile, then publish.

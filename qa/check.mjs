@@ -102,7 +102,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-default');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=fullwidth-unshifted');
     assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
     assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
@@ -160,17 +160,18 @@ try{
       else assert.equal(bg.image,'none',`${bg.id} must not have a separate background`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
       if(expected[bg.id]) {
-        const offsets=await page.locator(`#${bg.id}`).evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e,'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity};});
-        assert.equal(offsets.image,'20vw',`image shift changed: ${bg.id}`);
+        const offsets=await page.locator(`#${bg.id}`).evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e,'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity,insetStart:image.insetInlineStart,insetEnd:image.insetInlineEnd};});
+        assert.equal(offsets.image,'',`obsolete rightward image shift remains: ${bg.id}`);
         assert.equal(offsets.fade,'',`obsolete fade custom property remains: ${bg.id}`);
-        assert.match(offsets.position,/calc\(/,`image position is not independently offset: ${bg.id}`);
+        assert.equal(offsets.insetStart,'0px',`background layer is narrowed at its start: ${bg.id}`);
+        assert.equal(offsets.insetEnd,'0px',`background layer is narrowed at its end: ${bg.id}`);
         assert.equal(offsets.fadePosition,'0% 0%',`color fade background-position must remain unset: ${bg.id}`);
         assert.equal(offsets.transform,'none',`background layer must not translate with the color fade: ${bg.id}`);
         assert.equal(offsets.opacity,'0.8');
         assert.match(await page.locator(`#${bg.id} .service-copy`).evaluate(e=>getComputedStyle(e).backgroundColor),/0\.6\)$/,'service text panel must be 60% opaque');
       }
-      if(bg.id==='diagnostics') assert.match(bg.position,/calc\(/);
-      if(bg.id==='activation'&&width>=1100) assert.match(bg.position,/calc\(/,'activation background lost its independent right shift');
+      if(bg.id==='diagnostics') assert.equal(bg.position,'55% 50%');
+      if(bg.id==='activation') assert.equal(bg.position,width>=1100?'85% 50%':'100% 50%');
       if(expected[bg.id]){
         const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
         const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
@@ -181,10 +182,12 @@ try{
     const sharedServiceBackground=await page.locator('.service-pair').evaluate(e=>({image:getComputedStyle(e,'::before').backgroundImage,mask:getComputedStyle(e,'::before').maskImage,bounds:{top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom},ecu:document.querySelector('#ecu-flashing').getBoundingClientRect(),odometer:document.querySelector('#odometer').getBoundingClientRect()}));
     assert.ok(sharedServiceBackground.image.includes('ecu-bench-open-module.webp'),'shared ECU/odometer parent background missing');
     assert.ok(sharedServiceBackground.mask.includes('linear-gradient'),'shared ECU/odometer background lacks a readability mask');
-    const sharedOffsets=await page.locator('.service-pair').evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e.querySelector('#ecu-flashing'),'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity};});
-    assert.equal(sharedOffsets.image,'20vw');
+    const sharedOffsets=await page.locator('.service-pair').evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e.querySelector('#ecu-flashing'),'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity,insetStart:image.insetInlineStart,insetEnd:image.insetInlineEnd};});
+    assert.equal(sharedOffsets.image,'');
     assert.equal(sharedOffsets.fade,'');
-    assert.match(sharedOffsets.position,/calc\(/);
+    assert.equal(sharedOffsets.position,'100% 50%');
+    assert.equal(sharedOffsets.insetStart,'0px');
+    assert.equal(sharedOffsets.insetEnd,'0px');
     assert.equal(sharedOffsets.fadePosition,'0% 0%','shared color fade background-position must remain unset');
     assert.equal(sharedOffsets.transform,'none');
     assert.equal(sharedOffsets.opacity,'0.8');
