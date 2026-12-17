@@ -437,3 +437,7 @@ Client corrected placement: IMG-06 must be a CSS background behind the activatio
 ### Approved — replace IMG-01 with user-supplied XENTRY workshop photo
 
 Replace the IMG-01 source photo in `#diagnostika` with the user's attached HP laptop / XENTRY workshop photo. Preserve the 1600×900 (16:9) source separately in `assets/images/source/`; do not crop or upscale it. Prepare sRGB WebP at quality 85, reduce saturation modestly (target about 88% of source), apply moderate contrast (+5–10%), and preserve natural screen/keyboard/workshop colors. Use the processed WebP as the section's CSS background with the existing responsive `cover` treatment and readability overlay; set `background-position: 55% center` to keep the laptop screen recognizable. Preserve the current section structure, light palette, copy and hero photo. Bump CSS cache-busting, update QA, and review desktop/mobile screenshots before publishing this photo replacement.
+
+### Approved — English service identifiers and activation background alignment
+
+Client requested implementation and publication: replace the public homepage's transliterated service section IDs with `diagnostics`, `activation`, `ecu-flashing`, and `odometer`. Update the section heading IDs, direction-card anchor links, CSS selectors, and regression tests consistently; keep Russian visible copy and all other behavior/content unchanged. At desktop widths (>=1100px), align the activation section background to the right edge. Bump the stylesheet cache key and verify the production site after deployment.

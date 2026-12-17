@@ -112,18 +112,18 @@ h3 { font-size: 20px; font-weight: 700; }
 .service.dark::after {
   background: linear-gradient(90deg, var(--graphite) 0%, rgba(23,27,32,.97) 38%, rgba(23,27,32,.82) 62%, rgba(23,27,32,.12) 92%);
 }
-#diagnostika { --section-image: url("assets/images/sections/diag-xentry-workshop.webp"); }
-#diagnostika::before { background-position: 55% center; }
-#funktsii { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
-#proshivka { --section-image: url("assets/images/sections/ecu-bench-open-module.webp"); }
-#probeg { --section-image: url("assets/images/sections/cluster-bench-repair.webp"); }
+#diagnostics { --section-image: url("assets/images/sections/diag-xentry-workshop.webp"); }
+#diagnostics::before { background-position: 55% center; }
+#activation { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
+#ecu-flashing { --section-image: url("assets/images/sections/ecu-bench-open-module.webp"); }
+#odometer { --section-image: url("assets/images/sections/cluster-bench-repair.webp"); }
 .service-content { min-width: 0; }
 .service h2, .service-copy, .service-stack { width: min(70%, 900px); }
 .service-copy { min-width: 0; padding: clamp(16px, 2.3vw, 30px); background: rgba(248,249,250,.94); border: 1px solid var(--border); border-radius: var(--radius); }
 .service-copy .service-note { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .95em; }
 .service-stack { display: grid; gap: clamp(28px, 4vw, 52px); }
 .service-stack .service-copy, .service-stack h2 { width: auto; }
-.service-stack > #probeg { padding-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--border); }
+.service-stack > #odometer { padding-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--border); }
 .service-cost h3:first-child { margin-top: 0; }
 .dark .service-cost { border-color: var(--border-dark); }
 .dark .service-copy { background: rgba(34,41,50,.94); border-color: var(--border-dark); }
@@ -192,9 +192,9 @@ h3 { font-size: 20px; font-weight: 700; }
 }
 .direction-card:focus-visible { box-shadow: 0 0 0 6px #FFFFFF; transition: none; }
 @media (min-width: 1100px) {
-  #funktsii::before {
+  #activation::before {
     inset-inline-start: 55%;
-    background-position: left center;
+    background-position: right center;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
     mask-image: linear-gradient(90deg, transparent, #000 45%);
   }

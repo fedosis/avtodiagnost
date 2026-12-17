@@ -54,18 +54,20 @@ try{
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('.review-card').count(),4);
     assert.equal(await page.locator('.direction-card').count(),4);
+    for(const id of ['diagnostics','activation','ecu-flashing','odometer']) assert.equal(await page.locator(`#${id}`).count(),1,`missing English service identifier #${id}`);
+    assert.equal(await page.locator('[id="diagnostika"],[id="funktsii"],[id="proshivka"],[id="probeg"]').count(),0,'legacy transliterated service identifiers remain');
     assert.equal(await page.locator('.hero-points li').count(),3);
     assert.equal(await page.locator('.hero-lead').count(),0,'requested hero paragraph remains');
     assert.equal(await page.locator('.service-photo,.service-media,.service img').count(),0,'service images remain CSS backgrounds');
     assert.equal(await page.locator('#prices').count(),0);
-    assert.equal(await page.locator('#probeg.service').count(),1);
+    assert.equal(await page.locator('#odometer.service').count(),1);
     assert.equal(await page.locator('.service').count(),4);
     assert.equal(await page.locator('.hero-line').evaluate(e=>getComputedStyle(e).whiteSpace),'normal');
     assert.equal(await page.locator('.hero-city').evaluate(e=>getComputedStyle(e).whiteSpace),'nowrap');
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set5');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set6');
     assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
@@ -104,15 +106,16 @@ try{
     }));
     assert.equal(backgrounds.length,4);
     const expected={
-      diagnostika:'diag-xentry-workshop.webp',
-      funktsii:'mazda-infotainment-update.webp',
-      proshivka:'ecu-bench-open-module.webp',
-      probeg:'cluster-bench-repair.webp'
+      diagnostics:'diag-xentry-workshop.webp',
+      activation:'mazda-infotainment-update.webp',
+      'ecu-flashing':'ecu-bench-open-module.webp',
+      odometer:'cluster-bench-repair.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
-      if(bg.id==='diagnostika') assert.equal(bg.position,'55% 50%');
+      if(bg.id==='diagnostics') assert.equal(bg.position,'55% 50%');
+      if(bg.id==='activation'&&width>=1100) assert.equal(bg.position,'100% 50%','activation background is not right-aligned');
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
@@ -130,17 +133,17 @@ try{
       assert.ok(contacts.channels.top>=contacts.phone.bottom,'contact buttons are not below the phone');
       assert.ok(contacts.channels.left>=contacts.intro.right-1,'contact buttons do not share the intro row');
       assert.ok(Math.abs((contacts.channels.top+contacts.channels.bottom)/2-(contacts.intro.top+contacts.intro.bottom)/2)<2,'contact buttons are not aligned with the intro');
-      const copyWidth=await page.locator('#diagnostika .service-copy').evaluate(e=>e.getBoundingClientRect().width);
-      const zone=await page.locator('#diagnostika .container').evaluate(e=>e.getBoundingClientRect().width);
+      const copyWidth=await page.locator('#diagnostics .service-copy').evaluate(e=>e.getBoundingClientRect().width);
+      const zone=await page.locator('#diagnostics .container').evaluate(e=>e.getBoundingClientRect().width);
       assert.ok(Math.abs(copyWidth/zone-2/3)<.04,`diagnostics copy is not 2/3: ${copyWidth}/${zone}`);
-      const activationCopy=await page.locator('#funktsii .service-copy').evaluate(e=>{
+      const activationCopy=await page.locator('#activation .service-copy').evaluate(e=>{
         const r=e.getBoundingClientRect();
         return {left:r.left,parentLeft:e.closest('.container').getBoundingClientRect().left};
       });
       assert.ok(Math.abs(activationCopy.left-activationCopy.parentLeft)<2,'activation copy is not left-aligned');
       const buttons=await page.locator('.contact-channels .button').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().top));
       assert.equal(buttons[0],buttons[1],'desktop contact buttons do not share one row');
-      const heading=await page.locator('#funktsii-title').evaluate(e=>getComputedStyle(e).textAlign);
+      const heading=await page.locator('#activation-title').evaluate(e=>getComputedStyle(e).textAlign);
       assert.ok(['left','start'].includes(heading),'activation heading is not left-aligned');
     }
     await page.evaluate(()=>window.scrollTo(0,0));
@@ -203,7 +206,7 @@ try{
     assert.equal(await page.locator('.direction-card p').first().evaluate(e=>getComputedStyle(e).display==='none'),false,'service card description hidden');
     if(width<=1099){
       assert.equal(await page.locator('.mobile-contact').evaluate(e=>e.getAttribute('aria-hidden')),'true');
-      await page.evaluate(()=>window.scrollTo(0,document.querySelector('#diagnostika').offsetTop));
+      await page.evaluate(()=>window.scrollTo(0,document.querySelector('#diagnostics').offsetTop));
       await page.waitForTimeout(100);
       assert.ok(await page.locator('.mobile-contact').evaluate(e=>e.classList.contains('is-visible')),'mobile contact bar not shown after hero');
       await page.locator('#contacts').scrollIntoViewIfNeeded();
