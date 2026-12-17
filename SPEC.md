@@ -478,7 +478,7 @@ For all photographic service backgrounds (`diagnostics`, `activation`, and the s
 
 ### Approved — move service-background fade left
 
-The client clarifies that the fade is the horizontal transition in the color wash from the photo on the right to the solid section color on the left—not the photo's mask. Keep the photographic image shifted 20vw right. Move the `::after` tonal color-gradient layer 30vw left using `background-position: -30vw center`; leave the image mask stationary. Do not retain a `--background-fade-shift-x` custom property. Move the image via `background-position`, not by translating the whole pseudo-element; preserve its opacity, text-card translucency, content, and responsive layout. Update the regression checks and cache key, verify desktop/mobile fade and image placement plus no overflow, then publish.
+The client clarifies that the photo's `background-position` rules remain as needed for its 20vw right shift, but the `::after` tonal color-gradient must have no `background-position` declaration. Do not replace it with a custom property or another offset; keep the gradient at its default position. The image mask remains stationary. Preserve image opacity, text-card translucency, content and responsive layout. Update the regression checks and cache key, verify desktop/mobile and no overflow, then publish.
 
 ### Approved — tighten subsection spacing in the third service area
 

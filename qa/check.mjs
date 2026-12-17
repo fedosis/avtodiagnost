@@ -102,7 +102,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-overlay-left30-css');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-default');
     assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
     assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
@@ -164,7 +164,7 @@ try{
         assert.equal(offsets.image,'20vw',`image shift changed: ${bg.id}`);
         assert.equal(offsets.fade,'',`obsolete fade custom property remains: ${bg.id}`);
         assert.match(offsets.position,/calc\(/,`image position is not independently offset: ${bg.id}`);
-        assert.ok(Math.abs(parseFloat(offsets.fadePosition)+width*.3)<.01,`color transition is not shifted left 30vw: ${bg.id} (${offsets.fadePosition})`);
+        assert.equal(offsets.fadePosition,'0% 0%',`color fade background-position must remain unset: ${bg.id}`);
         assert.equal(offsets.transform,'none',`background layer must not translate with the color fade: ${bg.id}`);
         assert.equal(offsets.opacity,'0.8');
         assert.match(await page.locator(`#${bg.id} .service-copy`).evaluate(e=>getComputedStyle(e).backgroundColor),/0\.6\)$/,'service text panel must be 60% opaque');
@@ -185,7 +185,7 @@ try{
     assert.equal(sharedOffsets.image,'20vw');
     assert.equal(sharedOffsets.fade,'');
     assert.match(sharedOffsets.position,/calc\(/);
-    assert.ok(Math.abs(parseFloat(sharedOffsets.fadePosition)+width*.3)<.01,`shared color transition is not shifted left 30vw (${sharedOffsets.fadePosition})`);
+    assert.equal(sharedOffsets.fadePosition,'0% 0%','shared color fade background-position must remain unset');
     assert.equal(sharedOffsets.transform,'none');
     assert.equal(sharedOffsets.opacity,'0.8');
     assert.ok(sharedServiceBackground.bounds.top<=sharedServiceBackground.ecu.top&&sharedServiceBackground.bounds.bottom>=sharedServiceBackground.odometer.bottom,'shared background does not span both services');
