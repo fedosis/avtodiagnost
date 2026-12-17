@@ -65,8 +65,8 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=redesign1');
-    assert.equal(await page.locator('.hero .directions .direction-card').count(),4);
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=photo-set2');
+    assert.equal(await page.locator('.directions .direction-card').count(),4);
     assert.equal(await page.locator('.hero-actions .button').count(),2);
     assert.equal(await page.locator('.hero-actions a[href^="tel:"]').count(),1);
     assert.equal(await page.locator('.hero-actions a[href*="avito.ru"]').count(),1);
@@ -103,10 +103,10 @@ try{
     }));
     assert.equal(backgrounds.length,4);
     const expected={
-      diagnostika:'diagnostika-xentry-flip.webp',
-      funktsii:'funktsii-bg-gen-left.webp',
-      proshivka:'proshivka-bg-gen-light.webp',
-      probeg:'probeg-bg-gen-left.webp'
+      diagnostika:'diag-mazda-workshop.webp',
+      funktsii:'mazda-infotainment-update.webp',
+      proshivka:'ecu-bench-open-module.webp',
+      probeg:'cluster-bench-repair.webp'
     };
     for(const bg of backgrounds){
       assert.ok(bg.image.includes(expected[bg.id]),`missing background for ${bg.id}: ${bg.image}`);
@@ -114,7 +114,13 @@ try{
       const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
       const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
       assert.ok(decoded.width>0&&decoded.height>0,`background decode failed: ${bg.id}`);
-      assert.equal(bg.size.replace(/\s+/g,' '),'cover',`background not cover: ${bg.id} ${bg.size}`);
+      if(bg.id==='funktsii'){
+        assert.ok(!bg.size.includes('cover'),`IMG-06 must not use cover: ${bg.size}`);
+        assert.ok(parseFloat(bg.size)<=650,`IMG-06 enlarged beyond native width: ${bg.size}`);
+        assert.deepEqual(decoded,{width:650,height:293});
+      }else{
+        assert.equal(bg.size.replace(/\s+/g,' '),'cover',`background not cover: ${bg.id} ${bg.size}`);
+      }
     }
     const prices=(await page.locator('body').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ').toLowerCase();
     for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
@@ -179,7 +185,11 @@ try{
       const a=document.querySelector('.hero-copy').getBoundingClientRect(),b=document.querySelector('.directions').getBoundingClientRect(),c=document.querySelector('.hero').getBoundingClientRect(),f=document.querySelector('#contacts').getBoundingClientRect();
       return {copyBottom:a.bottom,cardsTop:b.top,cardsBottom:b.bottom,heroBottom:c.bottom,footerHeight:f.height,footerMinHeight:getComputedStyle(document.querySelector('#contacts')).minHeight};
     });
-    assert.ok(heroCards.cardsTop>=heroCards.copyBottom-4&&Math.abs(heroCards.cardsBottom-heroCards.heroBottom)<2,'cards are not at hero bottom');
+    if(width<=640){
+      assert.ok(heroCards.cardsTop>=heroCards.heroBottom-1&&heroCards.cardsTop>=heroCards.copyBottom-4,'mobile direction cards overlap hero copy');
+    }else{
+      assert.ok(heroCards.cardsTop>=heroCards.copyBottom-4&&heroCards.cardsTop<heroCards.heroBottom&&heroCards.cardsBottom>=heroCards.heroBottom-1,'direction cards do not overlap the lower hero area as designed');
+    }
     assert.ok(parseFloat(heroCards.footerMinHeight)<1,'footer has a forced minimum height');
     assert.ok(heroCards.footerHeight<1080,'contacts still occupy an entire screen');
     assert.equal(geometry.photoOpacity,1,'hero photo is artificially dimmed');

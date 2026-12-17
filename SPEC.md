@@ -408,3 +408,20 @@ Client supplied the following exact, limited patch list for the current homepage
 - Validate at 1440x900, 1024x768, 768x1024, 390x844 and 360x800: no horizontal overflow, controls usable, menu/anchors/keyboard/focus correct, heading hierarchy correct, review dates visible, desktop appearance and fixed contact bar preserved. Check browser console and regressions.
 
 Implementation scope is only these changes. The supplied patch's example H1 does not match the currently approved homepage H1; preserve the current H1 and all SEO/schema content.
+
+### Approved — replace service photos with selected manifest assets
+
+Client selected IMG-01, IMG-02, IMG-03 and IMG-06 for the public homepage; explicitly exclude IMG-04 (ECU connector with test wires). Preserve the current section order, copy, service layout, overlays and existing site design. Replace only the four CSS service-background image sources:
+
+- `#diagnostika`: `assets/images/sections/diag-mazda-workshop.webp` (IMG-01).
+- `#funktsii`: `assets/images/sections/mazda-infotainment-update.webp` (IMG-06).
+- `#proshivka`: `assets/images/sections/ecu-bench-open-module.webp` (IMG-02).
+- `#probeg`: `assets/images/sections/cluster-bench-repair.webp` (IMG-03), as the existing odometer section's instrument-cluster visual.
+
+Use the prepared sRGB WebP files at their native 1280×720 resolution. Keep the existing responsive background treatment and readability overlays; do not crop source files or add sections/content. Preserve the existing hero photograph. The other prepared manifest images remain available but are not part of this homepage selection. Update CSS cache-busting and QA expectations; verify all four backgrounds decode at desktop/mobile sizes, with no overflow or content changes. Show local screenshots for client review before deployment.
+
+IMG-06 is only 650×293 and must remain a small right-aligned illustration: cap its displayed width at 650px on desktop, preserve its aspect ratio, and avoid `cover` enlargement/cropping; on mobile keep it faint behind the text and capped at its native width.
+
+At desktop widths, keep the activation copy/title within 52% of the section container (max 680px) so the IMG-06 illustration on the right is not obscured. Keep the existing stacked mobile layout.
+
+During required mobile overflow verification, hide the mobile dropdown navigation while its native `<details>` is closed and tighten header spacing/type at ≤380px so the clickable phone remains visible without overflow. Preserve the menu's open-state layout and keyboard operation.

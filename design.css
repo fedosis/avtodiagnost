@@ -112,10 +112,11 @@ h3 { font-size: 20px; font-weight: 700; }
 .service.dark::after {
   background: linear-gradient(90deg, var(--graphite) 0%, rgba(23,27,32,.97) 38%, rgba(23,27,32,.82) 62%, rgba(23,27,32,.12) 92%);
 }
-#diagnostika { --section-image: url("assets/diagnostika-xentry-flip.webp"); }
-#funktsii { --section-image: url("assets/funktsii-bg-gen-left.webp"); }
-#proshivka { --section-image: url("assets/proshivka-bg-gen-light.webp"); }
-#probeg { --section-image: url("assets/probeg-bg-gen-left.webp"); }
+#diagnostika { --section-image: url("assets/images/sections/diag-mazda-workshop.webp"); }
+#funktsii { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
+#proshivka { --section-image: url("assets/images/sections/ecu-bench-open-module.webp"); }
+#probeg { --section-image: url("assets/images/sections/cluster-bench-repair.webp"); }
+#funktsii::before { background-size: min(42vw, 650px) auto; background-position: right center; }
 .service-content { min-width: 0; }
 .service h2, .service-copy, .service-stack { width: min(70%, 900px); }
 .service-copy { min-width: 0; padding: clamp(16px, 2.3vw, 30px); background: rgba(248,249,250,.94); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -197,6 +198,7 @@ h3 { font-size: 20px; font-weight: 700; }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
     mask-image: linear-gradient(90deg, transparent, #000 45%);
   }
+  #funktsii h2, #funktsii .service-copy { width: min(52%, 680px); }
 }
 @media (max-width: 1099px) {
   :root { --section-space: 64px; --header-height: 64px; }
@@ -211,6 +213,7 @@ h3 { font-size: 20px; font-weight: 700; }
   .mobile-menu summary { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border-dark); border-radius: 10px; color: var(--amber); cursor: pointer; list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
   .mobile-menu nav[aria-label="Мобильная навигация"] { position: absolute; top: calc(100% + 10px); right: -90px; z-index: 20; display: grid; width: min(280px, calc(100vw - 32px)); padding: 8px; border: 1px solid var(--border-dark); border-radius: 12px; background: var(--graphite-raised); box-shadow: 0 12px 30px rgba(0,0,0,.32); }
+  .mobile-menu:not([open]) > nav { display: none; }
   .mobile-menu nav[aria-label="Мобильная навигация"] a { min-height: 48px; display: flex; align-items: center; padding: 10px 14px; color: var(--text-light); font-weight: 650; text-decoration: none; border-radius: 8px; }
   .mobile-menu nav[aria-label="Мобильная навигация"] a:focus-visible, .mobile-menu nav[aria-label="Мобильная навигация"] a:hover { color: var(--amber); background: rgba(229,161,58,.08); }
   .header-phone { display: inline-flex; margin-left: 0; }
@@ -247,6 +250,7 @@ h3 { font-size: 20px; font-weight: 700; }
     mask-image: linear-gradient(180deg, rgba(0,0,0,.18) 0%, #000 58%);
     background-position: right center;
   }
+  #funktsii::before { background-size: min(100vw, 650px) auto; background-position: center top; }
   .service::after { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.92) 46%, rgba(255,255,255,.55) 100%); }
   .service.dark::after { background: linear-gradient(180deg, var(--graphite) 0%, rgba(23,27,32,.9) 48%, rgba(23,27,32,.52) 100%); }
   .contacts-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -323,8 +327,9 @@ h3 { font-size: 20px; font-weight: 700; }
 @media (max-width: 380px) {
   .hero-actions { grid-template-columns: 1fr; }
   .hero-actions .button { width: 100%; min-height: 52px; }
+  .header-inner { gap: 6px; }
   .brand { font-size: 14px; gap: 6px; }
-  .header-phone { font-size: 13px; padding-inline: 8px; }
+  .header-phone { font-size: 12px; padding-inline: 4px; }
   .header-phone .icon { display: none; }
   .contacts-head { align-items: flex-start; }
   .contacts-head h2 { font-size: 15px; padding-left: 14px; }
