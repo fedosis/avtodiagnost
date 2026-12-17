@@ -395,3 +395,16 @@ The user's attached `paste.txt` technical redesign brief governs the next redesi
 - [ ] Только согласованные стартовые цены услуг и выезда; без инструкций
 - [ ] 320–1920 без горизонтального скролла
 - [ ] Деплой на GitHub Pages
+
+### Approved — narrow-screen UX and accessibility patch
+
+Client supplied the following exact, limited patch list for the current homepage. Implement these UI/accessibility corrections without changing the visual concept, copy, photographs, palette, service content or main section order:
+
+- At widths <=380px, stack `.hero-actions` into one column and make its buttons full-width with 52px minimum height; retain the existing layout above 380px.
+- Replace the amber-only global `:focus-visible` with a 3px `#171B20` outline, 3px offset, plus a white `0 0 0 6px` box-shadow ring. Verify on light, graphite, raised graphite and amber surfaces; avoid clipping.
+- Add a native `<details>/<summary>` mobile menu between brand and phone, hidden above 1099px. It has a 44x44px control with inline hamburger SVG and links Services `#services`, Reviews `#reviews`, Contacts `#contacts`; dark graphite dropdown, amber accents, touch-sized links, keyboard-operable and toggleable with summary. Restrict desktop nav selectors to `nav[aria-label="Основная навигация"]`.
+- Wrap the four direction cards in a labelled `<section>` with a visually-hidden H2 `Основные направления услуг`; preserve their existing H3s.
+- At <=640px show `.review-date` at 12px; keep `.review-deal` hidden and leave names/ratings unchanged.
+- Validate at 1440x900, 1024x768, 768x1024, 390x844 and 360x800: no horizontal overflow, controls usable, menu/anchors/keyboard/focus correct, heading hierarchy correct, review dates visible, desktop appearance and fixed contact bar preserved. Check browser console and regressions.
+
+Implementation scope is only these changes. The supplied patch's example H1 does not match the currently approved homepage H1; preserve the current H1 and all SEO/schema content.
