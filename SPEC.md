@@ -475,3 +475,11 @@ Client additionally requests the following section sequence: Avito reviews use t
 ### Approved — shift and reveal service-section backgrounds
 
 For all photographic service backgrounds (`diagnostics`, `activation`, and the shared `ecu-flashing`/`odometer` background), shift imagery right by 20% of viewport width at all viewport sizes. Increase photo visibility by reducing the white/graphite section wash while preserving copy contrast. Set service text-card backgrounds to approximately 60% opacity (white on light sections, graphite on dark sections). Preserve copy, image sources, section order and responsive behavior. Update stylesheet cache-busting, verify desktop/mobile rendering, readability and no horizontal overflow, then publish.
+
+### Approved — move service-background fade left
+
+The client clarifies that the fade/mask should not travel with the service background image. Keep the photographic image shifted 20vw right, but position its fade/mask 30vw left relative to the section. Move the image via `background-position`, not by translating the whole pseudo-element; preserve its opacity, text-card translucency, content, and responsive layout. Update the regression checks and cache key, verify desktop/mobile fade and image placement plus no overflow, then publish.
+
+### Approved — tighten subsection spacing in the third service area
+
+Reduce the vertical distance between the ECU-flashing subsection's final `Головные устройства` item and the following heading. The heading text must be exactly `Коррекция одометра`. The two sections are siblings inside the shared background wrapper, so reduce only `#ecu-flashing` bottom padding and `#odometer` top padding to 12–20px responsively. Preserve all other copy, shared background, other section spacing and responsive flow. Update the cache key and QA, then verify desktop/mobile and publish.

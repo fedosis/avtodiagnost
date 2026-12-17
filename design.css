@@ -95,14 +95,17 @@ h3 { font-size: 20px; font-weight: 700; }
   position: absolute;
   inset: 0;
   z-index: -2;
+  --background-shift-x: 20vw;
+  --background-fade-shift-x: -30vw;
   background-image: var(--section-image);
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: right center;
-  transform: translateX(20vw);
+  background-position: calc(100% + var(--background-shift-x)) center;
   opacity: .8;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%);
+  -webkit-mask-position: var(--background-fade-shift-x) center;
+  mask-position: var(--background-fade-shift-x) center;
 }
 .service::after {
   content: "";
@@ -115,10 +118,10 @@ h3 { font-size: 20px; font-weight: 700; }
   background: linear-gradient(90deg, rgba(23,27,32,.82) 0%, rgba(23,27,32,.72) 38%, rgba(23,27,32,.5) 62%, rgba(23,27,32,.08) 92%);
 }
 #diagnostics { --section-image: url("assets/images/sections/diag-xentry-workshop.webp"); }
-#diagnostics::before { background-position: 55% center; }
+#diagnostics::before { background-position: calc(55% + var(--background-shift-x)) center; }
 #activation { --section-image: url("assets/images/sections/mazda-infotainment-update.webp"); }
 .service-pair { position: relative; isolation: isolate; overflow: hidden; background: var(--paper); }
-.service-pair::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: url("assets/images/sections/ecu-bench-open-module.webp"); background-repeat: no-repeat; background-size: cover; background-position: right center; transform: translateX(20vw); opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%); }
+.service-pair::before { content: ""; position: absolute; inset: 0; z-index: -1; --background-shift-x: 20vw; --background-fade-shift-x: -30vw; background-image: url("assets/images/sections/ecu-bench-open-module.webp"); background-repeat: no-repeat; background-size: cover; background-position: calc(100% + var(--background-shift-x)) center; opacity: .8; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.5) 22%, #000 48%); -webkit-mask-position: var(--background-fade-shift-x) center; mask-position: var(--background-fade-shift-x) center; }
 .service-pair .service { background: transparent; }
 .service-pair .service::before { content: none; }
 .service-content { min-width: 0; }
@@ -128,6 +131,8 @@ h3 { font-size: 20px; font-weight: 700; }
 .service-stack { display: grid; gap: clamp(28px, 4vw, 52px); }
 .service-stack .service-copy, .service-stack h2 { width: auto; }
 .service-stack > #odometer { padding-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--border); }
+#ecu-flashing { padding-bottom: clamp(12px, 1.5vw, 20px); }
+#odometer { padding-top: clamp(12px, 1.5vw, 20px); }
 .service-cost h3:first-child { margin-top: 0; }
 .dark .service-cost { border-color: var(--border-dark); }
 .dark .service-copy { background: rgba(34,41,50,.6); border-color: var(--border-dark); }
@@ -206,7 +211,7 @@ h3 { font-size: 20px; font-weight: 700; }
   .directions { background-image: linear-gradient(rgba(23,27,32,.72), rgba(23,27,32,.72)), url("assets/hero-new.webp"); background-position: center; background-size: cover; background-repeat: no-repeat; }
   #activation::before {
     inset-inline-start: 55%;
-    background-position: 85% center;
+    background-position: calc(85% + var(--background-shift-x)) center;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
     mask-image: linear-gradient(90deg, transparent, #000 32%);
   }
@@ -259,9 +264,9 @@ h3 { font-size: 20px; font-weight: 700; }
     opacity: .8;
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%);
     mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%);
-    background-position: right center;
+    background-position: calc(100% + var(--background-shift-x)) center;
   }
-  .service-pair::before { opacity: .8; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%); mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%); background-position: right center; }
+  .service-pair::before { opacity: .8; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%); mask-image: linear-gradient(180deg, rgba(0,0,0,.7) 0%, #000 28%); background-position: calc(100% + var(--background-shift-x)) center; }
   .service::after { background: linear-gradient(180deg, rgba(255,255,255,.68) 0%, rgba(255,255,255,.5) 46%, rgba(255,255,255,.25) 100%); }
   .service.dark::after { background: linear-gradient(180deg, rgba(23,27,32,.68) 0%, rgba(23,27,32,.5) 48%, rgba(23,27,32,.25) 100%); }
   .contacts-grid { grid-template-columns: 1fr; gap: 30px; }

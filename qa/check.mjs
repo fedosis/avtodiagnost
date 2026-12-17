@@ -87,6 +87,7 @@ try{
     assert.equal(await page.locator('#odometer.service').count(),1);
     assert.ok(await page.locator('#ecu-flashing').evaluate(e=>e.classList.contains('light')&&!e.classList.contains('dark')));
     assert.ok(await page.locator('#odometer').evaluate(e=>e.classList.contains('light')&&!e.classList.contains('dark')),'odometer must share the light service treatment');
+    assert.equal(await page.locator('#odometer-title').innerText(),'Коррекция одометра');
     assert.equal(await page.locator('.service-pair #ecu-flashing .service-copy').evaluate(e=>getComputedStyle(e).backgroundColor),await page.locator('.service-pair #odometer .service-copy').evaluate(e=>getComputedStyle(e).backgroundColor),'paired service copy panels must share the same light style');
     assert.ok(await page.locator('#reviews').evaluate(e=>e.classList.contains('dark')&&!e.classList.contains('light')),'Avito reviews must use the dark treatment');
     assert.ok(await page.locator('#contacts').evaluate(e=>e.classList.contains('light')&&!e.classList.contains('dark')),'contact footer must use the light treatment');
@@ -101,7 +102,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgshift20');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-left30-gap20');
     assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
     assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
@@ -159,13 +160,16 @@ try{
       else assert.equal(bg.image,'none',`${bg.id} must not have a separate background`);
       assert.ok(bg.overlay.includes('linear-gradient'),`missing intensity gradient for ${bg.id}`);
       if(expected[bg.id]) {
-        const x=await page.locator(`#${bg.id}`).evaluate(e=>getComputedStyle(e,'::before').transform);
-        assert.ok(Math.abs(Number(x.match(/matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*([^,]+)/)?.[1])-width*.2)<.01,`background is not shifted 20vw: ${bg.id} (${x})`);
-        assert.equal(await page.locator(`#${bg.id}`).evaluate(e=>getComputedStyle(e,'::before').opacity),'0.8');
+        const offsets=await page.locator(`#${bg.id}`).evaluate(e=>{const s=getComputedStyle(e,'::before');return {image:s.getPropertyValue('--background-shift-x').trim(),fade:s.getPropertyValue('--background-fade-shift-x').trim(),position:s.backgroundPosition,mask:s.maskPosition,opacity:s.opacity};});
+        assert.equal(offsets.image,'20vw',`image shift changed: ${bg.id}`);
+        assert.equal(offsets.fade,'-30vw',`fade shift changed: ${bg.id}`);
+        assert.match(offsets.position,/calc\(/,`image position is not independently offset: ${bg.id}`);
+        assert.ok(Math.abs(parseFloat(offsets.mask)+width*.3)<.01,`fade is not independently shifted left 30vw: ${bg.id} (${offsets.mask})`);
+        assert.equal(offsets.opacity,'0.8');
         assert.match(await page.locator(`#${bg.id} .service-copy`).evaluate(e=>getComputedStyle(e).backgroundColor),/0\.6\)$/,'service text panel must be 60% opaque');
       }
-      if(bg.id==='diagnostics') assert.equal(bg.position,'55% 50%');
-      if(bg.id==='activation'&&width>=1100) assert.equal(bg.position,'85% 50%','activation background is not shifted right by 15%');
+      if(bg.id==='diagnostics') assert.match(bg.position,/calc\(/);
+      if(bg.id==='activation'&&width>=1100) assert.match(bg.position,/calc\(/,'activation background lost its independent right shift');
       if(expected[bg.id]){
         const url=bg.image.match(/url\(["']?(.*?)["']?\)/)[1];
         const decoded=await page.evaluate(async url=>{const image=new Image();image.src=url;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},url);
@@ -176,12 +180,18 @@ try{
     const sharedServiceBackground=await page.locator('.service-pair').evaluate(e=>({image:getComputedStyle(e,'::before').backgroundImage,mask:getComputedStyle(e,'::before').maskImage,bounds:{top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom},ecu:document.querySelector('#ecu-flashing').getBoundingClientRect(),odometer:document.querySelector('#odometer').getBoundingClientRect()}));
     assert.ok(sharedServiceBackground.image.includes('ecu-bench-open-module.webp'),'shared ECU/odometer parent background missing');
     assert.ok(sharedServiceBackground.mask.includes('linear-gradient'),'shared ECU/odometer background lacks a readability mask');
-    const sharedTransform=await page.locator('.service-pair').evaluate(e=>getComputedStyle(e,'::before').transform);
-    assert.ok(Math.abs(Number(sharedTransform.match(/matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*([^,]+)/)?.[1])-width*.2)<.01,`shared service background is not shifted 20vw (${sharedTransform})`);
-    assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e,'::before').opacity),'0.8');
+    const sharedOffsets=await page.locator('.service-pair').evaluate(e=>{const s=getComputedStyle(e,'::before');return {image:s.getPropertyValue('--background-shift-x').trim(),fade:s.getPropertyValue('--background-fade-shift-x').trim(),position:s.backgroundPosition,mask:s.maskPosition,opacity:s.opacity};});
+    assert.equal(sharedOffsets.image,'20vw');
+    assert.equal(sharedOffsets.fade,'-30vw');
+    assert.match(sharedOffsets.position,/calc\(/);
+    assert.ok(Math.abs(parseFloat(sharedOffsets.mask)+width*.3)<.01,`shared fade is not shifted left 30vw (${sharedOffsets.mask})`);
+    assert.equal(sharedOffsets.opacity,'0.8');
     assert.ok(sharedServiceBackground.bounds.top<=sharedServiceBackground.ecu.top&&sharedServiceBackground.bounds.bottom>=sharedServiceBackground.odometer.bottom,'shared background does not span both services');
     assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e.querySelector('#ecu-flashing'),'::before').backgroundImage),'none');
     assert.equal(await page.locator('.service-pair').evaluate(e=>getComputedStyle(e.querySelector('#odometer'),'::before').backgroundImage),'none');
+    const subsectionSpacing=await page.evaluate(()=>({flashingBottom:parseFloat(getComputedStyle(document.querySelector('#ecu-flashing')).paddingBottom),odometerTop:parseFloat(getComputedStyle(document.querySelector('#odometer')).paddingTop)}));
+    assert.ok(subsectionSpacing.flashingBottom>=12&&subsectionSpacing.flashingBottom<=20);
+    assert.ok(subsectionSpacing.odometerTop>=12&&subsectionSpacing.odometerTop<=20);
     const prices=(await page.locator('body').innerText()).replace(/\u00a0/g,' ').replace(/\s+/g,' ').toLowerCase();
     for(const snippet of ['от 1 200','от 1 000','от 3 000','от 5 000','от 4 000']){
       assert.ok(prices.includes(snippet),`missing ${snippet}`);
