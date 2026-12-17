@@ -102,7 +102,7 @@ try{
     assert.equal(await page.locator('.card-head').count(),4);
     assert.equal(await page.locator('form,a[href*="whatsapp"],a[href*="wa.me"]').count(),0);
     assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-overlay-left30');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'design.css?v=bgfade-overlay-left30-css');
     assert.equal(await page.locator('.hero-photo source').getAttribute('srcset'),'assets/hero-new.webp');
     assert.equal(await page.locator('.hero-photo img').getAttribute('src'),'assets/hero-new.jpg');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://autodiag51.ru/assets/hero-new.jpg');
@@ -162,7 +162,7 @@ try{
       if(expected[bg.id]) {
         const offsets=await page.locator(`#${bg.id}`).evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e,'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity};});
         assert.equal(offsets.image,'20vw',`image shift changed: ${bg.id}`);
-        assert.equal(offsets.fade,'-30vw',`fade shift changed: ${bg.id}`);
+        assert.equal(offsets.fade,'',`obsolete fade custom property remains: ${bg.id}`);
         assert.match(offsets.position,/calc\(/,`image position is not independently offset: ${bg.id}`);
         assert.ok(Math.abs(parseFloat(offsets.fadePosition)+width*.3)<.01,`color transition is not shifted left 30vw: ${bg.id} (${offsets.fadePosition})`);
         assert.equal(offsets.transform,'none',`background layer must not translate with the color fade: ${bg.id}`);
@@ -183,7 +183,7 @@ try{
     assert.ok(sharedServiceBackground.mask.includes('linear-gradient'),'shared ECU/odometer background lacks a readability mask');
     const sharedOffsets=await page.locator('.service-pair').evaluate(e=>{const image=getComputedStyle(e,'::before'),fade=getComputedStyle(e.querySelector('#ecu-flashing'),'::after');return {image:image.getPropertyValue('--background-shift-x').trim(),fade:fade.getPropertyValue('--background-fade-shift-x').trim(),position:image.backgroundPosition,fadePosition:fade.backgroundPosition,transform:image.transform,opacity:image.opacity};});
     assert.equal(sharedOffsets.image,'20vw');
-    assert.equal(sharedOffsets.fade,'-30vw');
+    assert.equal(sharedOffsets.fade,'');
     assert.match(sharedOffsets.position,/calc\(/);
     assert.ok(Math.abs(parseFloat(sharedOffsets.fadePosition)+width*.3)<.01,`shared color transition is not shifted left 30vw (${sharedOffsets.fadePosition})`);
     assert.equal(sharedOffsets.transform,'none');
